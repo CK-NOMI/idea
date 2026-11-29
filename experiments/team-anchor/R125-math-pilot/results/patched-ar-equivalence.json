@@ -1,0 +1,10 @@
+{
+  "pairs": 96,
+  "keysets_identical": true,
+  "identical_trajectory_groups": 19,
+  "identical_greedy_groups": 15,
+  "number_greedy": 24,
+  "identical_sample_groups": 4,
+  "number_sample": 72,
+  "note": "Independently initialized original and patched v0.17.1 AR under the same compiled production configuration."
+}

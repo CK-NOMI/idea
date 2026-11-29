@@ -1,0 +1,206 @@
+{
+  "stage": "cal",
+  "profile": {
+    "base_weight_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "cuda": "12.8",
+    "dtype": "bfloat16",
+    "enable_prefix_caching": false,
+    "enforce_eager": false,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "gpu_memory_utilization": 0.7,
+    "max_model_len": 1024,
+    "max_new": "160",
+    "max_num_seqs": 4,
+    "seed": 641,
+    "snapshot_file_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b",
+    "torch": "2.10.0+cu128",
+    "vllm": "0.17.1"
+  },
+  "versions": [
+    "cloud",
+    "minus",
+    "plus"
+  ],
+  "controls": [],
+  "arms": [
+    "ar"
+  ],
+  "repeats": 3,
+  "data_sha256": "b63221aacba53119009973a0a1db164e4004fc960e3129b547929bae860f3433",
+  "evidence": [
+    {
+      "source": "ar/bench_runs.jsonl",
+      "sha256": "46e6eb5c5f0d1f3a80e80f417df9cb09d9ad640670d56eef5ec7b2961b8afee1"
+    }
+  ],
+  "docs": [
+    "test-853",
+    "test-33",
+    "test-1305",
+    "test-666",
+    "test-630",
+    "test-468",
+    "test-203",
+    "test-41"
+  ],
+  "requested_arms": [
+    "ar",
+    "lookup2",
+    "lookup4",
+    "mtp1",
+    "mtp2"
+  ],
+  "calibration_decoder_screen": {
+    "ar": {
+      "admitted": true
+    },
+    "lookup2": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/lookup2/test-853",
+      "type": "ValueError"
+    },
+    "lookup4": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/lookup4/test-853",
+      "type": "ValueError"
+    },
+    "mtp1": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/mtp1/test-853",
+      "type": "ValueError"
+    },
+    "mtp2": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/mtp2/test-853",
+      "type": "ValueError"
+    }
+  },
+  "full_planned_decoder_menu": false,
+  "full_decoder_menu_requested": true,
+  "groups": {
+    "cloud/ar": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 4.712434275696674,
+      "pass_at_1": 0.13541666666666666,
+      "region_accuracy": {
+        "0": 0.20833333333333334,
+        "1": 0.0625
+      },
+      "cap_rate": 0.5104166666666666
+    },
+    "minus/ar": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 4.73923354720076,
+      "pass_at_1": 0.125,
+      "region_accuracy": {
+        "0": 0.20833333333333334,
+        "1": 0.041666666666666664
+      },
+      "cap_rate": 0.53125
+    },
+    "plus/ar": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 6.140491882960002,
+      "pass_at_1": 0.125,
+      "region_accuracy": {
+        "0": 0.20833333333333334,
+        "1": 0.041666666666666664
+      },
+      "cap_rate": 0.5208333333333334
+    }
+  },
+  "selection": {
+    "technical_ar_control": [
+      "cloud",
+      "ar"
+    ],
+    "calibration_cloud_ar_quality_gate": false,
+    "reference": [
+      "cloud",
+      "ar"
+    ],
+    "locked_sd_engine": null,
+    "feedback_choice": [
+      "cloud",
+      "ar"
+    ],
+    "timing_feedback": [
+      "cloud",
+      "ar"
+    ],
+    "verifier_choice": [
+      "cloud",
+      "ar"
+    ],
+    "verifier_choice_before_reference_guard": null,
+    "verifier_guard": "ordinary AR fallback; no SD passed the stated independent calibration admission policy",
+    "sd_intervention_observed": false,
+    "quality_admitted_cloud_engines": [
+      "ar"
+    ],
+    "verifier_feedback_off": null,
+    "verifier_feedback_off_same_deployed_engine": null,
+    "verifier_formal_version_differs_from_blocked": null,
+    "verifier_formal_version_differs_from_timing": null,
+    "sd_minus_ar_control": null,
+    "ar_timing_control": [
+      "cloud",
+      "ar"
+    ],
+    "feedback_off": null
+  },
+  "supplemental_cloud_ar_quality_screen_selection": {
+    "technical_ar_control": [
+      "cloud",
+      "ar"
+    ],
+    "calibration_cloud_ar_quality_gate": true,
+    "reference": [
+      "cloud",
+      "ar"
+    ],
+    "locked_sd_engine": null,
+    "feedback_choice": [
+      "cloud",
+      "ar"
+    ],
+    "timing_feedback": [
+      "cloud",
+      "ar"
+    ],
+    "verifier_choice": [
+      "cloud",
+      "ar"
+    ],
+    "verifier_choice_before_reference_guard": null,
+    "verifier_guard": "ordinary AR fallback; no SD passed the stated independent calibration admission policy",
+    "sd_intervention_observed": false,
+    "quality_admitted_cloud_engines": [
+      "ar"
+    ],
+    "verifier_feedback_off": null,
+    "verifier_feedback_off_same_deployed_engine": null,
+    "verifier_formal_version_differs_from_blocked": null,
+    "verifier_formal_version_differs_from_timing": null,
+    "sd_minus_ar_control": null,
+    "ar_timing_control": [
+      "cloud",
+      "ar"
+    ],
+    "feedback_off": null
+  },
+  "selected_tensor_comparison": {
+    "parameter": "model.language_model.norm.weight",
+    "pairs": {
+      "verifier_choice_vs_verifier_feedback_off": null,
+      "verifier_choice_vs_timing_feedback": null,
+      "timing_feedback_vs_feedback_off": null
+    }
+  }
+}

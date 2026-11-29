@@ -36,6 +36,7 @@ args=(--model models/qwen --data "$dataset" --arm "$arm" --versions "$versions" 
 printf '%q ' vllm-env/bin/python -u -B code/bench.py "${args[@]}" "$@" > "logs/$tag.command"
 printf '\n' >> "logs/$tag.command"
 status=0
-vllm-env/bin/python -u -B code/bench.py "${args[@]}" "$@" > "logs/$tag.log" 2>&1 || status=$?
+TIMEFORMAT='real_seconds=%3R user_seconds=%3U sys_seconds=%3S'
+{ time vllm-env/bin/python -u -B code/bench.py "${args[@]}" "$@" > "logs/$tag.log" 2>&1; } 2> "logs/$tag.process-time" || status=$?
 echo "$status" > "logs/$tag.exit"
 exit "$status"

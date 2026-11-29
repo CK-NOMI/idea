@@ -9,6 +9,42 @@
       "original_sha256": "9c6445112efad8f2710c52368290ce913067b869cb863a40d4a47244d346c05a",
       "public_sha256": "398914864e0d0c4f26be2731e96bd68c2831076cc90fd59cc7fcea640a165c71"
     },
+    "logs/cal-fixed-lookup4.log": {
+      "original_sha256": "6962d5918736ffafea92c81ed19ab595aa0143b63ac2b3b1db88537573337c44",
+      "public_sha256": "95aabeaaadf7c5d6607ef12bd133b804b2717578f8b8adfedacabcdd871a7467"
+    },
+    "logs/cal-fixed-mtp1.log": {
+      "original_sha256": "78024a9f8d3db184ae8c0ce680fcade44d1c868f3a932bd1e20af3a2ea7cf268",
+      "public_sha256": "b0f1d279e7dd90e897e2e908676ea1b8dcd4b837f847a2a58db2960c410f70ca"
+    },
+    "logs/cal-fixed-mtp2.log": {
+      "original_sha256": "d536d6e0df7dad46281cc0289fd05da8026e3336832da7ae71746a1c944f0d0b",
+      "public_sha256": "73bf587f9340841e876db0d3a694edf3e1e9738ac0c15fde025cc084ae3b1603"
+    },
+    "logs/cal-resume-2-mtp2.log": {
+      "original_sha256": "87327552a2356f0c40fa618ff3c661733199c904174bd3d9a95234b3a7e3839b",
+      "public_sha256": "237568f80cb67d4d361cb215f2fb62dd562161199efc29b856056ceed2b6d20b"
+    },
+    "logs/cal-resume-3-mtp2.log": {
+      "original_sha256": "55156c7ce86ee3b9ecbdba3d61968177515144ccf6b5dc15b271d3ac68aa7d8b",
+      "public_sha256": "ab768c8e9737f739b83fed482c68a6e882aa527a32ebab669bca049d8b3f4fd8"
+    },
+    "logs/cal-resume-4-mtp2.log": {
+      "original_sha256": "f5ba044abb12ed1b2e60eb2ec88288f75f6d3ef3dc31b82e0955cd9800bfc1af",
+      "public_sha256": "998076f0ecebaca00276de0239b84b2dbbf1749f227a79be4b28ed3d72144a13"
+    },
+    "logs/cal-resume-5-mtp2.log": {
+      "original_sha256": "d0e0e88591528e944051ce35a8d86388f0599ab0fd2826bcced26a74ec47d592",
+      "public_sha256": "c578ee220a1aa20a6b1dbbd288593763657502e11bc78f79f5e3fe99f91a9717"
+    },
+    "logs/cal-resume-mtp2.log": {
+      "original_sha256": "2f3211be6774ac5f88304fae211e3b4bed8174087210863fec85ee43d4c0c6f0",
+      "public_sha256": "be88263d52a39d3608ebf97cd0f5e30ce4d46e7e3115ec152b4bcc823acd8917"
+    },
+    "logs/cal-retry-mtp2.log": {
+      "original_sha256": "b09b52dd71709de183570716286a9d3ec680f7c85a67dfa6f79d4a6112844463",
+      "public_sha256": "6a76631280d3f7270eb8a8df9a5710e703e47554fd2782e96ebbcf139c928f51"
+    },
     "logs/main-cal-ar.log": {
       "original_sha256": "af0e01739e4bc4e8d0d891e5a4977f1b73eb0ac39087c6bfbff2bb3b21fb7b4e",
       "public_sha256": "a69739fe4cd9dc03bc9e7dddb94c6e7e646faff8814b6c4ab4066ea4ec81eac7"

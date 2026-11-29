@@ -74,6 +74,32 @@ def write_json(path,obj):
     path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n")
 
 
+def row_key(row):
+    return row["version"],row["mode"],row["repeat"],row["id"]
+
+
+def resume_rows(path, manifest):
+    if path is None:
+        return {}, None
+    previous=json.loads(path.with_name("manifest.json").read_text())
+    for field in ("arm","versions","config","input_sha256","snapshot_file_sha256","base_weight_sha256","environment"):
+        if previous[field] != manifest[field]:
+            raise ValueError(f"Checkpoint provenance mismatch on {field}")
+    for field in ("split","repeats","modes","max_new","group_size","limit","matched_controls","greedy_trace"):
+        if previous["args"].get(field) != manifest["args"].get(field):
+            raise ValueError(f"Checkpoint schedules differ on {field}")
+    data=path.read_bytes()
+    rows={}
+    for line in data.splitlines():
+        row=json.loads(line)
+        key=row_key(row)
+        if row["arm"]!=manifest["arm"] or key in rows:
+            raise ValueError("Checkpoint contains duplicate or unexpected records")
+        rows[key]=row
+    return rows,{"path":str(path),"sha256":hashlib.sha256(data).hexdigest(),"records":len(rows),
+                 "rule":"Previously completed groups keep their exact original observations. Fresh process warms before missing groups."}
+
+
 def check_point_proposal_law():
     # Reference kernel only. vLLM v0.17.1 passes draft_probs=None for its
     # argmax MTP and n-gram paths. A proposed x is accepted with p(x);
@@ -189,12 +215,15 @@ def run(a):
     else:
         from bench_weights import audit
         physical = audit(a.model)
-    write_json(out/"manifest.json",{"arm":a.arm,"config":config,"environment":torch_info,"base_weight_sha256":SHARD_SHA,
+    manifest={"arm":a.arm,"config":config,"environment":torch_info,"base_weight_sha256":SHARD_SHA,
                "input_sha256":hashlib.sha256(raw).hexdigest(), "source_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                "snapshot_file_sha256":hashlib.sha256(a.snapshots.read_bytes()).hexdigest() if a.snapshots else None,
                "versions":versions,"args":{k:str(v) for k,v in vars(a).items()},
                "request_metrics":"queue, prefill-to-first and decode spans per answer overlap across the four concurrent answers and cannot be summed",
-               "rollback":"uncommitted draft slots are counted; fused/cache rollback wall time is unavailable and recorded null"})
+               "rollback":"uncommitted draft slots are counted; fused/cache rollback wall time is unavailable and recorded null"}
+    recovered, provenance=resume_rows(a.resume_from,manifest)
+    manifest["resumed_input"]=provenance
+    write_json(out/"manifest.json",manifest)
     start = time.perf_counter()
     llm = LLM(**config)
     startup = time.perf_counter()-start
@@ -269,7 +298,13 @@ def run(a):
                     ordered = version_docs.copy()
                     random.Random(stable_seed(a.seed,a.split,repeat,mode)).shuffle(ordered)
                     for doc in ordered:
-                        row = generate(doc,repeat,mode,1 if mode=="greedy" else a.group_size,a.max_new)
+                        key=version,mode,repeat,doc["id"]
+                        if key in recovered:
+                            row=recovered.pop(key)
+                        else:
+                            events.write(json.dumps({"event":"start_group","key":key})+"\n")
+                            events.flush()
+                            row = generate(doc,repeat,mode,1 if mode=="greedy" else a.group_size,a.max_new)
                         if row["spec_counters"]:
                             for k in COUNTERS:
                                 pos_control[version][k] += row["spec_counters"][k]
@@ -285,6 +320,8 @@ def run(a):
                     "row":diagnostic,"patched":patched,"spans":spans,
                     "note":"Event spans on current CUDA stream include launch gaps and can overlap. The sample span includes rejection/correction, target forward also includes prefill; no isolated rollback timing."})+"\n")
                 events.flush()
+    if recovered:
+        raise ValueError("Checkpoint contained groups outside this schedule")
     active = {v:(c["num_drafts"]>0 and c["num_draft_tokens"]>0) for v,c in pos_control.items()}
     passes = all(active.values()) if spec else all(all(x==0 for x in c.values()) for c in pos_control.values())
     summary = {"startup_s":startup,"warmup_s":warmup_seconds,"install_s":install_seconds,"by_version_counters":pos_control,
@@ -316,6 +353,7 @@ def parse():
                    help="Use only prompts belonging to each client/edge checkpoint for interpretable stage comparisons.")
     p.add_argument("--gpu-mem",type=float,default=.7)
     p.add_argument("--out",type=Path)
+    p.add_argument("--resume-from",type=Path,help="Validated completed JSONL groups from an interrupted identical run")
     p.add_argument("--seed",type=int,default=641)
     p.add_argument("--profile",action="store_true")
     p.add_argument("--greedy-trace",action="store_true",help="Top-5 logprobs at every scored prefix. Diagnostic only; do not use its timing.")

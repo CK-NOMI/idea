@@ -91,19 +91,49 @@ for arm in ar lookup2 mtp1; do
     printf 'Retained short preflight failure for %s\n' "$arm" >&2
   fi
 done
+```
+
+初始 Lookup2 的 mixed decode 断言需要加载随仓库保存的 vLLM 0.17.1 补丁。`environment/vllm-0171-gdn.json` 记录来源、上游合并提交以及两个原始和修改后文件的摘要。补丁调整零草稿解码行的循环状态索引。只有独立预检、真实起草计数与逐 token 对照能检验这条路径。相同补丁、相同硬件配置上的 AR/Lookup/MTP 应另存运行，不混合原始或不同补丁的计时。首次带补丁的 Lookup2 短预检保存于 `results/preflight-fixed/lookup2`，单题共有 22 个推测块、44 个起草 token、14 个接受。完整矩阵能否通过正式合同，检查各自校准与测试原始结果。[上游修复记录](https://github.com/vllm-project/vllm/pull/56531)
+
+在刚创建的 vLLM 环境中执行一次以下步骤。在同一补丁下按实际 `.command` 的 eager/编译配置、长度、重复数及组采样方式复跑；若原始研究保留了不同设置，使用不同目录并分别报告。原始五臂尝试中早期 AR 等条件可在日志中查到，不能由示例的推荐比较设置替代。
+
+```bash
+site_dir=$(vllm-env/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')
+patch_record=environment/vllm-0171-gdn.json
+patch_file=$PWD/environment/vllm-0171-gdn.patch
+python3 - "$site_dir" "$patch_record" "$patch_file" <<'CHECK'
+import hashlib, json, pathlib, sys
+site,record,patch = map(pathlib.Path,sys.argv[1:])
+meta=json.loads(record.read_text())
+assert hashlib.sha256(patch.read_bytes()).hexdigest()==meta['patch_sha256']
+for name, values in meta['files'].items():
+    assert hashlib.sha256((site/name).read_bytes()).hexdigest()==values['original_sha256'], name
+CHECK
+(cd "$site_dir" && patch -p1 < "$patch_file")
+python3 - "$site_dir" "$patch_record" <<'CHECK'
+import hashlib, json, pathlib, sys
+site,record=map(pathlib.Path,sys.argv[1:])
+for name, values in json.loads(record.read_text())['files'].items():
+    assert hashlib.sha256((site/name).read_bytes()).hexdigest()==values['applied_sha256'], name
+CHECK
+for arm in ar lookup2 mtp1; do
+  if ! bash environment/run_engine.sh "smoke-patched/$arm" "$arm" base cal 1 greedy,sample --limit 1 --max-new 32; then
+    printf 'Retained patched short preflight failure for %s\n' "$arm" >&2
+  fi
+done
 for arm in ar lookup2 lookup4 mtp1 mtp2; do
-  if ! bash environment/run_engine.sh "main-cal/$arm" "$arm" "$versions" cal 3 greedy,sample --profile; then
+  if ! bash environment/run_engine.sh "cal-fixed/$arm" "$arm" "$versions" cal 3 greedy,sample --profile; then
     printf 'Retained calibration failure for %s\n' "$arm" >&2
   fi
 done
-train-env/bin/python code/score_pilot.py --runs results/main-cal --data data/data.jsonl \
+train-env/bin/python code/score_pilot.py --runs results/cal-fixed --data data/data.jsonl \
   --decision-snapshots results/training/snapshots.pt --screen-cal-arms --out results/cal-lock.json
 for arm in ar lookup2 lookup4 mtp1 mtp2; do
-  if ! bash environment/run_engine.sh "main-test/$arm" "$arm" "$versions" test 3 greedy,sample --profile; then
+  if ! bash environment/run_engine.sh "test-fixed/$arm" "$arm" "$versions" test 3 greedy,sample --profile; then
     printf 'Retained held-out failure for %s\n' "$arm" >&2
   fi
 done
-train-env/bin/python code/score_pilot.py --runs results/main-test --data data/data.jsonl \
+train-env/bin/python code/score_pilot.py --runs results/test-fixed --data data/data.jsonl \
   --decision-snapshots results/training/snapshots.pt --lock results/cal-lock.json --out results/heldout.json
 ```
 
@@ -113,7 +143,7 @@ Lookup2/4 以相同 prompt 的后缀匹配 2–8 个 token，分别起草最多 
 
 ```bash
 reference=$(python3 -c 'import json; print("/".join(json.load(open("results/cal-lock.json"))["selection"]["reference"]))')
-python3 code/optimistic_oracle.py --runs results/main-test --data data/data.jsonl \
+python3 code/optimistic_oracle.py --runs results/test-fixed --data data/data.jsonl \
   --split test --reference "$reference" --out results/heldout-optimistic.json
 ```
 
@@ -126,7 +156,7 @@ for arm in ar "$sd_arm"; do
   bash environment/run_engine.sh "controls-test/$arm" "$arm" \
     client0,client1,client2,client3,edge0,edge1,ordinary_flat test 3 greedy,sample --matched-controls
 done
-python3 code/stage_compare.py --roots results/main-test results/controls-test --data data/data.jsonl \
+python3 code/stage_compare.py --roots results/test-fixed results/controls-test --data data/data.jsonl \
   --split test --stages client,edge,cloud,ordinary_flat --arms "ar,$sd_arm" --out results/stages-test.json
 ```
 
@@ -142,6 +172,15 @@ bash environment/run_engine.sh "next/$choice" "$decoder" "$version" next_train 1
 train-env/bin/python code/continuation.py --model models/qwen --primary-data data/data.jsonl \
   --data data/continuation.jsonl --training results/training --lock results/cal-lock.json \
   --choice "$choice" --bench "results/next/$choice" --out "results/continuation-$choice"
+```
+
+完成后可从校准原始计数验证同委托平坦系统的选择与正式参数，并用这四个客户端的下一次实际回传独立归约。仅验证已存在的分支；若还没有下一轮产物，去掉 `--continuation` 仅汇报校准决定。
+
+```bash
+train-env/bin/python code/delegated_decision_replay.py --self-test
+train-env/bin/python code/delegated_decision_replay.py --runs results/cal-fixed --data data/data.jsonl \
+  --lock results/cal-lock.json --snapshots results/training/snapshots.pt \
+  --continuation "results/continuation-$choice" --out results/delegated-decision-and-next.json
 ```
 
 新训练组是 GSM8K 官方训练集中每端另一个固定问题，共 4 题 × 4 答。`continuation.py` 检查锁、快照、数据哈希、prompt token、组大小、EOS 与奖分，再安装所选正式参数、使用 vLLM 已生成的动作在 HF 做梯度前向重放和反向。这个训练/服务组合有独立运行时；若保留了 behavior logprobs，可审计被采样 token 上的 HF 差值。过程没有离策略校正，也不凭有限轨迹证明两个内核有相同组联合分布。

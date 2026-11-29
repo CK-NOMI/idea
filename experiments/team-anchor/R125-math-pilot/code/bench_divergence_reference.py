@@ -16,11 +16,17 @@ def main():
     p.add_argument("--dtype",choices=["bfloat16","float32"],default="bfloat16")
     p.add_argument("--device",choices=["cuda","cpu"],default="cuda")
     p.add_argument("--limit",type=int,default=2)
+    p.add_argument("--ids",help="Comma-separated document IDs for an explicitly selected numerical diagnostic")
+    p.add_argument("--versions",help="Comma-separated fixed model versions for the diagnostic")
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args()
     ref,observed=load(a.ar,"ar"),load(a.candidate,a.arm)
     work=[]
+    ids=set(a.ids.split(",")) if a.ids else None
+    versions=set(a.versions.split(",")) if a.versions else None
     for key,o in observed.items():
+        if (ids is not None and key[1] not in ids) or (versions is not None and key[0] not in versions):
+            continue
         r=ref[key]
         if r["prompt_ids"]!=o["prompt_ids"]: raise ValueError("Prompt mismatch")
         x,y=r["answers"][0]["token_ids"],o["answers"][0]["token_ids"]
@@ -29,7 +35,7 @@ def main():
             work.append((key,r["prompt_ids"],x[:i],x[i],y[i]))
     if a.limit < 1: raise ValueError("Expected positive limit")
     with a.out.open("x") as f:
-        f.write(json.dumps({"scope":"HF cached sequential vs no-cache full-prefix and causal extension on the SAME first mismatching prefix; numerical diagnostics only. Different engine may give another answer. GPU kernels may differ by dtype and by shape.","n_greedy_pairs":len(observed),"n_nonterminal_divergences":len(work),"dtype":a.dtype,"device":a.device})+"\n"); f.flush()
+        f.write(json.dumps({"scope":"HF cached sequential vs no-cache full-prefix and causal extension on the SAME first mismatching prefix; numerical diagnostics only. Different engine may give another answer. GPU kernels may differ by dtype and by shape.","n_greedy_pairs_before_filter":len(observed),"selected_ids":sorted(ids) if ids else None,"selected_versions":sorted(versions) if versions else None,"n_nonterminal_divergences":len(work),"dtype":a.dtype,"device":a.device})+"\n"); f.flush()
         if not work: return
         import torch
         import transformers

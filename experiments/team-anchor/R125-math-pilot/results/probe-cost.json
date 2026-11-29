@@ -1,0 +1,34 @@
+{
+  "completed_grid_sample_s_by_arm_version": {
+    "ar": {
+      "cloud": 14.137302827090025,
+      "minus": 14.217700641602278,
+      "plus": 18.421475648880005
+    },
+    "lookup2": {
+      "cloud": 58.73937390744686,
+      "minus": 56.03818202763796,
+      "plus": 57.130004208534956
+    },
+    "lookup4": {
+      "cloud": 56.736941173672676,
+      "minus": 55.171211913228035,
+      "plus": 56.04624395444989
+    },
+    "mtp1": {
+      "cloud": 18.81091060489416,
+      "minus": 17.624350011348724,
+      "plus": 17.197185274213552
+    },
+    "mtp2": {
+      "cloud": 31.818192023783922,
+      "minus": 29.7526436150074,
+      "plus": 34.849924087524414
+    }
+  },
+  "research_calibration_sampling_s": 536.6916419193149,
+  "scope": "All completed primary sampling groups, including rejected arms; real calibration sweeps, excluding setup, warmup, greedy and profiling.",
+  "eligible_decoder": null,
+  "charged_probe_s": null,
+  "explanation": "No deployable SD action at lock. No probe debit assigned to routine AR fallback."
+}

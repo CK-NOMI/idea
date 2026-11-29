@@ -1,0 +1,37 @@
+{
+  "ar": {
+    "dir": "results/cal-fixed/ar",
+    "split": "cal",
+    "complete": true,
+    "bench_sha256": "46e6eb5c5f0d1f3a80e80f417df9cb09d9ad640670d56eef5ec7b2961b8afee1",
+    "instrument_sha256": "7f700ee03d4df61135e6b83948074feda10734811694a3d59362ab699ad41973"
+  },
+  "lookup2": {
+    "dir": "results/cal-fixed/lookup2",
+    "split": "cal",
+    "complete": true,
+    "bench_sha256": "493f7ee9fa548cc8db57243320e962cacd108014ae63ab24868662c819d7164d",
+    "instrument_sha256": "7f700ee03d4df61135e6b83948074feda10734811694a3d59362ab699ad41973"
+  },
+  "lookup4": {
+    "dir": "results/cal-fixed/lookup4",
+    "split": "cal",
+    "complete": true,
+    "bench_sha256": "3e717ceaf5b967b225a6d95367a4dbbbadc66bfb94888856cb44997476fcc1f4",
+    "instrument_sha256": "7f700ee03d4df61135e6b83948074feda10734811694a3d59362ab699ad41973"
+  },
+  "mtp1": {
+    "dir": "results/cal-fixed/mtp1",
+    "split": "cal",
+    "complete": true,
+    "bench_sha256": "30580bfedbb2ced6dff258ddc18f024f142b1861404082466da462bc0c30b823",
+    "instrument_sha256": "7f700ee03d4df61135e6b83948074feda10734811694a3d59362ab699ad41973"
+  },
+  "mtp2": {
+    "dir": "results/cal-resume-5/mtp2",
+    "split": "cal",
+    "complete": true,
+    "bench_sha256": "5d8bcc215ec9576645d815bf434fab6f6c50b4fd01fd0bafc0d44cd1c95711e1",
+    "instrument_sha256": "21eae42ea37c3bb1090477beb2fbc659e2161bd0e6778d5479bd84169f4dd35d"
+  }
+}

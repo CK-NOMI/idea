@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "synthetic CPU checks only",
+  "checks": [
+    "timing vs verifier divergence",
+    "no eligible SD",
+    "cross-engine time/quality gates",
+    "technical-only continuation, two edges and cloud",
+    "altered TCP hash rejected"
+  ]
+}
