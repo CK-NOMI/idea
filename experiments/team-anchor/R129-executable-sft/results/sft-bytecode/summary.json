@@ -1,0 +1,7 @@
+{
+  "setup_seconds": 4.488297060132027,
+  "training_seconds": 516.0254589952528,
+  "adapter_write_seconds": 0.04259301349520683,
+  "peak_allocated_bytes": 9871691264,
+  "peak_reserved_bytes": 13159628800
+}

@@ -1,0 +1,115 @@
+{
+  "condition": "brief",
+  "engine": "vllm_ar",
+  "dataset_sha256": "5b938b11f2fe901283320d8a0d3a311bd3db37b074f972b14500da4b6ce4c0d4",
+  "cohort_size": 128,
+  "evaluated_group_count": 128,
+  "limit": null,
+  "evaluator_sha256": "6aadad760a8ccccc5867ac5e742490e316c73cbafdb25d9aacce41a2058f4ca1",
+  "contracts_sha256": "6e6aa69efbb94a3f400dcbad09e5c7b1d01a8b8f93c02a67fb58011da1c091dc",
+  "model": {
+    "location": "/root/rivermind-data/hfl-math-r129/weights/brief",
+    "files": {
+      "config.json": {
+        "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+        "bytes": 2907
+      },
+      "merges.txt": {
+        "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "bytes": 3353259
+      },
+      "model.safetensors-00001-of-00001.safetensors": {
+        "sha256": "8e5c4a2f10cb7500e4943c56b5aab66a50c0ba828e53ecfb1b7a5511ac3ebbf9",
+        "bytes": 1746942600
+      },
+      "model.safetensors.index.json": {
+        "sha256": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e",
+        "bytes": 50900
+      },
+      "tokenizer.json": {
+        "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "bytes": 12807982
+      },
+      "tokenizer_config.json": {
+        "sha256": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+        "bytes": 16709
+      },
+      "vocab.json": {
+        "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "bytes": 6722759
+      }
+    }
+  },
+  "tokenizer": {
+    "location": "/root/rivermind-data/hfl-math-r129/weights/brief",
+    "files": {
+      "config.json": {
+        "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+        "bytes": 2907
+      },
+      "merges.txt": {
+        "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "bytes": 3353259
+      },
+      "model.safetensors-00001-of-00001.safetensors": {
+        "sha256": "8e5c4a2f10cb7500e4943c56b5aab66a50c0ba828e53ecfb1b7a5511ac3ebbf9",
+        "bytes": 1746942600
+      },
+      "model.safetensors.index.json": {
+        "sha256": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e",
+        "bytes": 50900
+      },
+      "tokenizer.json": {
+        "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "bytes": 12807982
+      },
+      "tokenizer_config.json": {
+        "sha256": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+        "bytes": 16709
+      },
+      "vocab.json": {
+        "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "bytes": 6722759
+      }
+    }
+  },
+  "adapter": null,
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.6",
+  "vllm": "0.17.1",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "seed_root": 1290420,
+  "seed_contract": "SHA256 of fixed experiment id, root seed and question id. HF samples a four-row batch; vLLM gives each member a deterministically derived seed.",
+  "sampling": {
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "max_new_tokens": 256,
+    "num_return_sequences": 4,
+    "eos_token_id": 248046,
+    "pad_token_id": 248044,
+    "use_cache": true
+  },
+  "vllm_engine_options": {
+    "dtype": "bfloat16",
+    "max_model_len": 1024,
+    "max_num_seqs": 4,
+    "enable_prefix_caching": false,
+    "gpu_memory_utilization": 0.65,
+    "disable_log_stats": false,
+    "enforce_eager": false,
+    "trust_remote_code": false,
+    "seed": 1290420,
+    "generation_config": "vllm"
+  },
+  "vllm_top_k": -1,
+  "vllm_ignore_implicit_eos": true,
+  "weights_load_s": 49.587303534150124,
+  "fingerprint_s": 1.6473768763244152,
+  "warmup_group_s": 10.636016748845577,
+  "group_timing_contract": "Paired local serial groups. group_s includes rendering, tokenization, generation, transfers, decoding and grading. Excludes load, warmup and JSON writes. vLLM transfers are inside the blocking generate call and not separately estimated. Per-answer token counts are trimmed at first EOS; no per-answer timing.",
+  "memory_contract": "CUDA worker allocation is opaque to this evaluator; scalar is null."
+}

@@ -1,0 +1,1 @@
+../hfl-math-pilot-01/vllm-env/bin/python -u -B code/evaluate.py --backend vllm --model weights/brief --data data/test.jsonl --out results/eval-brief --condition brief --group-size 4 --max-new-tokens 256 

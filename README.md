@@ -4310,3 +4310,9 @@ H未执行：只有真实训练部署确实将同一合法GRPO组跨区域分配
 - 起点 `d265130`，GPU 前规约 `c07aaad`。按 R125–127 实际时钟复算，免费跳过全同奖励组，四客户端同步临界路径代理仅 1.000–1.060×；额外免费删除保留组前向重放后，R126 也只有 1.142–1.153×。原 GSM8K 奖励的严格提前终止上界约 1.006–1.008×。[负结果和界](experiments/team-anchor/R128-structural-speedup/report.md#旧动作的关键路径上界)
 - RTX 3090、固定 Qwen3.5-0.8B，32 道新题、两引擎、三形式，共 192 个四答组。简短推理 AR 和原生 MTP1 分别答对 26/128、28/128，直接数字与一行算式仅 1–2/128。逐题读取 gold 的免费六路选优相对较快 AR/简短推理仅 1.901×；冻结模型初筛未获等质量两倍生成证据。[原始运行和选优](experiments/team-anchor/R128-structural-speedup/results/action-comparison.json)
 - 紧凑算术指令在官方 GSM8K 的 4,848/7,473 条训练标签通过重新执行。未覆盖题保留原解答，全语料标签 689,403→309,414 token（2.228×），尚未训练新策略。需独立验证同质量生成、慢组 p95、正式聚合反馈及同委托平坦对照。G1/G2/G5/G6 未过；G3/G4/G7 部分。[报告、门槛与复跑](experiments/team-anchor/R128-structural-speedup/report.md)
+
+### team-anchor/R129｜可执行数学动作的等预算训练与留出质量门
+
+- 起点 `8e91268`，训练前冻结 `a376a06`，留出前冻结 EOS 与分析 `47152b8`。固定官方 Qwen3.5-0.8B，RTX 3090，三臂同 1,024 题、128 次 LoRA 更新和 128 题 × 四答 vLLM AR 留出。正式 SFT、合并、评估全部退出 0；首次 GPU 预检 OOM 保留。每个导出 15 个原生 MTP 张量不变。[实验与复跑](experiments/team-anchor/R129-executable-sft/report.md)
+- 普通文本／中缀程序／紧凑指令分别 97／47／14 对（512 答），最弱分区 7.81%／0.78%／0%，局部串行生成和评分 64.550／33.746／27.742 s，SFT 更新 474.948／520.526／516.025 s。紧凑指令 2.327× 局部加速伴随显著降质。逐题保质免费选优 1.699×，四端同波代理 1.407×；放宽至仅匹配总体及最弱分区得到 1.997× 串行，上界限于本次三臂与计时。仅解析失败触发回退也更慢且少答对。[正式结果](experiments/team-anchor/R129-executable-sft/results/pilot-analysis.json) · [宽松精确 Oracle](experiments/team-anchor/R129-executable-sft/results/point-quality-oracle.json)
+- **停止该表示进入 HFL × SD 下一阶段。** 正式微批下紧凑指令训练填充 token 增加 50.8%；短格式标记离线回放只有 1.186× 填充 token 改善。G1/G2/G5/G6 未过，G3/G4/G7 部分。后继结构候选需要先找不同正式版本下的真实通信与验证共享资源时序。[短提示核算](experiments/team-anchor/R129-executable-sft/counterfactual-prompt-budget.md) · [后续筛查](experiments/team-anchor/R129-executable-sft/post-gate-research.md)

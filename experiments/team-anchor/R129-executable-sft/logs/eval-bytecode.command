@@ -1,0 +1,1 @@
+../hfl-math-pilot-01/vllm-env/bin/python -u -B code/evaluate.py --backend vllm --model weights/bytecode --data data/test.jsonl --out results/eval-bytecode --condition bytecode --group-size 4 --max-new-tokens 256 

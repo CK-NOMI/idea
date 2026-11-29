@@ -1,0 +1,1 @@
+../hfl-math-pilot-01/vllm-env/bin/python -u -B code/evaluate.py --backend vllm --model weights/expression --data data/test.jsonl --out results/eval-expression --condition expression --group-size 4 --max-new-tokens 256 

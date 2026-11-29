@@ -1,0 +1,188 @@
+INFO 11-29 15:14:20 [utils.py:238] non-default args: {'tokenizer': 'weights/brief', 'dtype': 'bfloat16', 'seed': 1290420, 'max_model_len': 1024, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.65, 'max_num_seqs': 4, 'generation_config': 'vllm', 'model': 'weights/brief'}
+INFO 11-29 15:14:20 [model.py:531] Resolved architecture: Qwen3_5ForConditionalGeneration
+INFO 11-29 15:14:20 [model.py:1554] Using max model len 1024
+INFO 11-29 15:14:20 [scheduler.py:231] Chunked prefill is enabled with max_num_batched_tokens=4096.
+INFO 11-29 15:14:22 [config.py:544] Setting attention block size to 544 tokens to ensure that attention page size is >= mamba page size.
+INFO 11-29 15:14:22 [config.py:575] Padding mamba page size by 2.64% to ensure that mamba page size and attention page size are exactly equal.
+INFO 11-29 15:14:22 [vllm.py:747] Asynchronous scheduling is enabled.
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:39 [core.py:101] Initializing a V1 LLM engine (v0.17.1) with config: model='weights/brief', speculative_config=None, tokenizer='weights/brief', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1024, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=1290420, served_model_name=weights/brief, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 8, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:42 [parallel_state.py:1393] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://<internal-endpoint> backend=nccl
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:42 [parallel_state.py:1715] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:49 [base.py:106] Offloader set to NoopOffloader
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:49 [gpu_model_runner.py:4291] Starting to load model weights/brief...
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:50 [cuda.py:453] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:50 [mm_encoder_attention.py:215] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore_DP0 pid=10324) /root/rivermind-data/hfl-math-pilot-01/vllm-env/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2059: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+(EngineCore_DP0 pid=10324)   a_major_mode: tcgen05.OperandMajorMode,
+(EngineCore_DP0 pid=10324) /root/rivermind-data/hfl-math-pilot-01/vllm-env/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2061: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+(EngineCore_DP0 pid=10324)   b_major_mode: tcgen05.OperandMajorMode,
+(EngineCore_DP0 pid=10324) /root/rivermind-data/hfl-math-pilot-01/vllm-env/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2064: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore_DP0 pid=10324)   c_layout: utils.LayoutEnum,
+(EngineCore_DP0 pid=10324) /root/rivermind-data/hfl-math-pilot-01/vllm-env/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_grouped_gemm.py:1920: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore_DP0 pid=10324)   c_layout: utils.LayoutEnum,
+(EngineCore_DP0 pid=10324) /root/rivermind-data/hfl-math-pilot-01/vllm-env/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_grouped_gemm_swiglu_fusion.py:2269: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore_DP0 pid=10324)   c_layout: utils.LayoutEnum,
+(EngineCore_DP0 pid=10324) /root/rivermind-data/hfl-math-pilot-01/vllm-env/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_swiglu_fusion.py:3028: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore_DP0 pid=10324)   c_layout: utils.LayoutEnum,
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:50 [cuda.py:405] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:50 [flash_attn.py:587] Using FlashAttention version 2
+(EngineCore_DP0 pid=10324) <frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+(EngineCore_DP0 pid=10324) <frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(EngineCore_DP0 pid=10324) Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(EngineCore_DP0 pid=10324) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.17it/s]
+(EngineCore_DP0 pid=10324) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.17it/s]
+(EngineCore_DP0 pid=10324) 
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:51 [default_loader.py:293] Loading weights took 0.74 seconds
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:52 [gpu_model_runner.py:4374] Model loading took 1.72 GiB memory and 1.915116 seconds
+(EngineCore_DP0 pid=10324) INFO 11-29 15:14:52 [gpu_model_runner.py:5290] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items of the maximum feature size.
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:02 [backends.py:916] Using cache directory: /root/rivermind-data/hfl-math-r129/../hfl-math-pilot-01/cache/vllm/torch_compile_cache/d227196645/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:02 [backends.py:976] Dynamo bytecode transform time: 6.19 s
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:04 [backends.py:350] Cache the graph of compile range (1, 4096) for later use
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:06 [backends.py:366] Compiling a graph for compile range (1, 4096) takes 1.78 s
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:06 [monitor.py:35] torch.compile takes 9.82 s in total
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:06 [decorators.py:580] saving AOT compiled function to /root/rivermind-data/hfl-math-r129/../hfl-math-pilot-01/cache/vllm/torch_compile_cache/torch_aot_compile/af303dd486d3d2d534b3f6011b9adea2a85009a318aefe381c50af848e0b5edc/rank_0_0/model
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:07 [decorators.py:588] saved AOT compiled function to /root/rivermind-data/hfl-math-r129/../hfl-math-pilot-01/cache/vllm/torch_compile_cache/torch_aot_compile/af303dd486d3d2d534b3f6011b9adea2a85009a318aefe381c50af848e0b5edc/rank_0_0/model
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:08 [gpu_worker.py:424] Available KV cache memory: 12.23 GiB
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:08 [kv_cache_utils.py:1314] GPU KV cache size: 266,560 tokens
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:08 [kv_cache_utils.py:1319] Maximum concurrency for 1,024 tokens per request: 392.60x
+(EngineCore_DP0 pid=10324) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  75%|███████▌  | 3/4 [00:00<00:00, 22.09it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 4/4 [00:00<00:00, 19.43it/s]
+(EngineCore_DP0 pid=10324) Capturing CUDA graphs (decode, FULL):   0%|          | 0/3 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  67%|██████▋   | 2/3 [00:00<00:00, 14.03it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 3/3 [00:00<00:00, 15.03it/s]
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:09 [gpu_model_runner.py:5396] Graph capturing finished in 1 secs, took 0.05 GiB
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:09 [core.py:282] init engine (profile, create kv cache, warmup model) took 17.03 seconds
+(EngineCore_DP0 pid=10324) INFO 11-29 15:15:09 [vllm.py:747] Asynchronous scheduling is enabled.
+INFO 11-29 15:15:09 [llm.py:388] Supported tasks: ['generate']
+test-1215 0.7473 [0, 0, 0, 0]
+test-368 0.3759 [1, 0, 0, 0]
+test-120 0.3114 [0, 0, 0, 0]
+test-635 0.5687 [1, 0, 0, 0]
+test-80 0.3996 [1, 0, 0, 1]
+test-94 0.4893 [0, 0, 0, 0]
+test-277 0.6372 [0, 0, 0, 0]
+test-152 0.5107 [0, 0, 1, 1]
+test-153 0.639 [0, 0, 0, 0]
+test-1268 0.503 [0, 1, 0, 0]
+test-1088 0.8151 [0, 0, 0, 0]
+test-194 0.2951 [1, 0, 1, 0]
+test-443 0.7454 [0, 0, 0, 0]
+test-438 0.625 [0, 0, 0, 0]
+test-570 0.5646 [0, 0, 0, 0]
+test-1247 0.4316 [0, 0, 0, 0]
+test-427 0.5305 [0, 0, 0, 0]
+test-1141 0.5617 [0, 0, 0, 0]
+INFO 11-29 15:15:30 [loggers.py:259] Engine 000: Avg prompt throughput: 366.1 tokens/s, Avg generation throughput: 341.5 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%
+test-1316 0.4068 [0, 0, 0, 0]
+test-1186 0.2768 [0, 0, 0, 0]
+test-180 0.6066 [0, 0, 1, 1]
+test-327 0.529 [0, 0, 0, 0]
+test-384 0.3615 [0, 0, 0, 1]
+test-346 0.5161 [0, 1, 0, 0]
+test-874 0.5192 [0, 1, 1, 0]
+test-975 0.8778 [1, 0, 0, 0]
+test-911 0.4325 [0, 0, 0, 0]
+test-409 0.6235 [0, 0, 0, 0]
+test-1270 0.6386 [0, 0, 0, 0]
+test-1026 0.8736 [0, 0, 0, 0]
+test-264 0.3734 [0, 0, 0, 0]
+test-1114 0.4404 [0, 0, 0, 0]
+test-227 0.7043 [0, 0, 0, 0]
+test-1155 0.2903 [0, 1, 0, 0]
+test-613 0.3792 [0, 0, 0, 0]
+test-703 0.5542 [0, 0, 0, 0]
+test-217 0.3006 [1, 1, 0, 0]
+INFO 11-29 15:15:40 [loggers.py:259] Engine 000: Avg prompt throughput: 653.8 tokens/s, Avg generation throughput: 753.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+test-470 0.4854 [1, 0, 0, 0]
+test-1272 0.6716 [0, 0, 0, 0]
+test-437 0.5224 [0, 0, 1, 0]
+test-707 0.3632 [0, 0, 0, 0]
+test-775 0.6387 [0, 0, 1, 1]
+test-472 0.5045 [1, 1, 0, 1]
+test-453 0.7673 [0, 1, 0, 1]
+test-1274 0.4628 [0, 0, 0, 0]
+test-592 0.3925 [0, 1, 0, 1]
+test-287 0.4516 [0, 0, 0, 1]
+test-22 0.4721 [0, 0, 0, 1]
+test-69 0.4466 [0, 1, 1, 0]
+test-960 0.7014 [0, 0, 0, 0]
+test-677 0.4258 [1, 0, 0, 1]
+test-957 0.2576 [1, 1, 1, 1]
+test-195 0.3842 [0, 1, 0, 0]
+test-929 0.3275 [1, 1, 1, 1]
+test-414 0.2812 [0, 0, 0, 0]
+test-664 0.4249 [0, 0, 0, 0]
+test-111 0.4652 [0, 0, 0, 0]
+test-283 0.6272 [0, 0, 0, 0]
+INFO 11-29 15:15:50 [loggers.py:259] Engine 000: Avg prompt throughput: 788.7 tokens/s, Avg generation throughput: 741.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+test-92 0.3944 [1, 1, 0, 0]
+test-891 0.3309 [0, 1, 0, 0]
+test-1278 0.4055 [1, 1, 0, 0]
+test-935 0.855 [0, 0, 0, 0]
+test-347 0.5191 [0, 0, 1, 0]
+test-323 0.8516 [0, 0, 0, 0]
+test-755 0.2948 [0, 0, 1, 1]
+test-363 0.5022 [0, 0, 0, 0]
+test-991 0.7051 [0, 0, 0, 0]
+test-340 0.3928 [0, 0, 1, 0]
+test-415 0.8572 [0, 0, 0, 0]
+test-584 0.9012 [0, 0, 0, 0]
+test-740 0.4616 [1, 0, 0, 1]
+test-1207 0.5828 [0, 0, 0, 0]
+test-965 0.5634 [0, 0, 0, 0]
+test-460 0.4601 [0, 0, 0, 0]
+test-3 0.2478 [0, 1, 1, 0]
+test-7 0.5752 [0, 0, 0, 0]
+INFO 11-29 15:16:00 [loggers.py:259] Engine 000: Avg prompt throughput: 770.3 tokens/s, Avg generation throughput: 752.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+test-920 0.4698 [0, 0, 0, 0]
+test-907 0.2564 [1, 1, 0, 1]
+test-1062 0.4758 [0, 0, 0, 0]
+test-543 0.3693 [1, 1, 0, 0]
+test-1124 0.3975 [0, 0, 0, 0]
+test-783 0.6387 [1, 1, 0, 0]
+test-1139 0.7333 [0, 0, 0, 1]
+test-840 0.4153 [0, 0, 0, 1]
+test-747 0.5072 [0, 0, 0, 0]
+test-618 0.3929 [0, 0, 0, 0]
+test-1258 0.3238 [0, 1, 0, 1]
+test-198 0.615 [0, 0, 0, 0]
+test-433 0.4005 [0, 1, 0, 0]
+test-431 0.3017 [0, 0, 0, 0]
+test-712 0.4435 [0, 1, 0, 0]
+test-49 0.4257 [1, 0, 1, 1]
+test-380 0.3671 [0, 0, 0, 0]
+test-109 0.3601 [0, 0, 0, 0]
+test-696 0.8871 [0, 0, 0, 0]
+test-171 0.5278 [1, 0, 0, 0]
+test-84 0.6036 [0, 0, 0, 0]
+test-509 0.3513 [0, 0, 0, 0]
+INFO 11-29 15:16:10 [loggers.py:259] Engine 000: Avg prompt throughput: 817.5 tokens/s, Avg generation throughput: 737.7 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%
+test-1094 0.6571 [0, 0, 0, 0]
+test-294 0.4433 [0, 0, 0, 0]
+test-335 0.4575 [1, 1, 1, 0]
+test-301 0.4463 [0, 0, 0, 0]
+test-263 0.4759 [0, 1, 0, 1]
+test-803 0.466 [0, 0, 0, 0]
+test-388 0.3451 [1, 0, 1, 1]
+test-976 0.6613 [0, 0, 0, 0]
+test-1072 0.3787 [0, 0, 0, 0]
+test-639 0.5697 [0, 0, 1, 0]
+test-102 0.4381 [0, 0, 0, 0]
+test-334 0.5242 [0, 1, 1, 1]
+test-660 0.5893 [0, 0, 0, 0]
+test-964 0.7317 [0, 1, 0, 0]
+test-706 0.4364 [0, 0, 0, 0]
+test-709 0.893 [0, 0, 0, 0]
+test-893 0.3855 [0, 1, 0, 0]
+test-985 0.4192 [0, 0, 1, 0]
+test-698 0.461 [0, 0, 0, 0]
+INFO 11-29 15:16:20 [loggers.py:259] Engine 000: Avg prompt throughput: 679.1 tokens/s, Avg generation throughput: 722.8 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.6%, Prefix cache hit rate: 0.0%
+test-1040 0.5468 [0, 0, 0, 0]
+test-621 0.2635 [0, 0, 0, 0]
+test-1036 0.2929 [1, 1, 0, 0]
+test-1127 0.5365 [0, 0, 0, 0]
+test-895 0.4213 [1, 1, 0, 0]
+test-1068 0.5067 [0, 0, 0, 0]
+test-861 0.4611 [0, 0, 0, 0]
+test-1227 0.5511 [0, 0, 0, 0]
+test-1087 0.6308 [1, 0, 0, 0]
+test-4 0.4258 [0, 1, 0, 0]
+test-1304 0.4414 [1, 0, 0, 0]
+[rank0]:[W1129 15:16:25.278317724 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
