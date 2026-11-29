@@ -1,0 +1,11 @@
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 5762.11it/s]
+Traceback (most recent call last):
+  File "/root/rivermind-data/hfl-math-r129/code/sft.py", line 277, in <module>
+    main()
+  File "/root/rivermind-data/hfl-math-r129/code/sft.py", line 271, in main
+    train(args)
+  File "/root/rivermind-data/hfl-math-r129/code/sft.py", line 194, in train
+    per_token = F.cross_entropy(logits.float().transpose(1, 2), targets, ignore_index=-100, reduction="none")
+                                ^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.53 GiB. GPU 0 has a total capacity of 23.56 GiB of which 972.00 MiB is free. Including non-PyTorch memory, this process has 22.60 GiB memory in use. Of the allocated memory 21.93 GiB is allocated by PyTorch, and 369.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

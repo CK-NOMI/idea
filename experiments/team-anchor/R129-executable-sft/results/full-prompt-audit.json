@@ -1,0 +1,163 @@
+{
+  "scope": "Exact deployed tokenizer and real rendered chat prompts, including operand lists, grammar instructions, and end-of-turn label. Excludes batch padding, GPU operations, execution, and quality.",
+  "seed": 1290931,
+  "pilot_rows": 1024,
+  "groups": {
+    "client-0": {
+      "brief": {
+        "examples": 2067,
+        "prompt_tokens": 147335,
+        "target_tokens_including_eos": 142901,
+        "unbatched_sequence_tokens": 290236,
+        "longest_sequence": 299,
+        "ratio_vs_brief": 1.0
+      },
+      "bytecode": {
+        "examples": 2067,
+        "prompt_tokens": 461169,
+        "target_tokens_including_eos": 67820,
+        "unbatched_sequence_tokens": 528989,
+        "longest_sequence": 455,
+        "ratio_vs_brief": 0.5486616923981406
+      },
+      "expression": {
+        "examples": 2067,
+        "prompt_tokens": 502881,
+        "target_tokens_including_eos": 81439,
+        "unbatched_sequence_tokens": 584320,
+        "longest_sequence": 475,
+        "ratio_vs_brief": 0.49670728368017525
+      }
+    },
+    "client-1": {
+      "brief": {
+        "examples": 1810,
+        "prompt_tokens": 152063,
+        "target_tokens_including_eos": 155492,
+        "unbatched_sequence_tokens": 307555,
+        "longest_sequence": 377,
+        "ratio_vs_brief": 1.0
+      },
+      "bytecode": {
+        "examples": 1810,
+        "prompt_tokens": 431116,
+        "target_tokens_including_eos": 75848,
+        "unbatched_sequence_tokens": 506964,
+        "longest_sequence": 550,
+        "ratio_vs_brief": 0.6066604334824564
+      },
+      "expression": {
+        "examples": 1810,
+        "prompt_tokens": 468808,
+        "target_tokens_including_eos": 89836,
+        "unbatched_sequence_tokens": 558644,
+        "longest_sequence": 571,
+        "ratio_vs_brief": 0.5505384466672872
+      }
+    },
+    "client-2": {
+      "brief": {
+        "examples": 1815,
+        "prompt_tokens": 174669,
+        "target_tokens_including_eos": 181283,
+        "unbatched_sequence_tokens": 355952,
+        "longest_sequence": 426,
+        "ratio_vs_brief": 1.0
+      },
+      "bytecode": {
+        "examples": 1815,
+        "prompt_tokens": 458269,
+        "target_tokens_including_eos": 84807,
+        "unbatched_sequence_tokens": 543076,
+        "longest_sequence": 608,
+        "ratio_vs_brief": 0.6554368081078892
+      },
+      "expression": {
+        "examples": 1815,
+        "prompt_tokens": 497085,
+        "target_tokens_including_eos": 101096,
+        "unbatched_sequence_tokens": 598181,
+        "longest_sequence": 635,
+        "ratio_vs_brief": 0.5950573488626352
+      }
+    },
+    "client-3": {
+      "brief": {
+        "examples": 1781,
+        "prompt_tokens": 217720,
+        "target_tokens_including_eos": 217116,
+        "unbatched_sequence_tokens": 434836,
+        "longest_sequence": 481,
+        "ratio_vs_brief": 1.0
+      },
+      "bytecode": {
+        "examples": 1781,
+        "prompt_tokens": 502278,
+        "target_tokens_including_eos": 99354,
+        "unbatched_sequence_tokens": 601632,
+        "longest_sequence": 655,
+        "ratio_vs_brief": 0.7227607574065209
+      },
+      "expression": {
+        "examples": 1781,
+        "prompt_tokens": 542216,
+        "target_tokens_including_eos": 118507,
+        "unbatched_sequence_tokens": 660723,
+        "longest_sequence": 681,
+        "ratio_vs_brief": 0.6581214820734256
+      }
+    },
+    "full": {
+      "brief": {
+        "examples": 7473,
+        "prompt_tokens": 691787,
+        "target_tokens_including_eos": 696792,
+        "unbatched_sequence_tokens": 1388579,
+        "longest_sequence": 481,
+        "ratio_vs_brief": 1.0
+      },
+      "bytecode": {
+        "examples": 7473,
+        "prompt_tokens": 1852832,
+        "target_tokens_including_eos": 327829,
+        "unbatched_sequence_tokens": 2180661,
+        "longest_sequence": 655,
+        "ratio_vs_brief": 0.6367697684325991
+      },
+      "expression": {
+        "examples": 7473,
+        "prompt_tokens": 2010990,
+        "target_tokens_including_eos": 390878,
+        "unbatched_sequence_tokens": 2401868,
+        "longest_sequence": 681,
+        "ratio_vs_brief": 0.5781246096788
+      }
+    },
+    "matched-sft-prefix": {
+      "brief": {
+        "examples": 1024,
+        "prompt_tokens": 94946,
+        "target_tokens_including_eos": 96515,
+        "unbatched_sequence_tokens": 191461,
+        "longest_sequence": 391,
+        "ratio_vs_brief": 1.0
+      },
+      "bytecode": {
+        "examples": 1024,
+        "prompt_tokens": 253945,
+        "target_tokens_including_eos": 47018,
+        "unbatched_sequence_tokens": 300963,
+        "longest_sequence": 556,
+        "ratio_vs_brief": 0.6361612557025282
+      },
+      "expression": {
+        "examples": 1024,
+        "prompt_tokens": 275604,
+        "target_tokens_including_eos": 55378,
+        "unbatched_sequence_tokens": 330982,
+        "longest_sequence": 580,
+        "ratio_vs_brief": 0.5784634813977799
+      }
+    }
+  }
+}
