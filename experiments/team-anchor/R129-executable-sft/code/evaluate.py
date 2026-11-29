@@ -211,7 +211,7 @@ def eval_group_vllm(row, llm, tokenizer, opts, seed, condition,
     member_seeds = [group_seed(seed, i) % (2**31 - 1) for i in range(opts["num_return_sequences"])]
     sp = [sampling_params(temperature=opts["temperature"], top_p=opts["top_p"], top_k=-1,
                           max_tokens=opts["max_new_tokens"], seed=member_seed,
-                          stop_token_ids=[opts["eos_token_id"]], ignore_eos=False)
+                          stop_token_ids=[opts["eos_token_id"]], ignore_eos=True)
           for member_seed in member_seeds]
     batch = [{"prompt_token_ids": source_ids} for _ in sp]
     boundary = time.perf_counter()
@@ -352,6 +352,7 @@ def run(args):
         "seed_contract": "SHA256 of fixed experiment id, root seed and question id. HF samples a four-row batch; vLLM gives each member a deterministically derived seed.",
         "sampling": options, "vllm_engine_options": engine_options,
         "vllm_top_k": -1 if vllm_version else None,
+        "vllm_ignore_implicit_eos": True if vllm_version else None,
         "weights_load_s": load_s, "fingerprint_s": fingerprints_s,
         "warmup_group_s": warm["group_s"],
         "group_timing_contract": "Paired local serial groups. group_s includes rendering, tokenization, generation, transfers, decoding and grading. Excludes load, warmup and JSON writes. vLLM transfers are inside the blocking generate call and not separately estimated. Per-answer token counts are trimmed at first EOS; no per-answer timing.",
