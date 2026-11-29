@@ -1,0 +1,9 @@
+{
+  "scope": "Internal service address in runtime logs only",
+  "changed": {
+    "logs/fixed-native.log": {
+      "local_sha256": "4fa400a6a814827e6725419bcc1902ccdc66142dcc5d31f4af3fd97a464151e2",
+      "public_sha256": "7ad69ff277360a74db710c4339f5dbfd0ef0495206668b4ffe57e590b55acfad"
+    }
+  }
+}

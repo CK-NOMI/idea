@@ -1,0 +1,1 @@
+PYTHONPATH=../hfl-math-pilot-01/code HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4 ../hfl-math-pilot-01/train-env/bin/python -u -B code/sync_branch.py --model ../hfl-math-pilot-01/models/qwen --archive ../hfl-math-pilot-01/results/training/snapshots.pt --warmup ../hfl-math-pilot-01/data/data.jsonl --data data/train.jsonl --out results/sync

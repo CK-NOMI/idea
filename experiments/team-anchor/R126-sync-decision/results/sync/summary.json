@@ -1,0 +1,202 @@
+{
+  "scope": "Paired schedule intervention from one observed archived regional state. One serial GPU; no real WAN, no time-to-quality claim.",
+  "provenance": {
+    "archive_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b",
+    "data_sha256": "53f080d27877e4870ef6a192d0fe68e4465f774d9f58f582a0b4fb117b7faa45",
+    "snapshot_sha256": "b011c0629dfe2d22c73540a71bd0d62446e034379b38056f49ee09d7c7bd1800",
+    "script_sha256": "0649b19839fd7759d49c0ed0d8f035ef14c069d6e1540972f7fc7feeb39f10d8",
+    "vocabulary_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+  },
+  "environment": {
+    "torch": "2.5.1+cu124",
+    "transformers": "5.3.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "max_completion_tokens": 256,
+  "fixed_four_answers": 4,
+  "startup_seconds": 3.0739191621541977,
+  "branches": {
+    "early": {
+      "generation_seconds": 69.36861973255873,
+      "branch_group_elapsed_s": 73.1869336143136,
+      "reward_seconds": 0.00722900778055191,
+      "forward_replay_seconds": 3.635703667998314,
+      "backward_seconds": 0.06992536783218384,
+      "optimizer_seconds": 0.08174281939864159,
+      "nonzero_group": 4,
+      "eos_count": 31,
+      "new_token_count": 3556,
+      "correct": 7,
+      "answers": 32,
+      "cloud_reduction_seconds": 0.00022096559405326843,
+      "cloud_payload_logical_bytes": 16384
+    },
+    "late": {
+      "generation_seconds": 69.76996959000826,
+      "branch_group_elapsed_s": 73.56286891177297,
+      "reward_seconds": 0.00664844736456871,
+      "forward_replay_seconds": 3.675509139895439,
+      "backward_seconds": 0.06960533559322357,
+      "optimizer_seconds": 0.004768010228872299,
+      "nonzero_group": 4,
+      "eos_count": 31,
+      "new_token_count": 3559,
+      "correct": 7,
+      "answers": 32,
+      "cloud_reduction_seconds": 0.0001150965690612793,
+      "cloud_payload_logical_bytes": 16384
+    }
+  },
+  "cloud_events": [
+    {
+      "action": "early_first_cloud",
+      "reduction_seconds": 0.0001384541392326355,
+      "logical_model_payload_bytes": 8192
+    },
+    {
+      "action": "late_first_cloud",
+      "reduction_seconds": 5.557015538215637e-05,
+      "logical_model_payload_bytes": 8192
+    },
+    {
+      "action": "early",
+      "reduction_seconds": 8.251145482063293e-05,
+      "logical_model_payload_bytes": 8192
+    },
+    {
+      "action": "late",
+      "reduction_seconds": 5.9526413679122925e-05,
+      "logical_model_payload_bytes": 8192
+    }
+  ],
+  "region_aggregation": [
+    {
+      "branch": "early",
+      "wave": 0,
+      "reduction_seconds": 0.00016161054372787476
+    },
+    {
+      "branch": "late",
+      "wave": 0,
+      "reduction_seconds": 0.0001313723623752594
+    },
+    {
+      "branch": "early",
+      "wave": 1,
+      "reduction_seconds": 0.00018512830138206482
+    },
+    {
+      "branch": "late",
+      "wave": 1,
+      "reduction_seconds": 0.00011469796299934387
+    }
+  ],
+  "paired_groups": [
+    {
+      "wave": 0,
+      "client": 0,
+      "id": "train-5164",
+      "early_minus_late_group_s": 0.08876575902104378,
+      "early_minus_late_correct": 0,
+      "starting_weight_difference": {
+        "changed_coordinates": 9,
+        "l2": 0.009568319655954838,
+        "max_abs": 0.00390625
+      }
+    },
+    {
+      "wave": 0,
+      "client": 1,
+      "id": "train-1597",
+      "early_minus_late_group_s": 0.10317323356866837,
+      "early_minus_late_correct": 0,
+      "starting_weight_difference": {
+        "changed_coordinates": 9,
+        "l2": 0.009568319655954838,
+        "max_abs": 0.00390625
+      }
+    },
+    {
+      "wave": 0,
+      "client": 2,
+      "id": "train-2493",
+      "early_minus_late_group_s": 0.05059215798974037,
+      "early_minus_late_correct": 0,
+      "starting_weight_difference": {
+        "changed_coordinates": 10,
+        "l2": 0.009765625,
+        "max_abs": 0.00390625
+      }
+    },
+    {
+      "wave": 0,
+      "client": 3,
+      "id": "train-3634",
+      "early_minus_late_group_s": -0.1226029135286808,
+      "early_minus_late_correct": 0,
+      "starting_weight_difference": {
+        "changed_coordinates": 10,
+        "l2": 0.009765625,
+        "max_abs": 0.00390625
+      }
+    },
+    {
+      "wave": 1,
+      "client": 0,
+      "id": "train-905",
+      "early_minus_late_group_s": 0.15641142055392265,
+      "early_minus_late_correct": 0,
+      "starting_weight_difference": {
+        "changed_coordinates": 7,
+        "l2": 0.0070420922711491585,
+        "max_abs": 0.00390625
+      }
+    },
+    {
+      "wave": 1,
+      "client": 1,
+      "id": "train-294",
+      "early_minus_late_group_s": -0.47651543095707893,
+      "early_minus_late_correct": 0,
+      "starting_weight_difference": {
+        "changed_coordinates": 7,
+        "l2": 0.0070420922711491585,
+        "max_abs": 0.00390625
+      }
+    },
+    {
+      "wave": 1,
+      "client": 2,
+      "id": "train-5349",
+      "early_minus_late_group_s": 0.15164542943239212,
+      "early_minus_late_correct": 0,
+      "starting_weight_difference": {
+        "changed_coordinates": 18,
+        "l2": 0.0146484375,
+        "max_abs": 0.00390625
+      }
+    },
+    {
+      "wave": 1,
+      "client": 3,
+      "id": "train-5333",
+      "early_minus_late_group_s": -0.3274049535393715,
+      "early_minus_late_correct": 0,
+      "starting_weight_difference": {
+        "changed_coordinates": 18,
+        "l2": 0.0146484375,
+        "max_abs": 0.00390625
+      }
+    }
+  ],
+  "initial_region_difference": {
+    "changed_coordinates": 10,
+    "l2": 0.01923605054616928,
+    "max_abs": 0.0078125
+  },
+  "final_early_vs_late": {
+    "changed_coordinates": 1,
+    "l2": 0.00390625,
+    "max_abs": 0.00390625
+  }
+}

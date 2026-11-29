@@ -1,0 +1,56 @@
+{
+  "scope": "Finite synthetic existence witness. Observability, cost units and channels are constructed, not physical measurements.",
+  "ordinary_expected_cost": "10",
+  "including_verifier_signal_cost": "9",
+  "channel_cost": "1/5",
+  "net_fraction_saved": "1/10",
+  "eventual_both_bayes_cost": "8",
+  "weighted_overlap_before_ordinary": "2",
+  "weighted_overlap_before_extra_signal": "4/5",
+  "rows": [
+    {
+      "load": 0,
+      "X": "same ordinary prefix and device snapshot",
+      "S": 0,
+      "Y": 0,
+      "mass": "2/5",
+      "costs": [
+        "8",
+        "12"
+      ]
+    },
+    {
+      "load": 0,
+      "X": "same ordinary prefix and device snapshot",
+      "S": 1,
+      "Y": 0,
+      "mass": "1/10",
+      "costs": [
+        "8",
+        "12"
+      ]
+    },
+    {
+      "load": 1,
+      "X": "same ordinary prefix and device snapshot",
+      "S": 0,
+      "Y": 1,
+      "mass": "1/10",
+      "costs": [
+        "12",
+        "8"
+      ]
+    },
+    {
+      "load": 1,
+      "X": "same ordinary prefix and device snapshot",
+      "S": 1,
+      "Y": 1,
+      "mass": "2/5",
+      "costs": [
+        "12",
+        "8"
+      ]
+    }
+  ]
+}

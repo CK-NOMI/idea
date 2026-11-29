@@ -1,0 +1,78 @@
+{
+  "inputs_sha256": {
+    "rollouts.jsonl": "b6739067b8fc07429220839ca05c37cce08a57468a3d088dfff1865a0ce95b08",
+    "summary.json": "6f9f792a4e8f0938923670fbd6fec2802f4f6d5d604c25b9c6d13f9e563374d0",
+    "train.jsonl": "53f080d27877e4870ef6a192d0fe68e4465f774d9f58f582a0b4fb117b7faa45"
+  },
+  "context": "Pair uses the same rank-4 sampled batch seed; no claim of independent trajectory seeds within the same generator call or repeatability between backends.",
+  "groups": [
+    {
+      "id": "train-5164",
+      "wave": 0,
+      "client": 0,
+      "n_same_token_and_finish": 4,
+      "n_same_reward": 4
+    },
+    {
+      "id": "train-1597",
+      "wave": 0,
+      "client": 1,
+      "n_same_token_and_finish": 4,
+      "n_same_reward": 4
+    },
+    {
+      "id": "train-2493",
+      "wave": 0,
+      "client": 2,
+      "n_same_token_and_finish": 4,
+      "n_same_reward": 4
+    },
+    {
+      "id": "train-3634",
+      "wave": 0,
+      "client": 3,
+      "n_same_token_and_finish": 4,
+      "n_same_reward": 4
+    },
+    {
+      "id": "train-905",
+      "wave": 1,
+      "client": 0,
+      "n_same_token_and_finish": 3,
+      "n_same_reward": 4
+    },
+    {
+      "id": "train-294",
+      "wave": 1,
+      "client": 1,
+      "n_same_token_and_finish": 4,
+      "n_same_reward": 4
+    },
+    {
+      "id": "train-5349",
+      "wave": 1,
+      "client": 2,
+      "n_same_token_and_finish": 4,
+      "n_same_reward": 4
+    },
+    {
+      "id": "train-5333",
+      "wave": 1,
+      "client": 3,
+      "n_same_token_and_finish": 4,
+      "n_same_reward": 4
+    }
+  ],
+  "wave_counts": {
+    "0": {
+      "answers": 16,
+      "same_token_and_finish": 16,
+      "same_reward": 16
+    },
+    "1": {
+      "answers": 16,
+      "same_token_and_finish": 15,
+      "same_reward": 16
+    }
+  }
+}

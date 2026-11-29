@@ -1,0 +1,295 @@
+{
+  "scope": "Three-token construction, exact rational arithmetic. An analytical counterexample to acceptance as a proxy, not a performance result or a measurement of learned models.",
+  "quality": "The first two token classes both yield a correct answer, so formal error is exactly 0.1 at every regional policy and theta.",
+  "fixtures": [
+    {
+      "theta": {
+        "exact": "1/5",
+        "decimal": 0.2
+      },
+      "regional_acceptance": [
+        {
+          "exact": "23/50",
+          "decimal": 0.46
+        },
+        {
+          "exact": "41/50",
+          "decimal": 0.82
+        }
+      ],
+      "pooled_acceptance": {
+        "exact": "16/25",
+        "decimal": 0.64
+      },
+      "expected_sync_max": {
+        "exact": "35107/25000",
+        "decimal": 1.40428
+      },
+      "literal_gradient": {
+        "exact": "8019/10000",
+        "decimal": 0.8019
+      },
+      "pivotal_gradient": {
+        "exact": "8019/10000",
+        "decimal": 0.8019
+      },
+      "formal_output_score_component": {
+        "exact": "153/400",
+        "decimal": 0.3825
+      },
+      "conditional_verification_trace_score_component": {
+        "exact": "2097/5000",
+        "decimal": 0.4194
+      },
+      "formal_error_probability_by_region": [
+        {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        {
+          "exact": "1/10",
+          "decimal": 0.1
+        }
+      ]
+    },
+    {
+      "theta": {
+        "exact": "2/5",
+        "decimal": 0.4
+      },
+      "regional_acceptance": [
+        {
+          "exact": "16/25",
+          "decimal": 0.64
+        },
+        {
+          "exact": "73/100",
+          "decimal": 0.73
+        }
+      ],
+      "pooled_acceptance": {
+        "exact": "137/200",
+        "decimal": 0.685
+      },
+      "expected_sync_max": {
+        "exact": "39157/25000",
+        "decimal": 1.56628
+      },
+      "literal_gradient": {
+        "exact": "8181/10000",
+        "decimal": 0.8181
+      },
+      "pivotal_gradient": {
+        "exact": "8181/10000",
+        "decimal": 0.8181
+      },
+      "formal_output_score_component": {
+        "exact": "6081/12500",
+        "decimal": 0.48648
+      },
+      "conditional_verification_trace_score_component": {
+        "exact": "16581/50000",
+        "decimal": 0.33162
+      },
+      "formal_error_probability_by_region": [
+        {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        {
+          "exact": "1/10",
+          "decimal": 0.1
+        }
+      ]
+    },
+    {
+      "theta": {
+        "exact": "3/5",
+        "decimal": 0.6
+      },
+      "regional_acceptance": [
+        {
+          "exact": "41/50",
+          "decimal": 0.82
+        },
+        {
+          "exact": "16/25",
+          "decimal": 0.64
+        }
+      ],
+      "pooled_acceptance": {
+        "exact": "73/100",
+        "decimal": 0.73
+      },
+      "expected_sync_max": {
+        "exact": "5411/3125",
+        "decimal": 1.73152
+      },
+      "literal_gradient": {
+        "exact": "8343/10000",
+        "decimal": 0.8343
+      },
+      "pivotal_gradient": {
+        "exact": "8343/10000",
+        "decimal": 0.8343
+      },
+      "formal_output_score_component": {
+        "exact": "2829/5000",
+        "decimal": 0.5658
+      },
+      "conditional_verification_trace_score_component": {
+        "exact": "537/2000",
+        "decimal": 0.2685
+      },
+      "formal_error_probability_by_region": [
+        {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        {
+          "exact": "1/10",
+          "decimal": 0.1
+        }
+      ]
+    }
+  ],
+  "centered_difference_of_pooled_acceptance": {
+    "exact": "9/40",
+    "decimal": 0.225
+  },
+  "centered_difference_of_expected_sync_max": {
+    "exact": "8181/10000",
+    "decimal": 0.8181
+  },
+  "deterministic_point_proposal_control": {
+    "conditional_verification_trace_score_component": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "nonzero_joint_cells": 3,
+    "meaning": "When candidate and operation schedule are determined by the output prefix, the trace has zero conditional score away from changes in the candidate or schedule."
+  },
+  "r125_isolated_runtime_proxy": {
+    "scope": "An exact enumeration of the empirical product of recorded *isolated serial* four-response group times. No actual concurrent wall clock, noise correlation, network, gradient, or HFL advantage is identified. Cloud and delegated flat used identical weights, documenting an A/A control. MTP1 failed the execution contract in R125.",
+    "source_sha256": {
+      "stage-controls/ar/bench_runs.jsonl": "84d6abc529b31e1403c756bf994afa2ee04a5b43e342a73ac6733561b78c851b",
+      "stage-controls/mtp1/bench_runs.jsonl": "cd6407160f22870c980f82e1b0976459d6a5187831409e7e659ff7a5148c30a5"
+    },
+    "arms": {
+      "ar": {
+        "cloud": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.6367788321529386,
+          "mean_isolated_group_s": 0.5808030312570432,
+          "counterfactual_excess_s_by_client": [
+            0.002611044126549839,
+            0.006342518053349556,
+            0.015132615632157669,
+            0.002101259190196827
+          ]
+        },
+        "flat": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.6449693057453978,
+          "mean_isolated_group_s": 0.5837391836879154,
+          "counterfactual_excess_s_by_client": [
+            0.0006438991939505263,
+            0.00754154154658605,
+            0.016266287256673232,
+            0.009446516210129945
+          ]
+        },
+        "ordinary_flat": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.6258300906456834,
+          "mean_isolated_group_s": 0.5786189661206057,
+          "counterfactual_excess_s_by_client": [
+            0.0004430043950883879,
+            0.0026371987726263426,
+            0.013503380193099103,
+            0.002248551107994798
+          ]
+        },
+        "edge": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.6274733019041984,
+          "mean_isolated_group_s": 0.5750809847377241,
+          "counterfactual_excess_s_by_client": [
+            0.002988043544098252,
+            0.0037907998441908232,
+            0.006905601449371143,
+            0.0045470099527544034
+          ]
+        },
+        "client": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.6575675046455509,
+          "mean_isolated_group_s": 0.584702914658313,
+          "counterfactual_excess_s_by_client": [
+            0.0003817484968839167,
+            0.004733295361892274,
+            0.005106627776030233,
+            0.03071295589522637
+          ]
+        }
+      },
+      "mtp1": {
+        "cloud": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.7983193744256385,
+          "mean_isolated_group_s": 0.7040830076827357,
+          "counterfactual_excess_s_by_client": [
+            0.004097094818630635,
+            0.005703404885328685,
+            0.013136489169146106,
+            0.027044575147253152
+          ]
+        },
+        "flat": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.8300262766586255,
+          "mean_isolated_group_s": 0.7272809199057519,
+          "counterfactual_excess_s_by_client": [
+            0.0030162658669589154,
+            0.009459139461223795,
+            0.015092040031622336,
+            0.026107199454498995
+          ]
+        },
+        "ordinary_flat": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.8363977829942962,
+          "mean_isolated_group_s": 0.7343920985391984,
+          "counterfactual_excess_s_by_client": [
+            0.00838697873081805,
+            0.013372055604122579,
+            0.02739384784837495,
+            0.01021526895541077
+          ]
+        },
+        "edge": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.8627759553102221,
+          "mean_isolated_group_s": 0.7459644143624852,
+          "counterfactual_excess_s_by_client": [
+            0.008051576405256285,
+            0.04139246076491322,
+            0.01236007743522979,
+            0.015376067416200609
+          ]
+        },
+        "client": {
+          "independent_combinations": 20736,
+          "estimated_max_if_simultaneously_started_s": 0.8491122795611672,
+          "mean_isolated_group_s": 0.7385230827300499,
+          "counterfactual_excess_s_by_client": [
+            0.018340687766559078,
+            0.017192636074334453,
+            0.021469895711763658,
+            0.011501547659497225
+          ]
+        }
+      }
+    }
+  }
+}

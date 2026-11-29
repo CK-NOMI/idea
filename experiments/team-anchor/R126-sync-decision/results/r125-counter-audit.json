@@ -1,0 +1,584 @@
+{
+  "r125_source_commit": "b49413de6889ea703b1ed5a811a58ebd116ec627",
+  "archive_data_sha256": "b63221aacba53119009973a0a1db164e4004fc960e3129b547929bae860f3433",
+  "input_sha256": {
+    "results/test-grid/mtp1/manifest.json": "c595f41600864ba8ff6c102db23b9cd40804416c87bb9648a0c5372d0b534c00",
+    "results/test-grid/mtp1/events.jsonl": "ba713b442632d3b93be87504ab416b4ab7fea11600c1d8505acfe3640a4203b3",
+    "results/test-grid/mtp1/bench_runs.jsonl": "ac6029598c6a870ced156d1c94c47f9742d8f8d2d3b669da332dc6e02f0ff8c5",
+    "results/stage-controls/mtp1/manifest.json": "3da0c405835d622f22376a24bdf2b2f9262ce0b95f7995787a198c0ca270af04",
+    "results/stage-controls/mtp1/events.jsonl": "8a444af21dbca068ac7e10fe77f7f3dc9a263575856c1e434c3b8f08d3d21bf9",
+    "results/stage-controls/mtp1/bench_runs.jsonl": "cd6407160f22870c980f82e1b0976459d6a5187831409e7e659ff7a5148c30a5"
+  },
+  "validated_manifest_protocol": {
+    "arm": "mtp1",
+    "environment": {
+      "cuda": "12.8",
+      "torch": "2.10.0+cu128",
+      "vllm": "0.17.1",
+      "transformers": "4.57.6",
+      "platform": "Linux-5.15.0-161-generic-x86_64-with-glibc2.35",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "capability": [
+        8,
+        6
+      ],
+      "bf16": true,
+      "vllm_engine_source_sha256": {
+        "v1/worker/gpu_model_runner.py": "34ead7ada6200b6b2572d199f1b4f962eb3a382fc83f9fb47c05935a462873cd",
+        "v1/attention/backends/gdn_attn.py": "5b3faff45f99129b00631780616ccaf4197469c3833afb231987b89a8da843c2",
+        "v1/sample/rejection_sampler.py": "3094a58f95e7d962a276e58a6dda465bc1ed500e9589e0e8ef506778a4ce0f24",
+        "v1/spec_decode/ngram_proposer.py": "4d34bfdd9ffbd9ad54e698134c9628ad881b93c70518eac2d48f0e501f9c6763"
+      }
+    },
+    "base_weight_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "input_sha256": "b63221aacba53119009973a0a1db164e4004fc960e3129b547929bae860f3433",
+    "snapshot_file_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b",
+    "source_sha256": "21eae42ea37c3bb1090477beb2fbc659e2161bd0e6778d5479bd84169f4dd35d"
+  },
+  "installed_parameter_hashes": {
+    "grid": {
+      "cloud": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+      "minus": "0b77b1791d40a119ceef42fe6f9254f3c8921cc57bcd08a4ab2bff2aebcfb994",
+      "plus": "25da7b2fb3f33ed38228f60a058bbc8de8e5411b5ccf4e699f4e130ceda2241b"
+    },
+    "stages": {
+      "client0": "6d7afd9f7199cbd39f001038b938c078e5118bc6987c76f91b54522d2ba5bc7e",
+      "client1": "6d7afd9f7199cbd39f001038b938c078e5118bc6987c76f91b54522d2ba5bc7e",
+      "client2": "fa964f314fb57441d8072c739d09cd5380a6cc171139bfb65db7a2425dcb922b",
+      "client3": "d3851ac3575dda06178e021747be0c9b12fb09384eb24b6232a3ea4bbf43cea4",
+      "edge0": "6d7afd9f7199cbd39f001038b938c078e5118bc6987c76f91b54522d2ba5bc7e",
+      "edge1": "ed2eedca5b9e3d7458d86e1eeeb3f92e3432607ebe6844648d923f4931aaa46c",
+      "cloud": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+      "flat": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+      "ordinary_flat": "33213fac40ae4f34f8762e3209ad35dc3f253868be2ec2843f03bfff392c6deb",
+      "base": "30832e6642a9c1555485d5c9553a35e539278c33ce3b7a9665e06cd2c5598381"
+    }
+  },
+  "candidate_minus_minus_cloud": {
+    "base_pooled_over_48_groups": {
+      "seconds": 34.41761314868927,
+      "accepted": 9357,
+      "proposed": 12633,
+      "committed_tokens": 22105,
+      "sum_longest_answer_tokens": 7200,
+      "accepted_per_proposed": 0.7406791735929708,
+      "proposed_per_committed": 0.5714996607102466,
+      "accepted_per_committed": 0.4232978964035286,
+      "seconds_per_committed": 0.001557005797271625,
+      "seconds_per_longest_total": 0.004780224048429065
+    },
+    "candidate_pooled_over_48_groups": {
+      "seconds": 34.3482806161046,
+      "accepted": 9103,
+      "proposed": 12253,
+      "committed_tokens": 21477,
+      "sum_longest_answer_tokens": 7023,
+      "accepted_per_proposed": 0.7429201011997062,
+      "proposed_per_committed": 0.570517297574149,
+      "accepted_per_committed": 0.4238487684499697,
+      "seconds_per_committed": 0.0015993053320344835,
+      "seconds_per_longest_total": 0.004890827369515108
+    },
+    "change": {
+      "accepted_per_proposed_pp": {
+        "point": 0.22409276067354433,
+        "95pct": [
+          -0.5050356733264261,
+          0.8691221031406626
+        ]
+      },
+      "proposed_per_committed_pp": {
+        "point": -0.09823631360975638,
+        "95pct": [
+          -0.3199135967266731,
+          0.14647845087147893
+        ]
+      },
+      "accepted_per_committed_pp": {
+        "point": 0.055087204644110876,
+        "95pct": [
+          -0.18190586509229667,
+          0.2626623229090297
+        ]
+      },
+      "seconds_relative_percent": {
+        "point": -0.20144491799922726,
+        "95pct": [
+          -2.6773358759860755,
+          2.7265209250094014
+        ]
+      },
+      "seconds_per_committed_relative_percent": {
+        "point": 2.7167230100864748,
+        "95pct": [
+          -0.43272054481494626,
+          6.365504916963238
+        ]
+      },
+      "seconds_per_longest_total_relative_percent": {
+        "point": 2.313768559078122,
+        "95pct": [
+          0.053788643694763216,
+          4.790169798093991
+        ]
+      }
+    }
+  },
+  "candidate_plus_minus_cloud": {
+    "base_pooled_over_48_groups": {
+      "seconds": 34.41761314868927,
+      "accepted": 9357,
+      "proposed": 12633,
+      "committed_tokens": 22105,
+      "sum_longest_answer_tokens": 7200,
+      "accepted_per_proposed": 0.7406791735929708,
+      "proposed_per_committed": 0.5714996607102466,
+      "accepted_per_committed": 0.4232978964035286,
+      "seconds_per_committed": 0.001557005797271625,
+      "seconds_per_longest_total": 0.004780224048429065
+    },
+    "candidate_pooled_over_48_groups": {
+      "seconds": 35.156910579651594,
+      "accepted": 9280,
+      "proposed": 12610,
+      "committed_tokens": 22004,
+      "sum_longest_answer_tokens": 7229,
+      "accepted_per_proposed": 0.7359238699444886,
+      "proposed_per_committed": 0.5730776222505,
+      "accepted_per_committed": 0.4217415015451736,
+      "seconds_per_committed": 0.0015977508898223775,
+      "seconds_per_longest_total": 0.004863315891499736
+    },
+    "change": {
+      "accepted_per_proposed_pp": {
+        "point": -0.4755303648482201,
+        "95pct": [
+          -1.5030792822672168,
+          0.6248121573222742
+        ]
+      },
+      "proposed_per_committed_pp": {
+        "point": 0.15779615402533587,
+        "95pct": [
+          -0.19532021575875413,
+          0.4873981756444934
+        ]
+      },
+      "accepted_per_committed_pp": {
+        "point": -0.15563948583550147,
+        "95pct": [
+          -0.5041997463839598,
+          0.21237212049313725
+        ]
+      },
+      "seconds_relative_percent": {
+        "point": 2.1480206305081184,
+        "95pct": [
+          0.20824714029568092,
+          4.0835589102746095
+        ]
+      },
+      "seconds_per_committed_relative_percent": {
+        "point": 2.6168876584885536,
+        "95pct": [
+          -0.23621803345194037,
+          5.694407519200095
+        ]
+      },
+      "seconds_per_longest_total_relative_percent": {
+        "point": 1.7382416018340674,
+        "95pct": [
+          -0.012510527334297361,
+          3.4525605534497794
+        ]
+      }
+    }
+  },
+  "stage_flat_minus_cloud_identical_weights": {
+    "base_pooled_over_48_groups": {
+      "seconds": 33.795984368771315,
+      "accepted": 9235,
+      "proposed": 12381,
+      "committed_tokens": 21737,
+      "sum_longest_answer_tokens": 7118,
+      "accepted_per_proposed": 0.7459009773039335,
+      "proposed_per_committed": 0.5695818190182638,
+      "accepted_per_committed": 0.4248516354602751,
+      "seconds_per_committed": 0.0015547676481930035,
+      "seconds_per_longest_total": 0.004747960714915891
+    },
+    "candidate_pooled_over_48_groups": {
+      "seconds": 34.90948415547609,
+      "accepted": 9053,
+      "proposed": 12319,
+      "committed_tokens": 21491,
+      "sum_longest_answer_tokens": 7055,
+      "accepted_per_proposed": 0.7348810780095787,
+      "proposed_per_committed": 0.5732166953608487,
+      "accepted_per_committed": 0.42124610301986876,
+      "seconds_per_committed": 0.0016243769091934342,
+      "seconds_per_longest_total": 0.004948190525226944
+    },
+    "change": {
+      "accepted_per_proposed_pp": {
+        "point": -1.1019899294354762,
+        "95pct": [
+          -1.983913987028163,
+          -0.29073880838539345
+        ]
+      },
+      "proposed_per_committed_pp": {
+        "point": 0.36348763425849695,
+        "95pct": [
+          0.11017195518037148,
+          0.6441837462064726
+        ]
+      },
+      "accepted_per_committed_pp": {
+        "point": -0.3605532440406345,
+        "95pct": [
+          -0.6765492666338802,
+          -0.0864385487080066
+        ]
+      },
+      "seconds_relative_percent": {
+        "point": 3.2947695044316827,
+        "95pct": [
+          1.643965281282922,
+          5.130294089911058
+        ]
+      },
+      "seconds_per_committed_relative_percent": {
+        "point": 4.47714879334753,
+        "95pct": [
+          2.6425636600118763,
+          6.36358732102742
+        ]
+      },
+      "seconds_per_longest_total_relative_percent": {
+        "point": 4.217174958546388,
+        "95pct": [
+          2.742025063873932,
+          5.793190125805725
+        ]
+      }
+    }
+  },
+  "stage_edge_minus_client": {
+    "base_pooled_over_48_groups": {
+      "seconds": 35.449107971042395,
+      "accepted": 9294,
+      "proposed": 12656,
+      "committed_tokens": 22066,
+      "sum_longest_answer_tokens": 7172,
+      "accepted_per_proposed": 0.7343552465233881,
+      "proposed_per_committed": 0.5735520710595486,
+      "accepted_per_committed": 0.42119097253693466,
+      "seconds_per_committed": 0.0016065035788562674,
+      "seconds_per_longest_total": 0.0049427088637817055
+    },
+    "candidate_pooled_over_48_groups": {
+      "seconds": 35.80629188939929,
+      "accepted": 9289,
+      "proposed": 12560,
+      "committed_tokens": 21961,
+      "sum_longest_answer_tokens": 7110,
+      "accepted_per_proposed": 0.7395700636942675,
+      "proposed_per_committed": 0.5719229543281271,
+      "accepted_per_committed": 0.4229770957606666,
+      "seconds_per_committed": 0.0016304490637675556,
+      "seconds_per_longest_total": 0.005036046679240407
+    },
+    "change": {
+      "accepted_per_proposed_pp": {
+        "point": 0.5214817170879349,
+        "95pct": [
+          -0.16019772149116207,
+          1.2513868952185425
+        ]
+      },
+      "proposed_per_committed_pp": {
+        "point": -0.16291167314215205,
+        "95pct": [
+          -0.40150882256144715,
+          0.06868328836240334
+        ]
+      },
+      "accepted_per_committed_pp": {
+        "point": 0.17861232237319502,
+        "95pct": [
+          -0.04604572543573937,
+          0.41895128410016635
+        ]
+      },
+      "seconds_relative_percent": {
+        "point": 1.007596350939699,
+        "95pct": [
+          -1.9340810447731727,
+          4.458254622064195
+        ]
+      },
+      "seconds_per_committed_relative_percent": {
+        "point": 1.4905341778532533,
+        "95pct": [
+          -1.2001054887651796,
+          4.611622992735587
+        ]
+      },
+      "seconds_per_longest_total_relative_percent": {
+        "point": 1.8883939562502894,
+        "95pct": [
+          -0.7032567559619896,
+          5.09285236147583
+        ]
+      }
+    }
+  },
+  "stage_cloud_minus_edge": {
+    "base_pooled_over_48_groups": {
+      "seconds": 35.80629188939929,
+      "accepted": 9289,
+      "proposed": 12560,
+      "committed_tokens": 21961,
+      "sum_longest_answer_tokens": 7110,
+      "accepted_per_proposed": 0.7395700636942675,
+      "proposed_per_committed": 0.5719229543281271,
+      "accepted_per_committed": 0.4229770957606666,
+      "seconds_per_committed": 0.0016304490637675556,
+      "seconds_per_longest_total": 0.005036046679240407
+    },
+    "candidate_pooled_over_48_groups": {
+      "seconds": 33.795984368771315,
+      "accepted": 9235,
+      "proposed": 12381,
+      "committed_tokens": 21737,
+      "sum_longest_answer_tokens": 7118,
+      "accepted_per_proposed": 0.7459009773039335,
+      "proposed_per_committed": 0.5695818190182638,
+      "accepted_per_committed": 0.4248516354602751,
+      "seconds_per_committed": 0.0015547676481930035,
+      "seconds_per_longest_total": 0.004747960714915891
+    },
+    "change": {
+      "accepted_per_proposed_pp": {
+        "point": 0.6330913609665978,
+        "95pct": [
+          -0.5955507944428229,
+          1.7663168141254237
+        ]
+      },
+      "proposed_per_committed_pp": {
+        "point": -0.23411353098633514,
+        "95pct": [
+          -0.604715713098869,
+          0.1617397717429303
+        ]
+      },
+      "accepted_per_committed_pp": {
+        "point": 0.18745396996084907,
+        "95pct": [
+          -0.22546991319998821,
+          0.5756135363012116
+        ]
+      },
+      "seconds_relative_percent": {
+        "point": -5.614397399310544,
+        "95pct": [
+          -8.567120997178467,
+          -2.6419729971995487
+        ]
+      },
+      "seconds_per_committed_relative_percent": {
+        "point": -4.641752830945334,
+        "95pct": [
+          -7.283716491449188,
+          -1.8404103046506082
+        ]
+      },
+      "seconds_per_longest_total_relative_percent": {
+        "point": -5.720478436231813,
+        "95pct": [
+          -8.443016985010276,
+          -3.0829007828439337
+        ]
+      }
+    }
+  },
+  "exploratory_repeat_holdout": {
+    "candidate_grid": {
+      "probe_wall_seconds": {
+        "savings_percent_vs_always_first": -0.3473498178736989,
+        "paired_question_bootstrap_95pct": [
+          -1.8540315250815231,
+          1.3803247101464855
+        ],
+        "selected_version_counts": {
+          "cloud": 21,
+          "minus": 20,
+          "plus": 7
+        },
+        "observed_cheaper_choices": 11,
+        "observed_costlier_choices": 16
+      },
+      "probe_generated_tokens": {
+        "savings_percent_vs_always_first": -0.5281934747073835,
+        "paired_question_bootstrap_95pct": [
+          -1.2173329418987855,
+          0.17043990098906114
+        ],
+        "selected_version_counts": {
+          "cloud": 27,
+          "minus": 16,
+          "plus": 5
+        },
+        "observed_cheaper_choices": 7,
+        "observed_costlier_choices": 14
+      },
+      "probe_longest_answer": {
+        "savings_percent_vs_always_first": -0.11163892266536912,
+        "paired_question_bootstrap_95pct": [
+          -0.5613275859485789,
+          0.30992777622856904
+        ],
+        "selected_version_counts": {
+          "cloud": 40,
+          "minus": 7,
+          "plus": 1
+        },
+        "observed_cheaper_choices": 3,
+        "observed_costlier_choices": 5
+      },
+      "probe_highest_accepted_per_proposed": {
+        "savings_percent_vs_always_first": -0.013632482795844503,
+        "paired_question_bootstrap_95pct": [
+          -1.1078206517316724,
+          1.0644565590450017
+        ],
+        "selected_version_counts": {
+          "minus": 15,
+          "plus": 10,
+          "cloud": 23
+        },
+        "observed_cheaper_choices": 9,
+        "observed_costlier_choices": 16
+      },
+      "probe_highest_accepted_per_committed": {
+        "savings_percent_vs_always_first": -0.013632482795844503,
+        "paired_question_bootstrap_95pct": [
+          -1.1078206517316724,
+          1.0644565590450017
+        ],
+        "selected_version_counts": {
+          "minus": 15,
+          "plus": 10,
+          "cloud": 23
+        },
+        "observed_cheaper_choices": 9,
+        "observed_costlier_choices": 16
+      },
+      "probe_lowest_proposed_per_committed": {
+        "savings_percent_vs_always_first": 0.06793731702273709,
+        "paired_question_bootstrap_95pct": [
+          -0.9832413069931878,
+          1.1196115865707457
+        ],
+        "selected_version_counts": {
+          "minus": 16,
+          "plus": 10,
+          "cloud": 22
+        },
+        "observed_cheaper_choices": 10,
+        "observed_costlier_choices": 16
+      }
+    },
+    "identical_weights": {
+      "probe_wall_seconds": {
+        "savings_percent_vs_always_first": -1.8331771166397948,
+        "paired_question_bootstrap_95pct": [
+          -2.766626097147995,
+          -1.0027451825591616
+        ],
+        "selected_version_counts": {
+          "cloud": 35,
+          "flat": 13
+        },
+        "observed_cheaper_choices": 0,
+        "observed_costlier_choices": 13
+      },
+      "probe_generated_tokens": {
+        "savings_percent_vs_always_first": -1.1268347488275543,
+        "paired_question_bootstrap_95pct": [
+          -2.0531035151916344,
+          -0.3114857393382575
+        ],
+        "selected_version_counts": {
+          "cloud": 36,
+          "flat": 12
+        },
+        "observed_cheaper_choices": 1,
+        "observed_costlier_choices": 11
+      },
+      "probe_longest_answer": {
+        "savings_percent_vs_always_first": -0.6283189890640362,
+        "paired_question_bootstrap_95pct": [
+          -1.333222581844562,
+          -0.033951693861777876
+        ],
+        "selected_version_counts": {
+          "cloud": 43,
+          "flat": 5
+        },
+        "observed_cheaper_choices": 0,
+        "observed_costlier_choices": 5
+      },
+      "probe_highest_accepted_per_proposed": {
+        "savings_percent_vs_always_first": -0.3043003950001566,
+        "paired_question_bootstrap_95pct": [
+          -0.8187845973712582,
+          0.14652857819267284
+        ],
+        "selected_version_counts": {
+          "cloud": 42,
+          "flat": 6
+        },
+        "observed_cheaper_choices": 2,
+        "observed_costlier_choices": 4
+      },
+      "probe_highest_accepted_per_committed": {
+        "savings_percent_vs_always_first": -0.2916638607699751,
+        "paired_question_bootstrap_95pct": [
+          -0.7942765225126713,
+          0.14652857819267284
+        ],
+        "selected_version_counts": {
+          "cloud": 43,
+          "flat": 5
+        },
+        "observed_cheaper_choices": 2,
+        "observed_costlier_choices": 3
+      },
+      "probe_lowest_proposed_per_committed": {
+        "savings_percent_vs_always_first": -0.3043003950001566,
+        "paired_question_bootstrap_95pct": [
+          -0.8187845973712582,
+          0.14652857819267284
+        ],
+        "selected_version_counts": {
+          "cloud": 42,
+          "flat": 6
+        },
+        "observed_cheaper_choices": 2,
+        "observed_costlier_choices": 4
+      }
+    }
+  },
+  "interpretation": {
+    "contrast": "Positive time changes indicate that the candidate takes longer. Probability/intensity differences are absolute percentage points; time differences are relative percentage.",
+    "bootstrap": "Four thousand resamples of questions stratified by logical client, with all three repeats retained. This resamples neither training states nor time blocks.",
+    "controlled": "Same tokenized question and per-answer seeds, same MTP1 configuration, one GPU; identical cloud/flat installed-weight checksums.",
+    "uncontrolled": "Fixed execution order, sampled sequence length, timing environment, arithmetic and random-number consumption after divergence. A/A is an empirical negative control and shows systematic variation. Its magnitude cannot be subtracted as a causal correction for the other time blocks.",
+    "normalization": "Proposals and acceptances per committed output token are descriptive normalization on realized rollouts. The normalized times are not a fixed-prefix, fixed-shape measurement.",
+    "repeat_holdout": "For each question, choose using one repeat only and evaluate on the other two seeds. Ties retain cloud. Free probes, per-question deployment changes, overlapping test folds, already observed held-out data and one training realization. Descriptive capability check only.",
+    "limits": "R125 excluded every SD arm from deployment. This is an exploratory reanalysis of counters and times, not a protocol replacement, fresh holdout, launch decision, or end-to-end evidence."
+  }
+}
