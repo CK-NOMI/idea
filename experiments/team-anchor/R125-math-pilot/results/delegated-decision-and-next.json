@@ -1,0 +1,234 @@
+{
+  "inputs": {
+    "lock_sha256": "952244163921165131e5f5a5ac7482bbcbac5e525925be114df27baeb8a78c07",
+    "source_data_sha256": "b63221aacba53119009973a0a1db164e4004fc960e3129b547929bae860f3433",
+    "calibration_evidence": [
+      {
+        "source": "ar/bench_runs.jsonl",
+        "sha256": "46e6eb5c5f0d1f3a80e80f417df9cb09d9ad640670d56eef5ec7b2961b8afee1"
+      }
+    ],
+    "snapshots_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b"
+  },
+  "calibration_screen": {
+    "ar": {
+      "admitted": true
+    },
+    "lookup2": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/lookup2/test-853"
+    },
+    "lookup4": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/lookup4/test-853"
+    },
+    "mtp1": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/mtp1/test-853"
+    },
+    "mtp2": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/mtp2/test-853"
+    }
+  },
+  "candidate_replay_sha256": {
+    "cloud": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+    "minus": "0b77b1791d40a119ceef42fe6f9254f3c8921cc57bcd08a4ab2bff2aebcfb994",
+    "plus": "25da7b2fb3f33ed38228f60a058bbc8de8e5411b5ccf4e699f4e130ceda2241b"
+  },
+  "raw_calibration_statistics": {
+    "cloud/ar": {
+      "seconds": 4.712434275696674,
+      "quality": {
+        "0": 0.20833333333333334,
+        "1": 0.0625,
+        "all": 0.13541666666666666
+      },
+      "blocks": 0,
+      "accepted": 0
+    },
+    "minus/ar": {
+      "seconds": 4.73923354720076,
+      "quality": {
+        "0": 0.20833333333333334,
+        "1": 0.041666666666666664,
+        "all": 0.125
+      },
+      "blocks": 0,
+      "accepted": 0
+    },
+    "plus/ar": {
+      "seconds": 6.140491882960002,
+      "quality": {
+        "0": 0.20833333333333334,
+        "1": 0.041666666666666664,
+        "all": 0.125
+      },
+      "blocks": 0,
+      "accepted": 0
+    }
+  },
+  "all_observed_activity": {
+    "planned_groups_each_arm": 72,
+    "groups_and_counts": {
+      "ar": {
+        "sample_groups": 72,
+        "groups_with_counters": 0,
+        "blocks": null,
+        "proposed": null,
+        "accepted": null
+      },
+      "lookup2": {
+        "sample_groups": 72,
+        "groups_with_counters": 72,
+        "blocks": 8370,
+        "proposed": 16735,
+        "accepted": 5790
+      },
+      "lookup4": {
+        "sample_groups": 72,
+        "groups_with_counters": 72,
+        "blocks": 7490,
+        "proposed": 29935,
+        "accepted": 6718
+      },
+      "mtp1": {
+        "sample_groups": 72,
+        "groups_with_counters": 72,
+        "blocks": 20319,
+        "proposed": 20319,
+        "accepted": 14901
+      },
+      "mtp2": {
+        "sample_groups": 72,
+        "groups_with_counters": 72,
+        "blocks": 17460,
+        "proposed": 34920,
+        "accepted": 18123
+      }
+    },
+    "sources": [
+      {
+        "source": "ar/bench_runs.jsonl",
+        "sha256": "46e6eb5c5f0d1f3a80e80f417df9cb09d9ad640670d56eef5ec7b2961b8afee1"
+      },
+      {
+        "source": "lookup2/bench_runs.jsonl",
+        "sha256": "493f7ee9fa548cc8db57243320e962cacd108014ae63ab24868662c819d7164d"
+      },
+      {
+        "source": "lookup4/bench_runs.jsonl",
+        "sha256": "3e717ceaf5b967b225a6d95367a4dbbbadc66bfb94888856cb44997476fcc1f4"
+      },
+      {
+        "source": "mtp1/bench_runs.jsonl",
+        "sha256": "30580bfedbb2ced6dff258ddc18f024f142b1861404082466da462bc0c30b823"
+      },
+      {
+        "source": "mtp2/bench_runs.jsonl",
+        "sha256": "5d8bcc215ec9576645d815bf434fab6f6c50b4fd01fd0bafc0d44cd1c95711e1"
+      }
+    ],
+    "usage": "Includes rejected arms for activity reporting. Only admitted arms enter decision ranking."
+  },
+  "actual_primary": {
+    "reference": {
+      "pair": [
+        "cloud",
+        "ar"
+      ],
+      "tensor_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3"
+    },
+    "technical_ar_control": {
+      "pair": [
+        "cloud",
+        "ar"
+      ],
+      "tensor_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3"
+    },
+    "feedback_choice": {
+      "pair": [
+        "cloud",
+        "ar"
+      ],
+      "tensor_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3"
+    },
+    "verifier_choice": {
+      "pair": [
+        "cloud",
+        "ar"
+      ],
+      "tensor_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3"
+    },
+    "verifier_choice_before_reference_guard": null,
+    "verifier_feedback_off": null,
+    "verifier_feedback_off_same_deployed_engine": null,
+    "feedback_off": null,
+    "sd_intervention_observed": false
+  },
+  "supplemental_cloud_ar_quality_gate": {
+    "reference": {
+      "pair": [
+        "cloud",
+        "ar"
+      ],
+      "tensor_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3"
+    },
+    "technical_ar_control": {
+      "pair": [
+        "cloud",
+        "ar"
+      ],
+      "tensor_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3"
+    },
+    "feedback_choice": {
+      "pair": [
+        "cloud",
+        "ar"
+      ],
+      "tensor_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3"
+    },
+    "verifier_choice": {
+      "pair": [
+        "cloud",
+        "ar"
+      ],
+      "tensor_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3"
+    },
+    "verifier_choice_before_reference_guard": null,
+    "verifier_feedback_off": null,
+    "verifier_feedback_off_same_deployed_engine": null,
+    "feedback_off": null,
+    "sd_intervention_observed": false
+  },
+  "continuations": [
+    {
+      "choice": "technical_ar_control",
+      "pair": [
+        "cloud",
+        "ar"
+      ],
+      "technical_control_only": true,
+      "matches_verifier_pair_on_this_lock": true,
+      "deployed_start_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+      "recomputed_next_cloud_sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+      "recomputed_formal_update_l2": 0.0,
+      "loopback_json_sha256": "23145134252dc4c93f999ee9240259e3fb6f954ec6987e1473c991f713119635",
+      "continuation_json_sha256": "9288e3504b1026abc3e358e6445f3e0b048857f72fc52b4bd89d4727fb477197",
+      "next_client_to_edge_and_edge_to_cloud_payload_sha256": {
+        "client0_to_edge0": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+        "client1_to_edge0": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+        "client2_to_edge1": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+        "client3_to_edge1": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+        "edge0_to_cloud": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+        "edge1_to_cloud": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3"
+      },
+      "recorded_socket_sends_and_receives_match": true,
+      "two_delegated_edges_and_cloud_match_saved_tensors": true,
+      "shared_continuation_file_sha256": "f4f5280610647d1cbd8611889ff58d4280a994e5d186d92f421fc9f74969841b",
+      "physical_flat_run_seconds": null,
+      "independently_resampled_flat_policy_group": false
+    }
+  ],
+  "scope": "The admission validator is shared with the HFL scorer. The controller separately reduces raw group times, rewards and actual counts, selects using its own implementation, and recomputes BF16 tensors from saved client messages. Reuse of the same clients, delegated placement, clock, raw observations and realized updates is explicit. Only the recorded branch is verified. No second physical traffic, group draws, independent latency, or two-system time to quality was measured."
+}

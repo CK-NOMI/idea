@@ -45,6 +45,10 @@
       "original_sha256": "b09b52dd71709de183570716286a9d3ec680f7c85a67dfa6f79d4a6112844463",
       "public_sha256": "6a76631280d3f7270eb8a8df9a5710e703e47554fd2782e96ebbcf139c928f51"
     },
+    "logs/continued-cloud-ar.log": {
+      "original_sha256": "bda247aa97a4dad60f5aa4e2dfafd2566149a29efe896bd7131256404af65d6d",
+      "public_sha256": "408faa32ffea140b4c9128fac23bf28ce63fc4fd6dcf7cecbfe93e6e203c98a0"
+    },
     "logs/main-cal-ar.log": {
       "original_sha256": "af0e01739e4bc4e8d0d891e5a4977f1b73eb0ac39087c6bfbff2bb3b21fb7b4e",
       "public_sha256": "a69739fe4cd9dc03bc9e7dddb94c6e7e646faff8814b6c4ab4066ea4ec81eac7"

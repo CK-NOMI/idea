@@ -1,0 +1,138 @@
+{
+  "choice": "technical_ar_control",
+  "deployed_version_decoder": [
+    "cloud",
+    "ar"
+  ],
+  "technical_control_only": true,
+  "verifier_guard": "ordinary AR fallback; no SD passed the stated independent calibration admission policy",
+  "same_pair_as_reference": true,
+  "formal_feedback_changed_cloud_choice": null,
+  "lock_sha256": "952244163921165131e5f5a5ac7482bbcbac5e525925be114df27baeb8a78c07",
+  "bench_sha256": "80e38995bb9edb715de4b27e928eb3540e9430b6e078fee3064e09dfa18a7d0e",
+  "continued_snapshot_sha256": "f4f5280610647d1cbd8611889ff58d4280a994e5d186d92f421fc9f74969841b",
+  "continuation_data_sha256": "918e2f067d47b7f084ede3a2c1c0bc196967108f80a5f180e430ba2e7d0583cf",
+  "stage": "four new official GSM8K training prompts, four independent answers each, real reward and formal update",
+  "training_backend": "HF replay of the actual vLLM-generated trajectories; likelihood gaps characterize numerical mismatch on observed tokens. No off-policy correction or proof of exact common kernel.",
+  "rows": [
+    {
+      "id": "train-6602",
+      "client": 3,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero": false,
+      "generation_seconds": 2.234817996621132,
+      "forward_replay_and_behavior_diagnostic_s": 4.320668578147888,
+      "backward_s": 0.0,
+      "optimizer_s": 0.0,
+      "replay_elapsed_s": 4.362642917782068,
+      "actual_parameter_delta_l2": 0.0,
+      "sampled_logprob_gap_max_abs": 0.23625826835632324,
+      "sampled_logprob_gap_mean_abs": 0.018184333670528473,
+      "hf_minus_behavior_log_likelihood_by_trajectory": [
+        -0.17354261025684536,
+        0.3229222841882802,
+        0.13980817377523636,
+        -0.133459457842946
+      ]
+    },
+    {
+      "id": "train-6670",
+      "client": 0,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero": false,
+      "generation_seconds": 0.6476100273430347,
+      "forward_replay_and_behavior_diagnostic_s": 3.707183163613081,
+      "backward_s": 0.0,
+      "optimizer_s": 0.0,
+      "replay_elapsed_s": 3.710489246994257,
+      "actual_parameter_delta_l2": 0.0,
+      "sampled_logprob_gap_max_abs": 0.1570572853088379,
+      "sampled_logprob_gap_mean_abs": 0.016241874353671484,
+      "hf_minus_behavior_log_likelihood_by_trajectory": [
+        0.08381314016878605,
+        0.03998133449931629,
+        0.019867257374698966,
+        0.3677141914277513
+      ]
+    },
+    {
+      "id": "train-302",
+      "client": 2,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero": false,
+      "generation_seconds": 0.6572014465928078,
+      "forward_replay_and_behavior_diagnostic_s": 3.797271754592657,
+      "backward_s": 0.0,
+      "optimizer_s": 0.0,
+      "replay_elapsed_s": 3.8006299436092377,
+      "actual_parameter_delta_l2": 0.0,
+      "sampled_logprob_gap_max_abs": 0.2208566665649414,
+      "sampled_logprob_gap_mean_abs": 0.013534512142188104,
+      "hf_minus_behavior_log_likelihood_by_trajectory": [
+        -0.10166225634600323,
+        -0.4612165766302496,
+        -0.14038929260300392,
+        -0.7285603398087801
+      ]
+    },
+    {
+      "id": "train-4867",
+      "client": 1,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero": false,
+      "generation_seconds": 0.6434131488204002,
+      "forward_replay_and_behavior_diagnostic_s": 3.59340513125062,
+      "backward_s": 0.0,
+      "optimizer_s": 0.0,
+      "replay_elapsed_s": 3.596213348209858,
+      "actual_parameter_delta_l2": 0.0,
+      "sampled_logprob_gap_max_abs": 0.24646377563476562,
+      "sampled_logprob_gap_mean_abs": 0.012654808966003891,
+      "hf_minus_behavior_log_likelihood_by_trajectory": [
+        -0.13998320059181424,
+        -0.01875243801623583,
+        -0.459914725783392,
+        -0.09862178022376611
+      ]
+    }
+  ],
+  "mixed_groups": 0,
+  "formal_update_l2": 0.0,
+  "next_cloud_aggregation_inclusive_transport_and_diagnostic_log_s": 0.007049154490232468,
+  "tcp_phase_s_already_in_replay": 0.005692825,
+  "tcp_payload_bytes_one_way_total": 12288,
+  "hf_startup_s": 3.095230631530285,
+  "hf_replay_process_s": 15.479766249656677,
+  "single_gpu_batch_generation_s": 4.183042619377375,
+  "one_cycle_measured_train_common_s": 60.89624395221472,
+  "cost": {
+    "selected_generation_plus_replay_s": 19.662808869034052,
+    "vllm_install_s": 0.006690077483654022,
+    "vllm_startup_s": 42.399199806153774,
+    "warmup_s": 10.62063280120492,
+    "experimental_component_sum_one_actual_branch_s": 75.78456218540668,
+    "optional_calibration_decision_charge_s": null,
+    "observed_cycle_including_common_and_cold_stages_and_decision_s": null,
+    "interpretation": "Single-device measured component sum, no physical WAN. Distinct processes introduce unmeasured orchestration and model handoffs. Exclude oracle/other experimental arms. No G5 network or final quality claim."
+  }
+}

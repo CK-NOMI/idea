@@ -1,0 +1,1 @@
+vllm-env/bin/python -u -B code/bench.py --model models/qwen --data data/continuation.jsonl --arm ar --versions cloud --split next_train --repeats 1 --modes sample --snapshots results/training/snapshots.pt --audit results/weight_audit.json --out results/continued/cloud-ar 

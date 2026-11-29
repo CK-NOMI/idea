@@ -1,0 +1,139 @@
+{
+  "attempts": [
+    {
+      "run": "results/cal-fixed/ar",
+      "tag": "cal-fixed-ar",
+      "started_at_epoch_s": 1795951971.0606868,
+      "exit_code": 0,
+      "wall_s": 125.16827853,
+      "wall_source": "server command/exit marker mtimes",
+      "complete_rows_in_archive": 96,
+      "inherited_input_rows": 0,
+      "parent_archive": null,
+      "archive_sha256": "46e6eb5c5f0d1f3a80e80f417df9cb09d9ad640670d56eef5ec7b2961b8afee1"
+    },
+    {
+      "run": "results/cal-fixed/lookup2",
+      "tag": "cal-fixed-lookup2",
+      "started_at_epoch_s": 1795952096.2409654,
+      "exit_code": 0,
+      "wall_s": 282.140627732,
+      "wall_source": "server command/exit marker mtimes",
+      "complete_rows_in_archive": 96,
+      "inherited_input_rows": 0,
+      "parent_archive": null,
+      "archive_sha256": "493f7ee9fa548cc8db57243320e962cacd108014ae63ab24868662c819d7164d"
+    },
+    {
+      "run": "results/cal-fixed/lookup4",
+      "tag": "cal-fixed-lookup4",
+      "started_at_epoch_s": 1795952378.3935933,
+      "exit_code": 0,
+      "wall_s": 290.528646396,
+      "wall_source": "server command/exit marker mtimes",
+      "complete_rows_in_archive": 96,
+      "inherited_input_rows": 0,
+      "parent_archive": null,
+      "archive_sha256": "3e717ceaf5b967b225a6d95367a4dbbbadc66bfb94888856cb44997476fcc1f4"
+    },
+    {
+      "run": "results/cal-fixed/mtp1",
+      "tag": "cal-fixed-mtp1",
+      "started_at_epoch_s": 1795952668.9342396,
+      "exit_code": 0,
+      "wall_s": 152.176338577,
+      "wall_source": "server command/exit marker mtimes",
+      "complete_rows_in_archive": 96,
+      "inherited_input_rows": 0,
+      "parent_archive": null,
+      "archive_sha256": "30580bfedbb2ced6dff258ddc18f024f142b1861404082466da462bc0c30b823"
+    },
+    {
+      "run": "results/cal-fixed/mtp2",
+      "tag": "cal-fixed-mtp2",
+      "started_at_epoch_s": 1795952821.1185782,
+      "exit_code": 1,
+      "wall_s": 97.812217621,
+      "wall_source": "server command/exit marker mtimes",
+      "complete_rows_in_archive": 24,
+      "inherited_input_rows": 0,
+      "parent_archive": null,
+      "archive_sha256": "a38abeb2bcd936b6dc00593bc45cb857dc8cdabaef310a6ce8468e673367ce0c"
+    },
+    {
+      "run": "results/cal-retry/mtp2",
+      "tag": "cal-retry-mtp2",
+      "started_at_epoch_s": 1795953015.615011,
+      "exit_code": 1,
+      "wall_s": 88.276196405,
+      "wall_source": "server command/exit marker mtimes",
+      "complete_rows_in_archive": 24,
+      "inherited_input_rows": 0,
+      "parent_archive": null,
+      "archive_sha256": "e0125cfdd77d6394208354f148412618d1a85afb41d1734771cc49e1d7a68715"
+    },
+    {
+      "run": "results/cal-resume/mtp2",
+      "tag": "cal-resume-mtp2",
+      "started_at_epoch_s": 1795953184.0633857,
+      "exit_code": 1,
+      "wall_s": 89.408198923,
+      "wall_source": "server command/exit marker mtimes",
+      "complete_rows_in_archive": 46,
+      "inherited_input_rows": 24,
+      "parent_archive": "results/cal-fixed/mtp2/bench_runs.jsonl",
+      "archive_sha256": "6801f8f75fab45b5fafee6234eca6bd9378b819eb7a60e5e61c18aba7855d277"
+    },
+    {
+      "run": "results/cal-resume-2/mtp2",
+      "tag": "cal-resume-2-mtp2",
+      "started_at_epoch_s": 1795953334.0717194,
+      "exit_code": 1,
+      "wall_s": 86.412192258,
+      "wall_source": "server command/exit marker mtimes",
+      "complete_rows_in_archive": 62,
+      "inherited_input_rows": 46,
+      "parent_archive": "results/cal-resume/mtp2/bench_runs.jsonl",
+      "archive_sha256": "898d1c2abc53e268a42f6b6d1c7f9888954ca79db6a88bd47bfe4e875f607768"
+    },
+    {
+      "run": "results/cal-resume-3/mtp2",
+      "tag": "cal-resume-3-mtp2",
+      "started_at_epoch_s": 1795953420.5039117,
+      "exit_code": 1,
+      "wall_s": 93.813,
+      "wall_source": "bash time",
+      "complete_rows_in_archive": 82,
+      "inherited_input_rows": 62,
+      "parent_archive": "results/cal-resume-2/mtp2/bench_runs.jsonl",
+      "archive_sha256": "b030e2cfc161cc73912eff4a8e94d393160b8d1599f93950cb95eadc4983d0f7"
+    },
+    {
+      "run": "results/cal-resume-4/mtp2",
+      "tag": "cal-resume-4-mtp2",
+      "started_at_epoch_s": 1795953514.3361206,
+      "exit_code": 1,
+      "wall_s": 86.498,
+      "wall_source": "bash time",
+      "complete_rows_in_archive": 96,
+      "inherited_input_rows": 82,
+      "parent_archive": "results/cal-resume-3/mtp2/bench_runs.jsonl",
+      "archive_sha256": "5d8bcc215ec9576645d815bf434fab6f6c50b4fd01fd0bafc0d44cd1c95711e1"
+    },
+    {
+      "run": "results/cal-resume-5/mtp2",
+      "tag": "cal-resume-5-mtp2",
+      "started_at_epoch_s": 1795953600.852313,
+      "exit_code": 0,
+      "wall_s": 70.202,
+      "wall_source": "bash time",
+      "complete_rows_in_archive": 96,
+      "inherited_input_rows": 96,
+      "parent_archive": "results/cal-resume-4/mtp2/bench_runs.jsonl",
+      "archive_sha256": "5d8bcc215ec9576645d815bf434fab6f6c50b4fd01fd0bafc0d44cd1c95711e1"
+    }
+  ],
+  "sum_attempt_wall_s": 1462.4356964420003,
+  "failed_attempt_wall_s": 542.219805207,
+  "note": "Whole-process wall includes import, startup, generation, profiling and shutdown. Failed process wall includes completed groups retained on resume; adding it to the resulting timing grid would double-count those groups. Marker-based estimates use timestamps from the remote filesystem."
+}
