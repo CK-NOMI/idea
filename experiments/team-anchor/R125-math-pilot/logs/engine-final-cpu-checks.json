@@ -1,0 +1,50 @@
+[
+  {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "code/bench.py",
+      "--self-test"
+    ],
+    "sha256": "21eae42ea37c3bb1090477beb2fbc659e2161bd0e6778d5479bd84169f4dd35d",
+    "code": 0,
+    "stdout": "PASS counters, RNG, duration and exhaustive reference greedy/stochastic EOS sequence law at K=1/2/4 (rational arithmetic)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "code/bench_greedy_audit.py",
+      "--self-test"
+    ],
+    "sha256": "543b02152656f67a86afcfcdb3555d160145c12683e99957b48a83f1e49c98ea",
+    "code": 0,
+    "stdout": "PASS divergence, length and termination-only cases\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "code/stage_compare.py",
+      "--self-test"
+    ],
+    "sha256": "2df6c3647abcc499b7a52c4dc411383dac5e832f647050405d6e2d69e9ff545c",
+    "code": 0,
+    "stdout": "PASS prompt scope, paired stage shifts, AR control, interaction and stratified intervals.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "code/lookup_greedy_trace.py",
+      "--self-test"
+    ],
+    "sha256": "dfbc50acfc84d02acd0354a2c2e5e39ee007534630b0bb0b232254b345e53f50",
+    "code": 0,
+    "stdout": "PASS earliest suffix, overlap, model bound, correction, bonus, no proposal and terminal visibility\n",
+    "stderr": ""
+  }
+]

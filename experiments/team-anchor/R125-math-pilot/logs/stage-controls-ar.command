@@ -1,0 +1,1 @@
+vllm-env/bin/python -u -B code/bench.py --model models/qwen --data data/data.jsonl --arm ar --versions client0\,client1\,client2\,client3\,edge0\,edge1\,cloud\,flat\,ordinary_flat\,base --split test --repeats 3 --modes greedy\,sample --snapshots results/training/snapshots.pt --audit results/weight_audit.json --out results/stage-controls/ar --matched-controls 

@@ -1,0 +1,71 @@
+{
+  "startup_s": 42.11308431252837,
+  "warmup_s": 12.528129231184721,
+  "install_s": 0.04679082706570625,
+  "by_version_counters": {
+    "client0": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "client1": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "client2": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "client3": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "edge0": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "edge1": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "cloud": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "flat": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "ordinary_flat": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    },
+    "base": {
+      "num_drafts": 0,
+      "num_draft_tokens": 0,
+      "num_accepted_tokens": 0
+    }
+  },
+  "positive_spec_activity": {
+    "client0": false,
+    "client1": false,
+    "client2": false,
+    "client3": false,
+    "edge0": false,
+    "edge1": false,
+    "cloud": false,
+    "flat": false,
+    "ordinary_flat": false,
+    "base": false
+  },
+  "arm_activity_pass": true,
+  "correctness": "Compare greedy token IDs with the same version under AR. Stochastic output IDs need not equal AR at matched seed."
+}

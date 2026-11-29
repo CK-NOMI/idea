@@ -126,51 +126,52 @@ for arm in ar lookup2 lookup4 mtp1 mtp2; do
     printf 'Retained calibration failure for %s\n' "$arm" >&2
   fi
 done
-train-env/bin/python code/score_pilot.py --runs results/cal-fixed --data data/data.jsonl \
-  --decision-snapshots results/training/snapshots.pt --screen-cal-arms --out results/cal-lock.json
+# 如果 MTP2 使用 --resume-from 完成，改成最后一次有效目录。归档运行使用 cal-resume-5/mtp2。
+mtp2_cal_source=${mtp2_cal_source:-results/cal-fixed/mtp2}
+python3 code/assemble_grid.py --out results/cal-grid results/cal-fixed/{ar,lookup2,lookup4,mtp1} "$mtp2_cal_source"
+train-env/bin/python code/score_pilot.py --runs results/cal-grid --data data/data.jsonl \
+  --decision-snapshots results/training/snapshots.pt --screen-cal-arms --out results/cal_lock.json
 for arm in ar lookup2 lookup4 mtp1 mtp2; do
   if ! bash environment/run_engine.sh "test-fixed/$arm" "$arm" "$versions" test 3 greedy,sample --profile; then
     printf 'Retained held-out failure for %s\n' "$arm" >&2
   fi
 done
 train-env/bin/python code/score_pilot.py --runs results/test-fixed --data data/data.jsonl \
-  --decision-snapshots results/training/snapshots.pt --lock results/cal-lock.json --out results/heldout.json
+  --decision-snapshots results/training/snapshots.pt --lock results/cal_lock.json --out results/heldout.json
 ```
+
+已归档的校准选择实际取自 `results/cal-grid/sources.json` 列出的原始文件，AR/Lookup2/Lookup4/MTP1 使用 `cal-fixed`，MTP2 使用 `cal-resume-5/mtp2`。MTP2 历次中断、非法显存访问及重试的退出码均保留。每次恢复取上一轮 `bench_runs.jsonl` 中已完整落盘的相同组，不叠加早先重复观察；命令例如在新的运行 ID 末尾加 `--resume-from results/cal-resume-4/mtp2/bench_runs.jsonl`。仅当资源配置、权重、数据、采样与计时语义经过核对时，才可允许 Oracle 的 `--equivalent-bench-sources` 接受两种仪器脚本指纹。已有的校准锁 SHA-256 是 `952244163921165131e5f5a5ac7482bbcbac5e525925be114df27baeb8a78c07`，新的独立 GPU 复跑会有自己的计时、锁与校验和。
 
 Lookup2/4 以相同 prompt 的后缀匹配 2–8 个 token，分别起草最多 2/4 个；MTP1/2 共享模型的原生模块。按校准选择合格方法；测试集禁止重新筛臂。评分器要求每个相同正式版本上的贪心 token 与 AR 一致、采样组完整、预算与输入匹配、SD 活动计数有效、总体和两个区域经验质量均满足各自选择条件。`--screen-cal-arms` 保存每个未通过臂的原因；剩余菜单上的 Oracle 只覆盖剩余菜单。`code/optimistic_oracle.py` 另做原始计时表的放宽比较，可保留未通过质量或一致性的完整时长；缺失的格点及其时间假设须读输出，禁止把有限子集封为全库上界。用于同预算可行基准时要带校准锁中 `reference` 的实际版本和方法，不能用一个未锁定的弱分母代替。
 
 下面的 Oracle 命令独立读取原始测试计时，可在严格评分因贪心不一致等原因失败后运行。若 `reference` 的题组计时本身不完整，应按脚本的校验报错记录缺失。可证实共享临界耗时及基准其余必需计时后，再用新的输出名添加 `--ledger`。
 
 ```bash
-reference=$(python3 -c 'import json; print("/".join(json.load(open("results/cal-lock.json"))["selection"]["reference"]))')
+reference=$(python3 -c 'import json; print("/".join(json.load(open("results/cal_lock.json"))["selection"]["reference"]))')
 python3 code/optimistic_oracle.py --runs results/test-fixed --data data/data.jsonl \
   --split test --reference "$reference" --out results/heldout-optimistic.json
 ```
 
-`--matched-controls` 用于 `client0,…,client3` 和 `edge0,edge1` 的本域配对，再以相同题比较 `cloud` 和 `ordinary_flat`。例如在同一套已冻结的引擎配置上，按下面形式补其余版本，并把已测正式 `cloud` 的目录加入汇总。此区段要求同一未见题负载下至少有合格的 AR 和一个 SD。单卡各端排队顺序、技术重复、贪心检验和随机质量评估分别保留。
+阶段配对控制使用同一固定补丁和编译配置。程序让 `client0,…,client3` 和 `edge0,edge1` 只跑本域，云、普通 flat、同委托 flat 和起点则跑全部相同题。归档实测中没有 SD 通过校准；按补记，阶段仅使用校准上最快活动的 MTP1 作诊断。该诊断不会重开正式模型的选择。
 
 ```bash
-# 将 sd_arm 设置成校准锁中合格的 SD 名称，例如 mtp1。
-: "${sd_arm:?set to the admitted SD arm from calibration}"
-for arm in ar "$sd_arm"; do
-  bash environment/run_engine.sh "controls-test/$arm" "$arm" \
-    client0,client1,client2,client3,edge0,edge1,ordinary_flat test 3 greedy,sample --matched-controls
-done
-python3 code/stage_compare.py --roots results/test-fixed results/controls-test --data data/data.jsonl \
-  --split test --stages client,edge,cloud,ordinary_flat --arms "ar,$sd_arm" --out results/stages-test.json
+bash environment/run_locked_grid.sh controls stage-controls ar,mtp1
+python3 code/stage_compare.py --roots results/stage-controls --data data/data.jsonl \
+  --split test --stages client,edge,cloud,ordinary_flat,flat,base --arms ar,mtp1 --out results/matched-stage-analysis.json
 ```
+
 
 ### 验证反馈部署、通信与经济指标
 
-`cal-lock.json` 记录普通参考 `reference`、计时选择 `feedback_choice`、真正读实收计数的 `verifier_choice`、阻断计数的 `verifier_feedback_off`、固定已部署引擎的阻断对照 `verifier_feedback_off_same_deployed_engine`。`technical_ar_control` 为事前指定的 `cloud/ar` 技术对照，结果标注 `technical_control_only`，正式反馈变化字段为 `null`。只在锁给出合格版本/引擎时部署，若不同规则落到同一版本与引擎，则记录参数同一性。下列命令以真正读计数的选择为例。每一次执行使用新的输出目录。有同样版本和引擎的多项选择可以引用同一份原始生成作为共同前缀，必须明确记录重用。
+`cal_lock.json` 记录普通参考 `reference`、计时选择 `feedback_choice`、真正读实收计数的 `verifier_choice`、阻断计数的 `verifier_feedback_off`、固定已部署引擎的阻断对照 `verifier_feedback_off_same_deployed_engine`。`technical_ar_control` 为事前指定的 `cloud/ar` 技术对照，结果标注 `technical_control_only`，正式反馈变化字段为 `null`。只在锁给出合格版本/引擎时部署，若不同规则落到同一版本与引擎，则记录参数同一性。下列命令以真正读计数的选择为例。每一次执行使用新的输出目录。有同样版本和引擎的多项选择可以引用同一份原始生成作为共同前缀，必须明确记录重用。
 
 ```bash
 choice=verifier_choice
-pair=$(python3 -c 'import json,sys; x=json.load(open("results/cal-lock.json"))["selection"][sys.argv[1]]; assert isinstance(x,list) and len(x)==2; print(*x)' "$choice")
+pair=$(python3 -c 'import json,sys; x=json.load(open("results/cal_lock.json"))["selection"][sys.argv[1]]; assert isinstance(x,list) and len(x)==2; print(*x)' "$choice")
 read -r version decoder <<< "$pair"
 bash environment/run_engine.sh "next/$choice" "$decoder" "$version" next_train 1 sample
 train-env/bin/python code/continuation.py --model models/qwen --primary-data data/data.jsonl \
-  --data data/continuation.jsonl --training results/training --lock results/cal-lock.json \
+  --data data/continuation.jsonl --training results/training --lock results/cal_lock.json \
   --choice "$choice" --bench "results/next/$choice" --out "results/continuation-$choice"
 ```
 
@@ -178,10 +179,12 @@ train-env/bin/python code/continuation.py --model models/qwen --primary-data dat
 
 ```bash
 train-env/bin/python code/delegated_decision_replay.py --self-test
-train-env/bin/python code/delegated_decision_replay.py --runs results/cal-fixed --data data/data.jsonl \
-  --lock results/cal-lock.json --snapshots results/training/snapshots.pt \
+train-env/bin/python code/delegated_decision_replay.py --runs results/cal-grid --data data/data.jsonl \
+  --lock results/cal_lock.json --snapshots results/training/snapshots.pt \
   --continuation "results/continuation-$choice" --out results/delegated-decision-and-next.json
 ```
+
+实际归档的选择为 `technical_ar_control`。4 个新组在 `results/continued/cloud-ar` 生成，参数重放和回传在 `results/continued/ar-replay`，CPU 独立复核见 `results/delegated-decision-and-next.json`。该锁下技术分支恰好落在与验证规则回退相同的 `cloud/ar`，4 个组的组内奖励方差均为零。完整路径确实执行了重放、传输、归约、写入，六条应用消息双端摘要以及最终云张量逐位吻合，下一正式云权重的 L2 变化为 0。每组所用 GPU、轨迹和回环是共享的，独立重算参数能验证形式等价，无法提供两次独立联网部署的速度比。
 
 新训练组是 GSM8K 官方训练集中每端另一个固定问题，共 4 题 × 4 答。`continuation.py` 检查锁、快照、数据哈希、prompt token、组大小、EOS 与奖分，再安装所选正式参数、使用 vLLM 已生成的动作在 HF 做梯度前向重放和反向。这个训练/服务组合有独立运行时；若保留了 behavior logprobs，可审计被采样 token 上的 HF 差值。过程没有离策略校正，也不凭有限轨迹证明两个内核有相同组联合分布。
 
@@ -190,3 +193,19 @@ train-env/bin/python code/delegated_decision_replay.py --runs results/cal-fixed 
 报告中给出逐组生成、可获得的起草/目标前向/采样事件、拒绝及接受计数、无法单独分离的验证/回退耗时、反向、通信、等待和长尾。缺测值保留 `null`，CPU 与 GPU 计时或嵌套事件不能相加。每次部署实际发生的冷启、切换、校准/反馈探测、回传与新组训练都要计费。`continuation.py --decision-seconds` 只接受有实际证据的选择费用；未提供则完整成本保持缺测。`score_pilot.py --ledger` 仅接受同一串行周期、注明账目来源且已排除重叠的共享临界成本，生命周期时间到质量仍需独立训练曲线。
 
 冻结候选与题组的事后择优是有限表上的经验上界。题内多个答案、计时重复和客户端都不能冒充独立训练种子。质量受限的真实部署、可重现全部收益的公平 flat、是否达到 15%、是否进入第二规模或多训练种子的决定，以及 G1–G7 的实证等级，以本实验结果记录为准。
+
+## 用归档结果直接重算最终表
+
+每个网格的 sources.json 列出唯一采用的原始运行。留出 MTP2 使用 test-fixed-recovery-10/mtp2。十次恢复保留了真实成功的题组和原始失败记录。网格中每个题组只计一次。对于需要确认来源的不同 bench.py 哈希，归档中原函数 generate 的抽样和计时未改变，恢复版只从相同配置与数据指纹的上次档案读取事先完成的行，并在重启后重新热身。各进程实际费用另见 cal-engine-attempts.json 及 test-engine-attempts.json。
+
+在新建结果目录复算核心表可以沿用归档锁。
+
+```bash
+out=$(mktemp -d)
+python3 -B code/optimistic_oracle.py --runs results/test-grid --data data/data.jsonl --split test --reference cloud/ar --ledger results/ledger.json --out "$out/oracle.json"
+python3 -B code/audit_decisions.py --runs results/test-grid --data data/data.jsonl --lock results/cal_lock.json --out "$out/decisions.json"
+python3 -B code/oracle_intervals.py --runs results/test-grid --data data/data.jsonl --lock results/cal_lock.json --ledger results/ledger.json --out "$out/intervals.json"
+python3 -B code/identical_model_control.py --runs results/stage-controls --out "$out/identical.json"
+```
+
+留出正式网格的全部五臂使用相同的 bench.py 来源版本。在归档校准网格中四臂用修复前的记录脚本，MTP2 使用增加断点功能的记录脚本。复算其宽松 Oracle 时，核对原函数及两份指纹后按 `--equivalent-bench-sources` 传入 results/cal-grid/sources.json 中的两份哈希。重画图使用可选 Matplotlib 3.9.4，运行 `python3 code/plot_pilot.py --oracle "$out/oracle.json" --out "$out/figure"`。

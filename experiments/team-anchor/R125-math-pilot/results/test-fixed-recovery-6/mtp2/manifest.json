@@ -1,0 +1,81 @@
+{
+  "arm": "mtp2",
+  "config": {
+    "model": "/root/rivermind-data/hfl-math-pilot-01/models/qwen",
+    "dtype": "bfloat16",
+    "max_model_len": 1024,
+    "max_num_seqs": 4,
+    "enable_prefix_caching": false,
+    "disable_log_stats": false,
+    "gpu_memory_utilization": 0.7,
+    "enforce_eager": false,
+    "worker_extension_cls": "bench_worker.PilotWorker",
+    "trust_remote_code": false,
+    "generation_config": "vllm",
+    "seed": 641,
+    "speculative_config": {
+      "method": "mtp",
+      "num_speculative_tokens": 2
+    }
+  },
+  "environment": {
+    "cuda": "12.8",
+    "torch": "2.10.0+cu128",
+    "vllm": "0.17.1",
+    "transformers": "4.57.6",
+    "platform": "Linux-5.15.0-161-generic-x86_64-with-glibc2.35",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "capability": [
+      8,
+      6
+    ],
+    "bf16": true,
+    "vllm_engine_source_sha256": {
+      "v1/worker/gpu_model_runner.py": "34ead7ada6200b6b2572d199f1b4f962eb3a382fc83f9fb47c05935a462873cd",
+      "v1/attention/backends/gdn_attn.py": "5b3faff45f99129b00631780616ccaf4197469c3833afb231987b89a8da843c2",
+      "v1/sample/rejection_sampler.py": "3094a58f95e7d962a276e58a6dda465bc1ed500e9589e0e8ef506778a4ce0f24",
+      "v1/spec_decode/ngram_proposer.py": "4d34bfdd9ffbd9ad54e698134c9628ad881b93c70518eac2d48f0e501f9c6763"
+    }
+  },
+  "base_weight_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+  "input_sha256": "b63221aacba53119009973a0a1db164e4004fc960e3129b547929bae860f3433",
+  "source_sha256": "21eae42ea37c3bb1090477beb2fbc659e2161bd0e6778d5479bd84169f4dd35d",
+  "snapshot_file_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b",
+  "versions": [
+    "cloud",
+    "minus",
+    "plus"
+  ],
+  "args": {
+    "self_test": "False",
+    "model": "models/qwen",
+    "data": "data/data.jsonl",
+    "audit": "results/weight_audit.json",
+    "snapshots": "results/training/snapshots.pt",
+    "versions": "cloud,minus,plus",
+    "arm": "mtp2",
+    "split": "test",
+    "modes": "greedy,sample",
+    "repeats": "3",
+    "group_size": "4",
+    "max_new": "160",
+    "max_model_len": "1024",
+    "limit": "None",
+    "matched_controls": "False",
+    "gpu_mem": "0.7",
+    "out": "results/test-fixed-recovery-6/mtp2",
+    "resume_from": "results/test-fixed-recovery-5/mtp2/bench_runs.jsonl",
+    "seed": "641",
+    "profile": "True",
+    "greedy_trace": "False",
+    "eager": "False"
+  },
+  "request_metrics": "queue, prefill-to-first and decode spans per answer overlap across the four concurrent answers and cannot be summed",
+  "rollback": "uncommitted draft slots are counted; fused/cache rollback wall time is unavailable and recorded null",
+  "resumed_input": {
+    "path": "results/test-fixed-recovery-5/mtp2/bench_runs.jsonl",
+    "sha256": "3ee96e0b67a99399b505d98e1afae961ed67a4b7331f1227858e138cbe40c7d5",
+    "records": 124,
+    "rule": "Previously completed groups keep their exact original observations. Fresh process warms before missing groups."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "attempts": [
+    {
+      "run": "results/stage-controls/ar",
+      "tag": "stage-controls-ar",
+      "started_at_epoch_s": 1795956172.3300345,
+      "exit_code": 0,
+      "wall_s": 272.998,
+      "wall_source": "bash time",
+      "complete_rows_in_archive": 384,
+      "inherited_input_rows": 0,
+      "parent_archive": null,
+      "archive_sha256": "84d6abc529b31e1403c756bf994afa2ee04a5b43e342a73ac6733561b78c851b"
+    },
+    {
+      "run": "results/stage-controls/mtp1",
+      "tag": "stage-controls-mtp1",
+      "started_at_epoch_s": 1795956445.3346417,
+      "exit_code": 0,
+      "wall_s": 324.223,
+      "wall_source": "bash time",
+      "complete_rows_in_archive": 384,
+      "inherited_input_rows": 0,
+      "parent_archive": null,
+      "archive_sha256": "cd6407160f22870c980f82e1b0976459d6a5187831409e7e659ff7a5148c30a5"
+    }
+  ],
+  "sum_attempt_wall_s": 597.221,
+  "failed_attempt_wall_s": 0,
+  "note": "Whole-process wall includes import, startup, generation, profiling and shutdown. Failed process wall includes completed groups retained on resume; adding it to the resulting timing grid would double-count those groups. Marker-based estimates use timestamps from the remote filesystem."
+}
