@@ -1,0 +1,78 @@
+{
+  "scope": "Regrade and provenance of a single-device prefix and one paired final-local-step replay on different formal weights.",
+  "input_sha256": {
+    "data.jsonl": "b63221aacba53119009973a0a1db164e4004fc960e3129b547929bae860f3433",
+    "train_rollouts.jsonl": "2824376ecb8c99088e8d20e4e1c4f8f208f69245fa94861d2073195692fff7ae",
+    "ordinary_flat_rollouts.jsonl": "326b9880f56311d169434b54f0267b619b06451f5db6e91b6acac94454da8cff",
+    "train_summary.json": "c28abfd3c41d6d3e7601ae66c9cd03cb6f59c42451ea7db7637d39c5abb5562f"
+  },
+  "local_group_generation_policy": {
+    "hfl_step0": "base",
+    "hfl_step1": "own region",
+    "ordinary_flat_step1": "own client"
+  },
+  "hfl_reward": {
+    "correct": 5,
+    "answers": 32,
+    "mixed_groups": 3,
+    "length_capped": 15,
+    "capped_without_parsed_answer": 15
+  },
+  "ordinary_flat_vs_hfl_paired_second_wave": [
+    {
+      "client": 0,
+      "id": "train-3365",
+      "same_tokens_and_finish": 4,
+      "total": 4
+    },
+    {
+      "client": 1,
+      "id": "train-1865",
+      "same_tokens_and_finish": 4,
+      "total": 4
+    },
+    {
+      "client": 2,
+      "id": "train-634",
+      "same_tokens_and_finish": 4,
+      "total": 4
+    },
+    {
+      "client": 3,
+      "id": "train-1554",
+      "same_tokens_and_finish": 4,
+      "total": 4
+    }
+  ],
+  "final_flat_minus_hfl_parameter_l2_recorded": 0.008843149989843369,
+  "hfl_serialized_prefix_s": 60.89624395221472,
+  "last_hfl_client_finish_offset_s": 60.88124543055892,
+  "ordinary_flat_serialized_prefix_including_shared_step0_s": 60.81265652924776,
+  "hfl_sum_of_per_group_seconds": {
+    "generation_seconds": 57.95206944271922,
+    "reward_seconds": 0.007931753993034363,
+    "forward_replay_seconds": 2.712144434452057,
+    "backward_seconds": 0.051877208054065704,
+    "optimizer_seconds": 0.08423512801527977
+  },
+  "hfl_slowest_client_including_local_compute_and_copies_by_step": [
+    {
+      "step": 0,
+      "client": 3,
+      "elapsed_s": 8.857111152261496
+    },
+    {
+      "step": 1,
+      "client": 2,
+      "elapsed_s": 8.904974542558193
+    }
+  ],
+  "logical_parameter_payload_bytes": {
+    "one_message": 2048,
+    "hfl": 40960,
+    "ordinary_flat_one_up_one_down_per_client": 16384,
+    "wan_seconds_measured": null,
+    "synchronization_wait_measured_s": null
+  },
+  "limitations": "Paired token matches refer only to realized draws with matching seeds. Ordinary flat shares step 0. Payload counts exclude protocol overhead. This does not evaluate next-group SD, per-branch physical communication, or lifecycle quality."
+}

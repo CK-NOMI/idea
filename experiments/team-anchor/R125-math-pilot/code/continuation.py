@@ -199,9 +199,10 @@ def run(args):
     if args.decision_seconds is not None and (not math.isfinite(args.decision_seconds) or args.decision_seconds<0):
         raise ValueError("Negative or non-finite selection debit")
     dump(args.out/"continuation.json",{"choice":args.choice,"deployed_version_decoder":chosen,
+        "technical_control_only":args.choice=="technical_ar_control",
         "verifier_guard":cfg["selection"].get("verifier_guard"),
         "same_pair_as_reference":list(chosen)==list(cfg["selection"]["reference"]),
-        "formal_feedback_changed_cloud_choice":chosen[0]!="cloud",
+        "formal_feedback_changed_cloud_choice":None if args.choice=="technical_ar_control" else chosen[0]!="cloud",
         "lock_sha256":file_hash(args.lock),"bench_sha256":file_hash(args.bench/"bench_runs.jsonl"),
         "continued_snapshot_sha256":file_hash(args.out/"snapshots.pt"),"continuation_data_sha256":manifest["input_sha256"],
         "stage":"four new official GSM8K training prompts, four independent answers each, real reward and formal update",
@@ -225,7 +226,9 @@ def main():
     p.add_argument("--primary-data",type=Path)
     p.add_argument("--source-dir",type=Path)
     for key in ("data","model","bench","training","lock","out"): p.add_argument("--"+key,type=Path)
-    p.add_argument("--choice",choices=["feedback_choice","reference","feedback_off","verifier_choice"],default="feedback_choice")
+    p.add_argument("--choice",choices=["feedback_choice","reference","feedback_off","verifier_choice","technical_ar_control",
+                                       "verifier_feedback_off","verifier_feedback_off_same_deployed_engine"],
+                   default="feedback_choice")
     p.add_argument("--device",choices=["cuda","cpu"],default="cuda")
     p.add_argument("--decision-seconds",type=float)
     args=p.parse_args()

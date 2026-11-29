@@ -12,5 +12,6 @@
       "field": "max(clients[*].finish_offset)"
     }
   ],
-  "scope_note": "Conditional on keeping this exact single-GPU HFL training prefix through the last client. Then 16 serial warmed next-generation groups. No deployment cold start, model handoff, WAN or further updates in this window. Baseline-only extra debit is zero by this definition. All chooser costs are deliberately waived for Oracle. Not an upper bound against jointly reoptimized end-to-end training; see the separate pure-generation result."
+  "scope_note": "Conditional on keeping this exact single-GPU HFL training prefix through the last client. Then 16 serial warmed next-generation groups. No deployment cold start, model handoff, WAN or further updates in this window. Baseline-only extra debit is zero by this definition. All chooser costs are deliberately waived for Oracle. Not an upper bound against jointly reoptimized end-to-end training; see the separate pure-generation result.",
+  "baseline_other_is_upper_bound_for_all_allowed_cloud_engines": true
 }

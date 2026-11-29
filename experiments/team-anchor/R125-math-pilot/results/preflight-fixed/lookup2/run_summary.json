@@ -1,0 +1,17 @@
+{
+  "startup_s": 42.66778293251991,
+  "warmup_s": 14.041391968727112,
+  "install_s": 0.007149297744035721,
+  "by_version_counters": {
+    "base": {
+      "num_drafts": 22,
+      "num_draft_tokens": 44,
+      "num_accepted_tokens": 14
+    }
+  },
+  "positive_spec_activity": {
+    "base": true
+  },
+  "arm_activity_pass": true,
+  "correctness": "Compare greedy token IDs with the same version under AR. Stochastic output IDs need not equal AR at matched seed."
+}

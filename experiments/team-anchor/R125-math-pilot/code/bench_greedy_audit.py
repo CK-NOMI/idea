@@ -14,6 +14,10 @@ def evidence(a,b):
     left,right=a["token_ids"],b["token_ids"]
     idx=first_difference(left,right)
     if idx is None:
+        termination = lambda item: (item["finish_reason"], item["stop_reason"])
+        if termination(a) != termination(b):
+            return {"match":False,"equal_token_ids":True,"n":len(left),"first_difference_index":len(left),
+                    "ar_termination":termination(a),"spec_termination":termination(b)}
         return {"match":True,"n":len(left)}
     def at(row):
         ids=row["token_ids"]
@@ -70,7 +74,9 @@ if __name__=="__main__":
     if args.self_test:
         assert first_difference([1,2],[1,3])==1 and first_difference([1],[1,2])==1
         assert first_difference([2,1],[2,1]) is None
-        print("PASS divergence and length cases")
+        term={"token_ids":[3],"finish_reason":"length","stop_reason":None}
+        assert not evidence(term,{**term,"finish_reason":"stop"})["match"]
+        print("PASS divergence, length and termination-only cases")
     else:
         if None in (args.ar,args.candidate,args.arm,args.out): p.error("inputs/arm/out required")
         result=compare(args.ar,args.candidate,args.arm)

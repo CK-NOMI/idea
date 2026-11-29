@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/vllm-project/vllm/pull/56531",
+  "merge_commit": "0eac15270710ddb7f5296d7244fcd0496c2daa0f",
+  "baseline": "v0.17.1 (wheel, CPU ngram proposer and V1 GPUModelRunner)",
+  "reason": "Observed mixed plain and spec row assertion; every zero-draft decode row represents a one-token verification step and must preserve the accepted-prefix recurrent-state offset. Prompt chunks keep -1. AR has no speculative config and retains its original sampling, state initialization and model kernels.",
+  "scope": "V1 legacy runner and GDN code only, adapted to the older negative-mask implementation and int64 buffer. Does not remove the GDN invariant or change model weights or proposals. Validate with greedy preflights.",
+  "patch_sha256": "e75bf9518ecf1fa72b932072e164ab37b8e69980352e2abe3b2960a3a3a08c02",
+  "files": {
+    "vllm/v1/worker/gpu_model_runner.py": {
+      "original_sha256": "9e5e02842a5442d955014fc7b1227a69043b462463d05ed8f46e9f4ae48dd725",
+      "applied_sha256": "34ead7ada6200b6b2572d199f1b4f962eb3a382fc83f9fb47c05935a462873cd"
+    },
+    "vllm/v1/attention/backends/gdn_attn.py": {
+      "original_sha256": "f77f76d4429a89427f4e1bd155acb1b74d2d458ea1207083c908278d1aa5d423",
+      "applied_sha256": "5b3faff45f99129b00631780616ccaf4197469c3833afb231987b89a8da843c2"
+    }
+  },
+  "apply": "cd vllm-env/lib/python3.11/site-packages && patch -p1 < /absolute/path/to/environment/vllm-0171-gdn.patch"
+}

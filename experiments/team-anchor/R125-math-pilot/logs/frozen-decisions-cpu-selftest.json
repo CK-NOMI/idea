@@ -1,0 +1,11 @@
+{
+  "scope": "synthetic CPU only",
+  "passed": [
+    "original fastest-qualified reference differs from extra cloud AR quality guard",
+    "unselected held-out failure invalidates strict grid; retained selected cells remain visible",
+    "locked verifier fails same-token stop mismatch independently of locked reference",
+    "reference invalid but separately frozen ordinary AR technical control survives",
+    "first token index and both IDs; sampled accuracy/time still observable; no G5 or reselection",
+    "original calibration lock hash unchanged"
+  ]
+}

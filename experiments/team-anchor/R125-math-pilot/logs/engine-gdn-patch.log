@@ -1,0 +1,4 @@
+patching file vllm/v1/worker/gpu_model_runner.py
+patching file vllm/v1/attention/backends/gdn_attn.py
+34ead7ada6200b6b2572d199f1b4f962eb3a382fc83f9fb47c05935a462873cd  vllm-env/lib/python3.11/site-packages/vllm/v1/worker/gpu_model_runner.py
+5b3faff45f99129b00631780616ccaf4197469c3833afb231987b89a8da843c2  vllm-env/lib/python3.11/site-packages/vllm/v1/attention/backends/gdn_attn.py

@@ -31,12 +31,23 @@ def measure(root, split, decoder):
 def run(args):
     lock=json.loads(args.lock.read_text())
     sd=lock["selection"]["locked_sd_engine"]
+    attempts={}
+    for decoder in lock.get("requested_arms", ["ar","lookup2","lookup4","mtp1","mtp2"]):
+        try:
+            times=measure(args.cal,"cal",decoder)
+        except ValueError:
+            # Incomplete grids retain their raw failed runs; no invented debit.
+            continue
+        attempts[decoder]={v:sum(cells.values()) for v,cells in times.items()}
+    research_cost={"completed_grid_sample_s_by_arm_version":attempts,
+                   "research_calibration_sampling_s":sum(sum(x.values()) for x in attempts.values()),
+                   "scope":"All completed primary sampling groups, including rejected arms; real calibration sweeps, excluding setup, warmup, greedy and profiling."}
     if sd is None or sd=="ar":
-        return {"eligible_decoder":None,"charged_probe_s":None,
+        return {**research_cost,"eligible_decoder":None,"charged_probe_s":None,
                 "explanation":"No deployable SD action at lock. No probe debit assigned to routine AR fallback."}
     times=measure(args.cal,"cal",sd)
     incremental=sum(sum(times[v].values()) for v in ("minus","plus"))
-    return {"eligible_decoder":sd,"warm_group_probes_per_nonstandard_version":len(times["cloud"]),
+    return {**research_cost,"eligible_decoder":sd,"warm_group_probes_per_nonstandard_version":len(times["cloud"]),
             "extra_groups_vs_already_probed_cloud":2*len(times["cloud"]),
             "charged_probe_s":incremental,"cloud_probe_s_already_credited_to_baseline":sum(times["cloud"].values()),
             "explanation":"Real wall time for the two nonstandard candidates on one serialized GPU, three repeats, when the production rule requires the full registered probe. Baseline gets all ordinary-cloud probes for free. Greedy QA, failed arms, startup, installs and extra timing controls excluded. Amortization or subsampling is a new policy and was not tested."}

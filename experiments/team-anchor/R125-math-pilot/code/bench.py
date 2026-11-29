@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import platform
 import random
+import re
 import time
 
 from math_data import format_prompt, grade
@@ -20,6 +21,16 @@ ARMS = {
     "mtp2": {"method":"mtp", "num_speculative_tokens":2},
 }
 COUNTERS = ("num_drafts","num_draft_tokens","num_accepted_tokens")
+
+
+def matched_prompt(version, doc):
+    local = re.fullmatch(r"(?:round\d+_)?(client|edge)(\d+)", version)
+    if local:
+        field = "client" if local[1] == "client" else "region"
+        return doc[field] == int(local[2])
+    if version in {"base", "cloud", "minus", "plus", "flat", "ordinary_flat"}:
+        return True
+    raise ValueError(f"Unrecognized checkpoint scope {version!r}")
 
 
 def stable_seed(*values):
@@ -110,6 +121,9 @@ def check_point_proposal_law():
 
 
 def self_test():
+    example = {"client": 3, "region": 1}
+    assert all(matched_prompt(v, example) for v in ("client3", "round0_edge1", "ordinary_flat", "cloud"))
+    assert not any(matched_prompt(v, example) for v in ("client1", "edge0", "round1_client2"))
     assert stable_seed("a",3,0) != stable_seed("a",3,1)
     assert counter_difference({}, {}) is None
     zero = dict.fromkeys(COUNTERS,0)
@@ -137,6 +151,12 @@ def run(a):
                   "transformers":transformers.__version__, "platform":platform.platform(),
                   "gpu":torch.cuda.get_device_name(), "capability":list(torch.cuda.get_device_capability()),
                   "bf16":torch.cuda.is_bf16_supported()}
+    vllm_sources = Path(vllm.__file__).resolve().parent
+    torch_info["vllm_engine_source_sha256"] = {
+        name: hashlib.sha256((vllm_sources / name).read_bytes()).hexdigest()
+        for name in ("v1/worker/gpu_model_runner.py", "v1/attention/backends/gdn_attn.py",
+                     "v1/sample/rejection_sampler.py", "v1/spec_decode/ngram_proposer.py")
+    }
     if not torch_info["bf16"] or torch.cuda.device_count()!=1:
         raise ValueError("Expected one visible BF16-capable GPU")
     spec = ARMS[a.arm]
@@ -231,6 +251,9 @@ def run(a):
                 "rollback_seconds":None}
     with (out/"bench_runs.jsonl").open("x") as f, (out/"events.jsonl").open("x") as events:
         for vindex,version in enumerate(versions):
+            version_docs = [doc for doc in selected if not a.matched_controls or matched_prompt(version,doc)]
+            if not version_docs:
+                raise ValueError(f"No matched documents for {version} in {a.split}")
             if a.snapshots:
                 start = time.perf_counter()
                 status = llm.collective_rpc("pilot_set_version",args=(str(a.snapshots.resolve()),version))
@@ -243,7 +266,7 @@ def run(a):
             events.flush()
             for mode in a.modes.split(","):
                 for repeat in range(a.repeats if mode=="sample" else 1):
-                    ordered = selected.copy()
+                    ordered = version_docs.copy()
                     random.Random(stable_seed(a.seed,a.split,repeat,mode)).shuffle(ordered)
                     for doc in ordered:
                         row = generate(doc,repeat,mode,1 if mode=="greedy" else a.group_size,a.max_new)
@@ -255,7 +278,7 @@ def run(a):
             if a.profile:
                 patched = llm.collective_rpc("pilot_profile_begin")
                 try:
-                    diagnostic = generate(selected[0],0,"sample",a.group_size,a.max_new)
+                    diagnostic = generate(version_docs[0],0,"sample",a.group_size,a.max_new)
                 finally:
                     spans = llm.collective_rpc("pilot_profile_end")
                 events.write(json.dumps({"event":"instrumented_repeat_outside_primary",
@@ -289,6 +312,8 @@ def parse():
     p.add_argument("--max-new",type=int,default=160)
     p.add_argument("--max-model-len",type=int,default=1024)
     p.add_argument("--limit",type=int)
+    p.add_argument("--matched-controls",action="store_true",
+                   help="Use only prompts belonging to each client/edge checkpoint for interpretable stage comparisons.")
     p.add_argument("--gpu-mem",type=float,default=.7)
     p.add_argument("--out",type=Path)
     p.add_argument("--seed",type=int,default=641)

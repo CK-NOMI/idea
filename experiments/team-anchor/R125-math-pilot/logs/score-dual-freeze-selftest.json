@@ -1,0 +1,16 @@
+{
+  "flat_fixture": {
+    "equal_second_local_states": 4,
+    "equal_cloud_candidates": 3,
+    "both_feedback_choices": "1/10",
+    "blocked_feedback_choice": "0",
+    "status": "exact algebra on a nonlinear rational fixture; no measured runtime or LLM benefit"
+  },
+  "other_self_tests": [
+    "single update vs per-question oracle",
+    "worst-region quality veto",
+    "true-count vs timing choice divergence",
+    "AR cross-engine veto on otherwise fastest-accepting candidate",
+    "AR fallback on absent SD or inferior calibration quality"
+  ]
+}

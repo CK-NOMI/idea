@@ -101,8 +101,8 @@ def read_grid(root, data_path, split, versions, arms, repeats):
     require(len(profiles) == 1, "incompatible or absent engine/model/hardware configurations")
     for v, arm, doc in itertools.product(versions, arms, docs):
         key, reference = (v, arm, doc, 0), (v, "ar", doc, 0)
-        require(key in greedy and reference in greedy and greedy[key] == greedy[reference],
-                f"missing or nonmatching greedy canary: {v}/{arm}/{doc}")
+        require(key in greedy and reference in greedy, f"missing greedy canary: {v}/{arm}/{doc}")
+        require(greedy[key] == greedy[reference], f"nonmatching greedy canary: {v}/{arm}/{doc}")
         require(all((v, arm, doc, rep) in sample for rep in range(repeats)), f"incomplete sample block: {key}")
     return docs, sample, evidence, json.loads(profiles.pop())
 
@@ -131,13 +131,26 @@ def permitted(candidate, reference):
             all(val >= reference["region_accuracy"][key] for key, val in candidate["region_accuracy"].items()))
 
 
-def pick(cal, versions, arms):
+def pick(cal, versions, arms, cloud_ar_quality_gate=False):
     # The first member breaks ties (cloud/ordinary first).
-    best_arm = min(arms, key=lambda d: cal["cloud", d]["seconds"])
-    sd_arms = [d for d in arms if d != "ar"]
-    require(sd_arms, "no admitted SD alternative")
-    sd = min(sd_arms, key=lambda d: cal["cloud", d]["seconds"])
+    quality_admitted = [d for d in arms if permitted(cal["cloud", d], cal["cloud", "ar"])]
+    ranked = quality_admitted if cloud_ar_quality_gate else arms
+    best_arm = min(ranked, key=lambda d: cal["cloud", d]["seconds"])
     reference = ("cloud", best_arm)
+    sd_arms = [d for d in ranked if d != "ar"]
+    if not sd_arms:
+        ar_options = [(v, "ar") for v in versions if permitted(cal[v, "ar"], cal[reference])]
+        return {"technical_ar_control": ("cloud","ar"), "calibration_cloud_ar_quality_gate":cloud_ar_quality_gate,
+                "reference": reference, "locked_sd_engine": None, "feedback_choice": reference,
+                "timing_feedback": reference, "verifier_choice": reference,
+                "verifier_choice_before_reference_guard": None,
+                "verifier_guard": "ordinary AR fallback; no SD passed the stated independent calibration admission policy",
+                "sd_intervention_observed": False, "quality_admitted_cloud_engines": quality_admitted,
+                "verifier_feedback_off": None, "verifier_feedback_off_same_deployed_engine": None,
+                "verifier_formal_version_differs_from_blocked": None, "verifier_formal_version_differs_from_timing": None,
+                "sd_minus_ar_control": None, "ar_timing_control": min(ar_options, key=lambda a:cal[a]["seconds"]),
+                "feedback_off": None}
+    sd = min(sd_arms, key=lambda d: cal["cloud", d]["seconds"])
     def selected(decoder):
         options = [(v, decoder) for v in versions if permitted(cal[v, decoder], cal["cloud", decoder])]
         return min(options, key=lambda opt: cal[opt]["seconds"])
@@ -161,7 +174,9 @@ def pick(cal, versions, arms):
             reason = "passes cross-engine reference guard"
         else:
             reason = "failed cross-engine time or regional quality guard"
-    return {"reference": reference, "locked_sd_engine": sd, "feedback_choice": sd_choice,
+    return {"technical_ar_control": ("cloud","ar"), "calibration_cloud_ar_quality_gate":cloud_ar_quality_gate,
+                "reference": reference, "locked_sd_engine": sd, "feedback_choice": sd_choice,
+            "quality_admitted_cloud_engines": quality_admitted, "sd_intervention_observed": bool(count_candidates),
             "timing_feedback":sd_choice, "verifier_choice":count_choice,
             "verifier_choice_before_reference_guard":selected_count, "verifier_guard":reason,
             "verifier_feedback_off":("cloud",sd), "verifier_feedback_off_same_deployed_engine":("cloud",count_choice[1]),
@@ -191,15 +206,25 @@ def score(table, docs, versions, arms, lock, ledger=None):
     result = {"observed_serial_group_window_oracle": raw,
               "group_window_optimistic_savings": 1 - optim / base,
               "heldout_quality_for_reference_and_choices": {
-                  k: aggregate(table[tuple(lock[k])], docs) for k in ["reference","timing_feedback","feedback_choice","verifier_choice","verifier_feedback_off",
+                  k: aggregate(table[tuple(lock[k])], docs) if lock[k] is not None else None for k in ["reference","timing_feedback","feedback_choice","verifier_choice","verifier_feedback_off",
                       "verifier_feedback_off_same_deployed_engine","sd_minus_ar_control","ar_timing_control","feedback_off"]},
               "question_cluster_intervals": {}, "end_to_end": None}
     result["heldout_empirical_no_quality_drop"] = permitted(aggregate(table[full], docs), aggregate(table[ref], docs))
     counted = tuple(lock["verifier_choice"])
-    result["verifier_heldout_empirical_no_quality_drop"] = permitted(aggregate(table[counted],docs),aggregate(table[ref],docs))
-    result["verifier_group_window_savings_vs_reference"] = 1-sum(table[counted][i][0] for i in ids)/base
+    result["reference_vs_cloud_ar_heldout_empirical_no_quality_drop"] = permitted(
+        aggregate(table[ref],docs),aggregate(table["cloud","ar"],docs))
+    for name, pair in (("feedback_choice",full),("verifier_choice",counted)):
+        result[name+"_vs_cloud_ar_heldout_empirical_no_quality_drop"] = permitted(
+            aggregate(table[pair],docs),aggregate(table["cloud","ar"],docs))
+    result["sd_intervention_observed_in_calibration"] = lock.get("sd_intervention_observed", True)
+    observed = result["sd_intervention_observed_in_calibration"]
+    result["verifier_heldout_empirical_no_quality_drop"] = (
+        permitted(aggregate(table[counted],docs),aggregate(table[ref],docs)) if observed else None)
+    result["verifier_group_window_savings_vs_reference"] = (
+        1-sum(table[counted][i][0] for i in ids)/base if observed else None)
     result["verifier_group_window_savings_vs_feedback_off_same_engine"] = (
-        1-sum(table[counted][i][0] for i in ids)/sum(table[tuple(lock["verifier_feedback_off_same_deployed_engine"])][i][0] for i in ids))
+        1-sum(table[counted][i][0] for i in ids)/sum(table[tuple(lock["verifier_feedback_off_same_deployed_engine"])][i][0] for i in ids)
+        if observed else None)
     # Conditional descriptive uncertainty only; a bound for unobserved clients/seeds needs more data.
     rng = random.Random(41835)
     strata = [[i for i in ids if docs[i]["client"] == c] for c in sorted({x["client"] for x in docs.values()})]
@@ -235,7 +260,7 @@ def diagnostics(grid, docs, versions, arms, repeats, lock):
     decoder = lock["locked_sd_engine"]
     stages = {name: {} for name in ["client", "edge", "cloud", "base", "flat", "ordinary_flat"]}
     for stage in stages:
-        for arm in ("ar", decoder):
+        for arm in (["ar", decoder] if decoder else ["ar"]):
             out = {}
             for doc, row in docs.items():
                 suffix = str(row[stage]) if stage in ("client", "region") else ""
@@ -254,6 +279,10 @@ def diagnostics(grid, docs, versions, arms, repeats, lock):
             continue
         seconds = lambda v, d: stages[v][d]["seconds"]
         ar_delta = seconds(after,"ar")-seconds(before,"ar")
+        if decoder is None:
+            contrasts[f"{before}->{after}"] = {"ar_change_s":ar_delta,"sd_change_s":None,
+                "sd_minus_ar_change_s":None,"sd_over_ar_ratio_change":None}
+            continue
         sd_delta = seconds(after,decoder)-seconds(before,decoder)
         contrasts[f"{before}->{after}"] = {"ar_change_s":ar_delta,"sd_change_s":sd_delta,
             "sd_minus_ar_change_s":sd_delta-ar_delta,
@@ -334,6 +363,8 @@ def main():
     p.add_argument("--out",type=Path)
     p.add_argument("--ledger",type=Path,help="Optional measured shared-costs ledger, one serialized cycle")
     p.add_argument("--arms",default=",".join(DEFAULT_ARMS))
+    p.add_argument("--screen-cal-arms",action="store_true",
+                   help="During independent calibration, record and exclude failing SD arms; retain matched ordinary AR.")
     p.add_argument("--versions",default=",".join(DEFAULT_VERSIONS))
     p.add_argument("--controls",default="", help="Additional snapshots (e.g. base,client0,...,flat,ordinary_flat); never selectable")
     p.add_argument("--repeats",type=int,default=3)
@@ -358,8 +389,13 @@ def main():
         cal["cloud","ar"]["seconds"] = 4
         actions = pick(cal,["cloud","minus","plus"],["ar","mtp1"])
         assert actions["verifier_choice"] == ("cloud","ar") and actions["verifier_choice_before_reference_guard"] == ("plus","mtp1")
+        only = pick(cal,["cloud","minus","plus"],["ar"])
+        assert only["locked_sd_engine"] is None and only["verifier_choice"] == ("cloud","ar") and only["verifier_feedback_off"] is None
+        cal["cloud","mtp1"]["pass_at_1"] = .25
+        assert pick(cal,["cloud","minus","plus"],["ar","mtp1"],cloud_ar_quality_gate=True)["locked_sd_engine"] is None
+        assert pick(cal,["cloud","minus","plus"],["ar","mtp1"])["locked_sd_engine"] == "mtp1"
         print(json.dumps({"flat_fixture":fixture,"other_self_tests":["single update vs per-question oracle","worst-region quality veto",
-             "true-count vs timing choice divergence","AR cross-engine veto on otherwise fastest-accepting candidate"]},indent=2))
+             "true-count vs timing choice divergence","AR cross-engine veto on otherwise fastest-accepting candidate","AR fallback on absent SD or inferior calibration quality"]},indent=2))
         return
     if args.audit_snapshots:
         if not args.out:
@@ -374,29 +410,55 @@ def main():
     versions, arms = args.versions.split(","), args.arms.split(",")
     require(versions[0] == "cloud" and len(set(versions)) == len(versions) and len(set(arms))==len(arms),
             "cloud first and unique menus required")
+    require("ar" in arms, "ordinary AR is required")
     controls = args.controls.split(",") if args.controls else []
     all_versions = versions + controls
     require(len(set(all_versions)) == len(all_versions), "duplicate control or decision version")
     split = "test" if args.lock else "cal"
+    requested_arms = arms.copy()
+    screening = {}
+    lock = read_json(args.lock) if args.lock else None
+    if lock:
+        require(not args.screen_cal_arms, "never screen or reselect decoders on holdout")
+        require(requested_arms == lock.get("requested_arms",lock["arms"]), "requested menu changed after calibration")
+        arms = lock["arms"]
+        screening = lock.get("calibration_decoder_screen",{})
+    elif args.screen_cal_arms:
+        read_grid(args.runs,args.data,split,all_versions,["ar"],args.repeats)
+        arms = ["ar"]
+        screening["ar"] = {"admitted":True}
+        for other in requested_arms:
+            if other == "ar":
+                continue
+            try:
+                read_grid(args.runs,args.data,split,all_versions,["ar",other],args.repeats)
+            except (ValueError,FileNotFoundError,KeyError) as exc:
+                screening[other] = {"admitted":False,"reason":str(exc),"type":type(exc).__name__}
+            else:
+                arms.append(other)
+                screening[other] = {"admitted":True}
     docs,grid,evidence,profile = read_grid(args.runs,args.data,split,all_versions,arms,args.repeats)
     table = {pair: measures(grid,docs,pair,args.repeats) for pair in itertools.product(versions,arms)}
     arm_totals = {pair: aggregate(vals,docs) for pair,vals in table.items()}
     meta = {"stage":split,"profile":profile,"versions":versions,"controls":controls,"arms":arms,"repeats":args.repeats,
             "data_sha256":checksum(args.data.read_bytes()), "evidence":evidence, "docs":list(docs),
+            "requested_arms":requested_arms,"calibration_decoder_screen":screening,
             "full_planned_decoder_menu":set(arms)==set(DEFAULT_ARMS),
+            "full_decoder_menu_requested":set(requested_arms)==set(DEFAULT_ARMS),
             "groups":{"/".join(pair):value for pair,value in arm_totals.items()}}
     if args.lock:
-        lock = read_json(args.lock)
         require(lock["stage"] == "cal" and not set(lock["docs"]).intersection(docs), "invalid calibration file")
         require(all(meta[k] == lock[k] for k in ("data_sha256","profile","versions","controls","arms","repeats")), "protocol drift after calibration")
         meta["lock_sha256"] = checksum(args.lock.read_bytes())
         meta["selection"] = lock["selection"]
+        meta["supplemental_cloud_ar_quality_screen_selection"] = lock.get("supplemental_cloud_ar_quality_screen_selection")
         meta.update(score(table,docs,versions,arms,lock["selection"],read_json(args.ledger) if args.ledger else None))
         meta["version_diagnostics"] = diagnostics(grid,docs,all_versions,arms,args.repeats,lock["selection"])
         meta["more_optimistic_per_question_per_repeat_s"] = sum(
             mean(min(grid[v,arm,doc,r][0] for v,arm in table) for r in range(args.repeats)) for doc in docs)
     else:
         meta["selection"] = pick(arm_totals,versions,arms)
+        meta["supplemental_cloud_ar_quality_screen_selection"] = pick(arm_totals,versions,arms,cloud_ar_quality_gate=True)
     meta["selected_tensor_comparison"] = None
     if args.decision_snapshots:
         import torch
@@ -408,6 +470,9 @@ def main():
         out_pairs = {}
         for label, control in (("verifier_choice","verifier_feedback_off"),("verifier_choice","timing_feedback"),
                                ("timing_feedback","feedback_off")):
+            if names[control] is None or names[label] is None or not names.get("sd_intervention_observed",True):
+                out_pairs[label+"_vs_"+control] = None
+                continue
             current, ablated = names[label][0], names[control][0]
             x,y = w[current],w[ablated]
             out_pairs[label+"_vs_"+control] = {"version":current,"control_version":ablated,"same_tensor":torch.equal(x,y),

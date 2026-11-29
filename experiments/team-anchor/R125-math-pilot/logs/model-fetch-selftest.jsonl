@@ -1,0 +1,5 @@
+{"ok": true, "simulated_checks": ["mirror_hash_rejected", "local_pinned_recovery", "pinned_upstream_recovery", "valid_cache_reauthenticated", "existing_corruption_preserved", "weights_and_large_files_excluded_from_fallback", "failed_temporary_bytes_removed"]}
+{"file": "LICENSE", "revision": "112d51429c6afaee530e92f97ca2659dbe7cf875", "attempts": [], "ok": true, "digest": "f938136e3adacfd92be087f6e113b5d6d97f678f", "bytes": 11544, "source": "existing"}
+{"file": "README.md", "revision": "112d51429c6afaee530e92f97ca2659dbe7cf875", "attempts": [], "ok": true, "digest": "c956e9f4c8e63cbc0e7ac426463e3521e062f5fe", "bytes": 61705, "source": "existing"}
+{"file": "video_preprocessor_config.json", "revision": "112d51429c6afaee530e92f97ca2659dbe7cf875", "attempts": [], "ok": true, "digest": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe", "bytes": 385, "source": "existing"}
+{"file": "vocab.json", "revision": "112d51429c6afaee530e92f97ca2659dbe7cf875", "attempts": [], "ok": true, "digest": "0aa0ce0658d60ac4a5d609f4eadb0e8e43514176", "bytes": 6722759, "source": "existing"}

@@ -1,0 +1,1 @@
+vllm-env/bin/python -u -B code/bench.py --model models/qwen --data data/data.jsonl --arm lookup2 --versions cloud\,minus\,plus --split cal --repeats 3 --modes greedy\,sample --snapshots results/training/snapshots.pt --audit results/weight_audit.json --out results/main-cal/lookup2 --profile 

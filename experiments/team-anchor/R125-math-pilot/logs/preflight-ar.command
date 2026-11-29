@@ -1,0 +1,1 @@
+vllm-env/bin/python -u -B code/bench.py --model models/qwen --data data/data.jsonl --arm ar --versions base --split cal --repeats 1 --modes greedy --snapshots results/training/snapshots.pt --audit results/weight_audit.json --out results/preflight/ar --max-new 32 --limit 1 --eager 

@@ -1,13 +1,29 @@
 {
   "note": "Only private network addresses in runtime logs are masked in the GitHub copy. Original bytes retained locally. Benchmark JSONL and tensor archives are unaltered.",
   "files": {
+    "logs/cal-fixed-ar.log": {
+      "original_sha256": "86d4ba552d0657b9c01cad38811815f46672134d081be1bb3c6301537ed6a370",
+      "public_sha256": "135a14009a7b9e1fc0fdc8b7b81d2a1cc15aa82ebc5c295b6578a87902515194"
+    },
+    "logs/cal-fixed-lookup2.log": {
+      "original_sha256": "9c6445112efad8f2710c52368290ce913067b869cb863a40d4a47244d346c05a",
+      "public_sha256": "398914864e0d0c4f26be2731e96bd68c2831076cc90fd59cc7fcea640a165c71"
+    },
     "logs/main-cal-ar.log": {
       "original_sha256": "af0e01739e4bc4e8d0d891e5a4977f1b73eb0ac39087c6bfbff2bb3b21fb7b4e",
       "public_sha256": "a69739fe4cd9dc03bc9e7dddb94c6e7e646faff8814b6c4ab4066ea4ec81eac7"
     },
+    "logs/main-cal-lookup2.log": {
+      "original_sha256": "8d5e47129fb7d205b39fbe9c419be00f0b300b034bfacf315cca015a389e9aee",
+      "public_sha256": "a267f50cb293033b62ca36b4e2c1974897a29639c4040ee8cebdb8726ab35241"
+    },
     "logs/preflight-ar.log": {
       "original_sha256": "fda75cc0419f9affafdf51903e22d45e8cbef6ee73268d1996b9c687fe5fef6d",
       "public_sha256": "cd0fb54102ada089d8ded18ea67a04906df33ebf3acbd5d64b8eb36d1ee09fb6"
+    },
+    "logs/preflight-fixed-lookup2.log": {
+      "original_sha256": "0635c9ee685fe4c1e82a4e1ebb7c42c506918962bdddfdd6dd0df47d129e0697",
+      "public_sha256": "020b53d37cd38d817b1541f4604bc53e4a0c46521960f76bf0b6ad77127dbde8"
     },
     "logs/preflight-lookup2.log": {
       "original_sha256": "47237637685bff0426a5be152193369137affc79693327ceb9f7d849e6fb68fc",
@@ -16,6 +32,10 @@
     "logs/preflight-mtp1.log": {
       "original_sha256": "5b31ebed30359cf6957f071b98cadc88bccfd082678d6a1ff783d3d6a8de7abe",
       "public_sha256": "53c7bcb2d0559c72db5403c44c7e082be9a1cacfd70af3b75ad65a0a48acb7c3"
+    },
+    "logs/vllm-install.log": {
+      "original_sha256": "e270607994784c394f1716de3fec76893652c185e4e4e8fe3d0315f69f9804f1",
+      "public_sha256": "3e471cfbf4d4c1dfe7ab915a8bcadd7cc83cfe86d878d81fd7293acc756c6c29"
     }
   }
 }

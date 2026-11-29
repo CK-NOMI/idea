@@ -1,0 +1,14 @@
+{
+  "scope": "synthetic CPU only",
+  "checks": [
+    "independent cal canary excludes all SD; AR locked",
+    "no holdout reselection; unobserved verifier effect reported null",
+    "quality-failing SD retained by optimistic timing bound",
+    "four-answer wall clocks; per-repeat hindsight; common cost with baseline-only exposure",
+    "fixed-decoder aggregation-only contrast; conservative denominator",
+    "missing actions get only a zero-second mathematical floor",
+    "missing reference or ledger gives null",
+    "interrupted run retained with explicit status",
+    "duplicate groups rejected"
+  ]
+}
