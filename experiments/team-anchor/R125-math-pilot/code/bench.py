@@ -1,0 +1,248 @@
+"""Pilot group latency on fixed model versions, one vLLM instance per decode arm."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import random
+import time
+
+from math_data import format_prompt, grade
+from bench_weights import SHARD_SHA
+
+ARMS = {
+    "ar": None,
+    "lookup2": {"method":"ngram", "num_speculative_tokens":2, "prompt_lookup_min":2, "prompt_lookup_max":8},
+    "lookup4": {"method":"ngram", "num_speculative_tokens":4, "prompt_lookup_min":2, "prompt_lookup_max":8},
+    "mtp1": {"method":"mtp", "num_speculative_tokens":1},
+    "mtp2": {"method":"mtp", "num_speculative_tokens":2},
+}
+COUNTERS = ("num_drafts","num_draft_tokens","num_accepted_tokens")
+
+
+def stable_seed(*values):
+    b = json.dumps(list(values),ensure_ascii=False,separators=(",",":")).encode()
+    return int.from_bytes(hashlib.sha256(b).digest()[:4], "little") % (2**31-1)
+
+
+def counters(llm):
+    values = {}
+    for metric in llm.get_metrics():
+        name = metric.name.removesuffix("_total").removeprefix("vllm:spec_decode_")
+        if name in COUNTERS:
+            if name in values:
+                raise ValueError("Expected one engine and one sample per counter")
+            values[name] = int(metric.value)
+    return values
+
+
+def counter_difference(before,after):
+    if not before and not after:
+        return None
+    if set(before) != set(after) or set(after) != set(COUNTERS):
+        raise ValueError("Required speculative counters missing or changed mid-run")
+    delta = {k:after[k]-before[k] for k in COUNTERS}
+    if min(delta.values()) < 0 or delta["num_accepted_tokens"] > delta["num_draft_tokens"]:
+        raise ValueError("Invalid counter transition")
+    return delta
+
+
+def stage_times(stats):
+    def positive_delta(last, first):
+        a,b = getattr(stats, last, 0),getattr(stats,first,0)
+        return a-b if a >= b > 0 else None
+    ttft = getattr(stats,"first_token_latency",0)
+    return {"queue_s":positive_delta("scheduled_ts","queued_ts"),
+            "prefill_to_first_s":positive_delta("first_token_ts","scheduled_ts"),
+            "decode_s":positive_delta("last_token_ts","first_token_ts"), "ttft_s":ttft if ttft > 0 else None}
+
+
+def write_json(path,obj):
+    path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n")
+
+
+def self_test():
+    assert stable_seed("a",3,0) != stable_seed("a",3,1)
+    assert counter_difference({}, {}) is None
+    zero = dict.fromkeys(COUNTERS,0)
+    assert counter_difference(zero,dict(zip(COUNTERS,(2,4,3))))["num_accepted_tokens"] == 3
+    try:
+        counter_difference(zero,dict(zip(COUNTERS,(1,1,2))))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("bad counter accepted")
+    assert stage_times(None)["queue_s"] is None
+    print("PASS engine-independent counter, RNG and duration checks")
+
+
+def run(a):
+    import torch
+    import transformers
+    import vllm
+    from vllm import LLM, SamplingParams
+
+    out = a.out
+    out.mkdir(parents=True,exist_ok=False)
+    torch_info = {"cuda":torch.version.cuda,"torch":torch.__version__,"vllm":vllm.__version__,
+                  "transformers":transformers.__version__, "platform":platform.platform(),
+                  "gpu":torch.cuda.get_device_name(), "capability":list(torch.cuda.get_device_capability()),
+                  "bf16":torch.cuda.is_bf16_supported()}
+    if not torch_info["bf16"] or torch.cuda.device_count()!=1:
+        raise ValueError("Expected one visible BF16-capable GPU")
+    spec = ARMS[a.arm]
+    config = {"model":str(a.model.resolve()),"dtype":"bfloat16","max_model_len":a.max_model_len,
+              "max_num_seqs":a.group_size,"enable_prefix_caching":False,"disable_log_stats":False,
+              "gpu_memory_utilization":a.gpu_mem,"enforce_eager":a.eager,
+              "worker_extension_cls":"bench_worker.PilotWorker", "trust_remote_code":False,
+              "generation_config":"vllm", "seed":a.seed}
+    if spec:
+        config["speculative_config"] = spec.copy()
+    raw = a.data.read_bytes()
+    docs = [json.loads(row) for row in raw.decode().splitlines() if row.strip()]
+    if len({d['id'] for d in docs}) != len(docs):
+        raise ValueError("Repeated document ID")
+    selected = [doc for doc in docs if doc["split"] == a.split]
+    warm_docs = [doc for doc in docs if doc["split"]=="train"][:1]
+    if a.limit:
+        selected = selected[:a.limit]
+    if not selected or not warm_docs:
+        raise ValueError("Evaluation and warmup docs required")
+    versions = a.versions.split(",")
+    if len(set(versions))!=len(versions) or (not a.snapshots and versions!=["base"]):
+        raise ValueError("Supply snapshot file for all non-base versions")
+    if a.audit:
+        physical = json.loads(a.audit.read_text())
+        from bench_weights import SHARD
+        if (physical["sha256"] != SHARD_SHA or len(physical["mtp_tensors"]) != 15 or
+                (a.model/SHARD).stat().st_size != physical["size"]):
+            raise ValueError("Weight audit incorrect")
+    else:
+        from bench_weights import audit
+        physical = audit(a.model)
+    write_json(out/"manifest.json",{"arm":a.arm,"config":config,"environment":torch_info,"base_weight_sha256":SHARD_SHA,
+               "input_sha256":hashlib.sha256(raw).hexdigest(), "source_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               "snapshot_file_sha256":hashlib.sha256(a.snapshots.read_bytes()).hexdigest() if a.snapshots else None,
+               "versions":versions,"args":{k:str(v) for k,v in vars(a).items()},
+               "request_metrics":"queue, prefill-to-first and decode spans per answer overlap across the four concurrent answers and cannot be summed",
+               "rollback":"uncommitted draft slots are counted; fused/cache rollback wall time is unavailable and recorded null"})
+    start = time.perf_counter()
+    llm = LLM(**config)
+    startup = time.perf_counter()-start
+    tok = llm.get_tokenizer()
+    warmup_seconds, install_seconds = 0.0,0.0
+    pos_control = {v:{k:0 for k in COUNTERS} for v in versions}
+    def generate(doc, repeat, mode, group, cap):
+        prompt = format_prompt(tok,doc["question"])
+        ids = tok(prompt,add_special_tokens=False)["input_ids"]
+        seeds = [stable_seed(a.seed,doc['id'],repeat,member) for member in range(group)]
+        params = [SamplingParams(seed=seed,temperature=0.0 if mode=="greedy" else 1.0,
+                     top_p=1.0,top_k=-1,max_tokens=cap,ignore_eos=False) for seed in seeds]
+        before = counters(llm)
+        start = time.perf_counter()
+        outputs = llm.generate([{"prompt_token_ids":ids} for _ in seeds],params,use_tqdm=False)
+        elapsed = time.perf_counter()-start
+        delta = counter_difference(before,counters(llm))
+        answers = []
+        if len(outputs)!=group:
+            raise ValueError("Incomplete group")
+        for seed,output in zip(seeds,outputs):
+            item=output.outputs[0]
+            if list(output.prompt_token_ids)!=list(ids) or not item.token_ids:
+                raise ValueError("Empty answer or prompt mismatch")
+            if item.finish_reason not in ("stop","length"):
+                raise ValueError("Unexpected finish reason: "+str(item.finish_reason))
+            if getattr(output.metrics,"is_corrupted",False):
+                raise ValueError("Engine reported corrupted request")
+            answers.append({"seed":seed,"token_ids":list(item.token_ids),"text":item.text,
+                "correct":grade(item.text,doc["answer"]),"finish_reason":item.finish_reason,
+                "stop_reason":item.stop_reason,**stage_times(output.metrics)})
+        return {"id":doc["id"],"client":doc["client"],"region":doc["region"],"repeat":repeat,"mode":mode,
+                "split":doc["split"],"arm":a.arm,"version":version,"group_size":group,"seconds":elapsed,
+                "prompt_ids":ids,"answers":answers,"spec_counters":delta,
+                "uncommitted_draft_slots":delta["num_draft_tokens"]-delta["num_accepted_tokens"] if delta else None,
+                "rollback_seconds":None}
+    with (out/"bench_runs.jsonl").open("x") as f, (out/"events.jsonl").open("x") as events:
+        for vindex,version in enumerate(versions):
+            if a.snapshots:
+                start = time.perf_counter()
+                status = llm.collective_rpc("pilot_set_version",args=(str(a.snapshots.resolve()),version))
+                duration = time.perf_counter()-start
+                install_seconds += duration
+                events.write(json.dumps({"event":"install","seconds":duration,"status":status})+"\n")
+            warm = generate(warm_docs[0],0,"sample",a.group_size,min(a.max_new,32))
+            warmup_seconds += warm["seconds"]
+            events.write(json.dumps({"event":"warmup","row":warm})+"\n")
+            events.flush()
+            for mode in a.modes.split(","):
+                for repeat in range(a.repeats if mode=="sample" else 1):
+                    ordered = selected.copy()
+                    random.Random(stable_seed(a.seed,a.split,repeat,mode)).shuffle(ordered)
+                    for doc in ordered:
+                        row = generate(doc,repeat,mode,1 if mode=="greedy" else a.group_size,a.max_new)
+                        if row["spec_counters"]:
+                            for k in COUNTERS:
+                                pos_control[version][k] += row["spec_counters"][k]
+                        f.write(json.dumps(row,ensure_ascii=False)+"\n")
+                        f.flush()
+            if a.profile:
+                patched = llm.collective_rpc("pilot_profile_begin")
+                try:
+                    diagnostic = generate(selected[0],0,"sample",a.group_size,a.max_new)
+                finally:
+                    spans = llm.collective_rpc("pilot_profile_end")
+                events.write(json.dumps({"event":"instrumented_repeat_outside_primary",
+                    "row":diagnostic,"patched":patched,"spans":spans,
+                    "note":"Event spans on current CUDA stream include launch gaps and can overlap. The sample span includes rejection/correction, target forward also includes prefill; no isolated rollback timing."})+"\n")
+                events.flush()
+    active = {v:(c["num_drafts"]>0 and c["num_draft_tokens"]>0) for v,c in pos_control.items()}
+    passes = all(active.values()) if spec else all(all(x==0 for x in c.values()) for c in pos_control.values())
+    summary = {"startup_s":startup,"warmup_s":warmup_seconds,"install_s":install_seconds,"by_version_counters":pos_control,
+               "positive_spec_activity":active,"arm_activity_pass":passes,
+               "correctness":"Compare greedy token IDs with the same version under AR. Stochastic output IDs need not equal AR at matched seed."}
+    write_json(out/"run_summary.json",summary)
+    print(json.dumps(summary),flush=True)
+    if not passes:
+        raise RuntimeError("Speculative counters did not confirm requested configuration")
+
+
+def parse():
+    p=argparse.ArgumentParser()
+    p.add_argument("--self-test",action="store_true")
+    p.add_argument("--model",type=Path)
+    p.add_argument("--data",type=Path)
+    p.add_argument("--audit",type=Path)
+    p.add_argument("--snapshots",type=Path)
+    p.add_argument("--versions",default="base")
+    p.add_argument("--arm",choices=ARMS)
+    p.add_argument("--split",choices=["cal","test"],default="cal")
+    p.add_argument("--modes",default="greedy,sample")
+    p.add_argument("--repeats",type=int,default=3)
+    p.add_argument("--group-size",type=int,default=4)
+    p.add_argument("--max-new",type=int,default=160)
+    p.add_argument("--max-model-len",type=int,default=1024)
+    p.add_argument("--limit",type=int)
+    p.add_argument("--gpu-mem",type=float,default=.7)
+    p.add_argument("--out",type=Path)
+    p.add_argument("--seed",type=int,default=641)
+    p.add_argument("--profile",action="store_true")
+    p.add_argument("--eager",action="store_true")
+    a=p.parse_args()
+    if not a.self_test:
+        if None in (a.model,a.data,a.out,a.arm):
+            p.error("model, data, out and arm required")
+        if not set(a.modes.split(",")).issubset({"greedy","sample"}) or min(a.repeats,a.max_new,a.group_size)<1:
+            p.error("invalid mode or cardinality")
+    return a
+
+
+if __name__=="__main__":
+    args=parse()
+    if args.self_test:
+        self_test()
+    else:
+        os.environ.setdefault("HF_HUB_OFFLINE","1")
+        os.environ.setdefault("TRANSFORMERS_OFFLINE","1")
+        os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD","spawn")
+        run(args)
