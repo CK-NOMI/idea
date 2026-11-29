@@ -1,0 +1,28 @@
+[
+  {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "code/bench.py",
+      "--self-test"
+    ],
+    "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+    "sha256": "4782ee02dd30a34467b68b2883a8ff0f60e797e1345ddeaee739faf9ac39ed31",
+    "code": 0,
+    "stdout": "PASS counters, RNG, duration and exhaustive reference greedy/stochastic EOS sequence law at K=1/2/4 (rational arithmetic)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "code/stage_compare.py",
+      "--self-test"
+    ],
+    "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+    "sha256": "2df6c3647abcc499b7a52c4dc411383dac5e832f647050405d6e2d69e9ff545c",
+    "code": 0,
+    "stdout": "PASS prompt scope, paired stage shifts, AR control, interaction and stratified intervals.\n",
+    "stderr": ""
+  }
+]

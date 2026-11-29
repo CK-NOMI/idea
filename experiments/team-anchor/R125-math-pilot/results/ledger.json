@@ -1,0 +1,16 @@
+{
+  "scope": "one_serial_cycle",
+  "unit": "seconds",
+  "overlap_removed": true,
+  "n_group_calls": 16,
+  "common_critical_elapsed_s": 60.88124543055892,
+  "baseline_other_s": 0,
+  "evidence": [
+    {
+      "source": "results/training/train_summary.json",
+      "sha256": "c28abfd3c41d6d3e7601ae66c9cd03cb6f59c42451ea7db7637d39c5abb5562f",
+      "field": "max(clients[*].finish_offset)"
+    }
+  ],
+  "scope_note": "Conditional on keeping this exact single-GPU HFL training prefix through the last client. Then 16 serial warmed next-generation groups. No deployment cold start, model handoff, WAN or further updates in this window. Baseline-only extra debit is zero by this definition. All chooser costs are deliberately waived for Oracle. Not an upper bound against jointly reoptimized end-to-end training; see the separate pure-generation result."
+}

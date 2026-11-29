@@ -1,0 +1,21 @@
+{
+  "note": "Only private network addresses in runtime logs are masked in the GitHub copy. Original bytes retained locally. Benchmark JSONL and tensor archives are unaltered.",
+  "files": {
+    "logs/main-cal-ar.log": {
+      "original_sha256": "af0e01739e4bc4e8d0d891e5a4977f1b73eb0ac39087c6bfbff2bb3b21fb7b4e",
+      "public_sha256": "a69739fe4cd9dc03bc9e7dddb94c6e7e646faff8814b6c4ab4066ea4ec81eac7"
+    },
+    "logs/preflight-ar.log": {
+      "original_sha256": "fda75cc0419f9affafdf51903e22d45e8cbef6ee73268d1996b9c687fe5fef6d",
+      "public_sha256": "cd0fb54102ada089d8ded18ea67a04906df33ebf3acbd5d64b8eb36d1ee09fb6"
+    },
+    "logs/preflight-lookup2.log": {
+      "original_sha256": "47237637685bff0426a5be152193369137affc79693327ceb9f7d849e6fb68fc",
+      "public_sha256": "d57d5c7b852cb5e669364057716f898c9890a6d88ed1bbfbe04e4ac7b40dec94"
+    },
+    "logs/preflight-mtp1.log": {
+      "original_sha256": "5b31ebed30359cf6957f071b98cadc88bccfd082678d6a1ff783d3d6a8de7abe",
+      "public_sha256": "53c7bcb2d0559c72db5403c44c7e082be9a1cacfd70af3b75ad65a0a48acb7c3"
+    }
+  }
+}
