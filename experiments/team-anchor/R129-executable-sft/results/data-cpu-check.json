@@ -1,0 +1,53 @@
+{
+  "reference_targets_checked": {
+    "brief/text": 7473,
+    "expression/program": 4848,
+    "bytecode/program": 4848,
+    "expression/text": 2625,
+    "bytecode/text": 2625
+  },
+  "held_out_prompt_comparisons": {
+    "test.jsonl": 384,
+    "test-confirm.jsonl": 3261
+  },
+  "scope": "CPU arithmetic and actual rendered-token accounting, without model execution or quality tests.",
+  "model_tokenizer_files": {
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+  },
+  "transformers": "4.57.6",
+  "sft_schedule": {
+    "seed": 1290931,
+    "steps": 128,
+    "batch_size": 8,
+    "max_seq": 768,
+    "example_count": 1024
+  },
+  "sft_token_counts": {
+    "brief": {
+      "prompt_tokens": 94946,
+      "response_and_eos_tokens": 96515,
+      "unpadded_tokens": 191461,
+      "padded_tokens": 284376,
+      "active_logit_columns": 26823,
+      "max_unpadded_tokens": 391
+    },
+    "expression": {
+      "prompt_tokens": 275604,
+      "response_and_eos_tokens": 55378,
+      "unpadded_tokens": 330982,
+      "padded_tokens": 437272,
+      "active_logit_columns": 23904,
+      "max_unpadded_tokens": 580
+    },
+    "bytecode": {
+      "prompt_tokens": 253945,
+      "response_and_eos_tokens": 47018,
+      "unpadded_tokens": 300963,
+      "padded_tokens": 412536,
+      "active_logit_columns": 22911,
+      "max_unpadded_tokens": 556
+    }
+  }
+}
