@@ -1,0 +1,28 @@
+[
+  {
+    "command": [
+      "python",
+      "-B",
+      "code/bench.py",
+      "--self-test"
+    ],
+    "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+    "sha256": "45d6e0837971444c86e5fa981e20305697868cf99446ced914a14c637d88b343",
+    "code": 0,
+    "stdout": "PASS counters, RNG, duration and exhaustive reference greedy/stochastic EOS sequence law at K=1/2/4 (rational arithmetic)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "code/bench_greedy_audit.py",
+      "--self-test"
+    ],
+    "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+    "sha256": "3c957a7f97cf3c435a4893706d07487cec4ce7808ece30d2561a1473a8239af3",
+    "code": 0,
+    "stdout": "PASS divergence and length cases\n",
+    "stderr": ""
+  }
+]

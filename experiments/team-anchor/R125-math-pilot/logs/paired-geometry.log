@@ -1,0 +1,84 @@
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 6270.21it/s]
+{
+  "n": 64,
+  "checks": {
+    "base_reconstruction_max_abs": 0.0,
+    "alternate_reconstruction_max_abs": 0.0,
+    "alternate_upstream_hidden_max_abs": 0.0
+  },
+  "all": {
+    "behavior->wave_client": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": -3.3312692092015195e-09,
+      "mean_delta_joint_lookup_mass_including_abstention": -1.3533281162381172e-09,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 1,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "wave_client->wave_edge": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": -3.8167211012198374e-07,
+      "mean_delta_joint_lookup_mass_including_abstention": -1.550542947370559e-07,
+      "p_lookup_increased": 1,
+      "p_lookup_decreased": 1,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "final_client->final_edge": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": -6.992083329420824e-08,
+      "mean_delta_joint_lookup_mass_including_abstention": -2.8405338525772095e-08,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 1,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "final_edge->cloud": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": -2.2237117473895734e-07,
+      "mean_delta_joint_lookup_mass_including_abstention": -9.033828973770142e-08,
+      "p_lookup_increased": 2,
+      "p_lookup_decreased": 1,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "cloud->minus": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": 0.0,
+      "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 0,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "cloud->plus": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": 0.0,
+      "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 0,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "minus->plus": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": 0.0,
+      "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 0,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    }
+  },
+  "load_s": 1.139130610972643,
+  "diagnostic_s": 2.667776893824339
+}

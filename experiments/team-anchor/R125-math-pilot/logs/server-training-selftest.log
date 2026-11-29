@@ -1,0 +1,3 @@
+PASS 5 groups: EOS, zero/reward contrasts, action index gradient, edge/cloud candidates, delegated flat.
+PASS math parser
+PASS engine-independent counter, RNG and duration checks

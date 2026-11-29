@@ -1,0 +1,29 @@
+{
+  "status": "verified all regional and cloud reductions on common realized training groups",
+  "snapshot_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b",
+  "parameter_name": "model.language_model.norm.weight",
+  "dtype": "torch.bfloat16",
+  "edge_reductions_verified": 4,
+  "candidates": {
+    "cloud": {
+      "exact_delegated_equal": true,
+      "tensor_elements": 1024,
+      "distinct_from_cloud_coordinates": 0,
+      "extra_differences_if_intermediate_rounding_removed": 0
+    },
+    "minus": {
+      "exact_delegated_equal": true,
+      "tensor_elements": 1024,
+      "distinct_from_cloud_coordinates": 1,
+      "extra_differences_if_intermediate_rounding_removed": 2
+    },
+    "plus": {
+      "exact_delegated_equal": true,
+      "tensor_elements": 1024,
+      "distinct_from_cloud_coordinates": 5,
+      "extra_differences_if_intermediate_rounding_removed": 0
+    }
+  },
+  "ordinary_flat_differs_cloud": true,
+  "scope": "decision menu equivalence on the retained updates. Does not rerun timing, candidate selection, subsequent on-policy training, or WAN."
+}

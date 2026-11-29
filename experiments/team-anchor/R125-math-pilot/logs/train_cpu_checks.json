@@ -1,0 +1,25 @@
+{
+  "cpu_unit_tests": "PASS 5 groups: EOS, zero/reward contrasts, action index gradient, edge/cloud candidates, delegated flat.",
+  "shard_export": {
+    "patched_target": true,
+    "retained_mtp": true,
+    "retained_source": true
+  },
+  "non_qwen_cpu_generation_smoke": {
+    "model": "SmolLM2-135M local pretrained, CPU FP32",
+    "purpose": "pipeline I/O and EOS accounting only",
+    "requested_group": 2,
+    "observed_group": 2,
+    "rewards": [
+      0,
+      0
+    ],
+    "lengths": [
+      3,
+      3
+    ],
+    "device": "cpu",
+    "torch": "2.8.0",
+    "passed": true
+  }
+}

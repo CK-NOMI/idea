@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -62,6 +63,52 @@ def write_json(path,obj):
     path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n")
 
 
+def check_point_proposal_law():
+    # Reference kernel only. vLLM v0.17.1 passes draft_probs=None for its
+    # argmax MTP and n-gram paths. A proposed x is accepted with p(x);
+    # rejection samples the target restricted to tokens other than x.
+    from collections import defaultdict
+    from fractions import Fraction
+
+    eos, horizon = 2,4
+    def target(prefix):
+        masses = (3, 5, 2) if sum(prefix)%2 else (2, 3, 5)
+        return [Fraction(m,10) for m in masses]
+
+    def distribution(k, greedy):
+        outputs = defaultdict(Fraction)
+        def visit(prefix, weight, remaining):
+            if len(prefix) == horizon or (prefix and prefix[-1] == eos):
+                outputs[prefix] += weight
+                return
+            p = target(prefix)
+            if greedy:
+                winner = max(range(3),key=lambda i:p[i])
+                p = [Fraction(i==winner) for i in range(3)]
+            if remaining:
+                proposal = (sum(prefix)+len(prefix))%3
+                alpha = p[proposal]
+                if alpha:
+                    visit(prefix+(proposal,),weight*alpha,remaining-1)
+                if alpha < 1:
+                    for token,m in enumerate(p):
+                        if token != proposal and m:
+                            residual = m/(1-alpha)
+                            visit(prefix+(token,),weight*(1-alpha)*residual,k)
+            else:
+                for token,m in enumerate(p):
+                    if m:
+                        visit(prefix+(token,),weight*m,k)
+        visit((),Fraction(1),k)
+        assert sum(outputs.values())==1
+        return outputs
+
+    for greedy in [True,False]:
+        reference = distribution(0,greedy)
+        for k in [1,2,4]:
+            assert distribution(k,greedy) == reference
+
+
 def self_test():
     assert stable_seed("a",3,0) != stable_seed("a",3,1)
     assert counter_difference({}, {}) is None
@@ -74,7 +121,8 @@ def self_test():
     else:
         raise AssertionError("bad counter accepted")
     assert stage_times(None)["queue_s"] is None
-    print("PASS engine-independent counter, RNG and duration checks")
+    check_point_proposal_law()
+    print("PASS counters, RNG, duration and exhaustive reference greedy/stochastic EOS sequence law at K=1/2/4 (rational arithmetic)")
 
 
 def run(a):
@@ -138,7 +186,8 @@ def run(a):
         ids = tok(prompt,add_special_tokens=False)["input_ids"]
         seeds = [stable_seed(a.seed,doc['id'],repeat,member) for member in range(group)]
         params = [SamplingParams(seed=seed,temperature=0.0 if mode=="greedy" else 1.0,
-                     top_p=1.0,top_k=-1,max_tokens=cap,ignore_eos=False) for seed in seeds]
+                     top_p=1.0,top_k=-1,max_tokens=cap,ignore_eos=False,
+                     logprobs=(0 if doc["split"]=="next_train" else (5 if mode=="greedy" and a.greedy_trace else None))) for seed in seeds]
         before = counters(llm)
         start = time.perf_counter()
         outputs = llm.generate([{"prompt_token_ids":ids} for _ in seeds],params,use_tqdm=False)
@@ -155,11 +204,28 @@ def run(a):
                 raise ValueError("Unexpected finish reason: "+str(item.finish_reason))
             if getattr(output.metrics,"is_corrupted",False):
                 raise ValueError("Engine reported corrupted request")
+            behavior = None
+            if doc["split"] == "next_train":
+                if item.logprobs is None or len(item.logprobs) != len(item.token_ids):
+                    raise ValueError("Missing target token logprobs for continuation")
+                behavior = [float(logs[t].logprob) for logs,t in zip(item.logprobs,item.token_ids)]
+                if not all(math.isfinite(x) and x <= 1e-4 for x in behavior):
+                    raise ValueError("Invalid behavior logprobs")
+            top = None
+            if mode == "greedy" and a.greedy_trace:
+                if item.logprobs is None or len(item.logprobs) != len(item.token_ids):
+                    raise ValueError("Missing greedy diagnostic logprobs")
+                top = [[[int(t),float(lp.logprob)] for t,lp in sorted(pos.items(),key=lambda kv: -kv[1].logprob)]
+                       for pos in item.logprobs]
             answers.append({"seed":seed,"token_ids":list(item.token_ids),"text":item.text,
+                "greedy_topk":top,
+                "behavior_logprobs":behavior,
                 "correct":grade(item.text,doc["answer"]),"finish_reason":item.finish_reason,
+                "last_token_id":int(item.token_ids[-1]),"ended_with_eos_id":int(item.token_ids[-1])==tok.eos_token_id,
                 "stop_reason":item.stop_reason,**stage_times(output.metrics)})
         return {"id":doc["id"],"client":doc["client"],"region":doc["region"],"repeat":repeat,"mode":mode,
                 "split":doc["split"],"arm":a.arm,"version":version,"group_size":group,"seconds":elapsed,
+                "timing_eligible":not a.greedy_trace,
                 "prompt_ids":ids,"answers":answers,"spec_counters":delta,
                 "uncommitted_draft_slots":delta["num_draft_tokens"]-delta["num_accepted_tokens"] if delta else None,
                 "rollback_seconds":None}
@@ -216,7 +282,7 @@ def parse():
     p.add_argument("--snapshots",type=Path)
     p.add_argument("--versions",default="base")
     p.add_argument("--arm",choices=ARMS)
-    p.add_argument("--split",choices=["cal","test"],default="cal")
+    p.add_argument("--split",choices=["cal","test","next_train"],default="cal")
     p.add_argument("--modes",default="greedy,sample")
     p.add_argument("--repeats",type=int,default=3)
     p.add_argument("--group-size",type=int,default=4)
@@ -227,6 +293,7 @@ def parse():
     p.add_argument("--out",type=Path)
     p.add_argument("--seed",type=int,default=641)
     p.add_argument("--profile",action="store_true")
+    p.add_argument("--greedy-trace",action="store_true",help="Top-5 logprobs at every scored prefix. Diagnostic only; do not use its timing.")
     p.add_argument("--eager",action="store_true")
     a=p.parse_args()
     if not a.self_test:

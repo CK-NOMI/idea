@@ -1,0 +1,122 @@
+{
+  "source": "https://huggingface.co/api/models/Qwen/Qwen3.5-0.8B/revision/112d51429c6afaee530e92f97ca2659dbe7cf875?blobs=true",
+  "revision": "112d51429c6afaee530e92f97ca2659dbe7cf875",
+  "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+  "size": 1746942600,
+  "mtp_num_hidden_layers": 1,
+  "mtp_tensors": {
+    "mtp.fc.weight": {
+      "shape": [
+        1024,
+        2048
+      ],
+      "dtype": "BF16",
+      "nbytes": 4194304
+    },
+    "mtp.layers.0.input_layernorm.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 2048
+    },
+    "mtp.layers.0.mlp.down_proj.weight": {
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "BF16",
+      "nbytes": 7340032
+    },
+    "mtp.layers.0.mlp.gate_proj.weight": {
+      "shape": [
+        3584,
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 7340032
+    },
+    "mtp.layers.0.mlp.up_proj.weight": {
+      "shape": [
+        3584,
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 7340032
+    },
+    "mtp.layers.0.post_attention_layernorm.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 2048
+    },
+    "mtp.layers.0.self_attn.k_norm.weight": {
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "nbytes": 512
+    },
+    "mtp.layers.0.self_attn.k_proj.weight": {
+      "shape": [
+        512,
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 1048576
+    },
+    "mtp.layers.0.self_attn.o_proj.weight": {
+      "shape": [
+        1024,
+        2048
+      ],
+      "dtype": "BF16",
+      "nbytes": 4194304
+    },
+    "mtp.layers.0.self_attn.q_norm.weight": {
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "nbytes": 512
+    },
+    "mtp.layers.0.self_attn.q_proj.weight": {
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 8388608
+    },
+    "mtp.layers.0.self_attn.v_proj.weight": {
+      "shape": [
+        512,
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 1048576
+    },
+    "mtp.norm.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 2048
+    },
+    "mtp.pre_fc_norm_embedding.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 2048
+    },
+    "mtp.pre_fc_norm_hidden.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "BF16",
+      "nbytes": 2048
+    }
+  }
+}

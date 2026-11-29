@@ -1,0 +1,136 @@
+{
+  "test": "CPU synthetic BF16 1024-element smoke; actual next-step weights are transmitted by continuation.py",
+  "result": {
+    "topology": "four clients, two regions and one cloud reducer, seven threads, single host TCP IPv4 loopback",
+    "transport": "six dedicated ephemeral listeners; connection identities are implicit in their ports. No application headers.",
+    "payload_bytes_each_message": 2048,
+    "payload_bytes_total_sent": 12288,
+    "payload_bytes_total_received": 12288,
+    "wan_seconds": null,
+    "tcp_ip_wire_overhead_bytes": null,
+    "sockets_setup_s": 0.000182041,
+    "result_available_since_phase_start_s": 0.010034291,
+    "host_join_wait_for_cloud_s": 0.007553959,
+    "full_phase_with_setup_and_join_s": 0.010177625,
+    "sends": [
+      {
+        "link": "client0_to_edge0",
+        "start": 0.0021525,
+        "finish": 0.002622375,
+        "payload_bytes": 2048,
+        "connect_s": 0.000189417,
+        "sendall_shutdown_s": 0.00023325,
+        "payload_sha256": "a012d985d4d8da903d02b15bf4dbc1f000853297682da70fcaffb9b2a5fa044c"
+      },
+      {
+        "link": "client1_to_edge0",
+        "start": 0.0021965,
+        "finish": 0.0037855,
+        "payload_bytes": 2048,
+        "connect_s": 0.000150833,
+        "sendall_shutdown_s": 0.001430084,
+        "payload_sha256": "97f9da3a06136b7cd40af55ba2d376def68846b33706907aec475eda3b09ede6"
+      },
+      {
+        "link": "client2_to_edge1",
+        "start": 0.002268083,
+        "finish": 0.002559458,
+        "payload_bytes": 2048,
+        "connect_s": 0.000136625,
+        "sendall_shutdown_s": 0.000131,
+        "payload_sha256": "337b4808ee9b72090159525b713c161ce5e8417715f0cfc56149600ab736ddf2"
+      },
+      {
+        "link": "client3_to_edge1",
+        "start": 0.002415916,
+        "finish": 0.002513333,
+        "payload_bytes": 2048,
+        "connect_s": 5.65e-05,
+        "sendall_shutdown_s": 3.3584e-05,
+        "payload_sha256": "4d8251854cba8b31516ba8ef7041a4a03eefc09e903f65cb895acdb76b37ca64"
+      },
+      {
+        "link": "edge0_to_cloud",
+        "start": 0.009843625,
+        "finish": 0.009931625,
+        "payload_bytes": 2048,
+        "connect_s": 7.3e-05,
+        "sendall_shutdown_s": 1.2708e-05,
+        "payload_sha256": "c9cc6fad451f5f667a06ad985d503f82aaf2618efe97f6a74fb6f07afe37f586"
+      },
+      {
+        "link": "edge1_to_cloud",
+        "start": 0.009861958,
+        "finish": 0.009954208,
+        "payload_bytes": 2048,
+        "connect_s": 6.0917e-05,
+        "sendall_shutdown_s": 2.8042e-05,
+        "payload_sha256": "86eaacf951edc2df995077a26135b1c5005e6a572944e3c3fd7dd28db12dc0bb"
+      }
+    ],
+    "receives": [
+      {
+        "link": "client0_to_edge0",
+        "start": 0.000355666,
+        "finish": 0.004591625,
+        "payload_bytes": 2048,
+        "accept_wait_s": 0.002040125,
+        "recv_eof_s": 0.000266625,
+        "payload_sha256": "a012d985d4d8da903d02b15bf4dbc1f000853297682da70fcaffb9b2a5fa044c"
+      },
+      {
+        "link": "client1_to_edge0",
+        "start": 0.004602666,
+        "finish": 0.004663083,
+        "payload_bytes": 2048,
+        "accept_wait_s": 1.7667e-05,
+        "recv_eof_s": 1.8875e-05,
+        "payload_sha256": "97f9da3a06136b7cd40af55ba2d376def68846b33706907aec475eda3b09ede6"
+      },
+      {
+        "link": "client2_to_edge1",
+        "start": 0.000413375,
+        "finish": 0.004607958,
+        "payload_bytes": 2048,
+        "accept_wait_s": 0.002200042,
+        "recv_eof_s": 0.001180916,
+        "payload_sha256": "337b4808ee9b72090159525b713c161ce5e8417715f0cfc56149600ab736ddf2"
+      },
+      {
+        "link": "client3_to_edge1",
+        "start": 0.004611125,
+        "finish": 0.004675083,
+        "payload_bytes": 2048,
+        "accept_wait_s": 2.5958e-05,
+        "recv_eof_s": 8.75e-06,
+        "payload_sha256": "4d8251854cba8b31516ba8ef7041a4a03eefc09e903f65cb895acdb76b37ca64"
+      },
+      {
+        "link": "edge0_to_cloud",
+        "start": 0.000305708,
+        "finish": 0.00998875,
+        "payload_bytes": 2048,
+        "accept_wait_s": 0.009654959,
+        "recv_eof_s": 1.4208e-05,
+        "payload_sha256": "c9cc6fad451f5f667a06ad985d503f82aaf2618efe97f6a74fb6f07afe37f586"
+      },
+      {
+        "link": "edge1_to_cloud",
+        "start": 0.009991708,
+        "finish": 0.010009916,
+        "payload_bytes": 2048,
+        "accept_wait_s": 7.708e-06,
+        "recv_eof_s": 3.208e-06,
+        "payload_sha256": "86eaacf951edc2df995077a26135b1c5005e6a572944e3c3fd7dd28db12dc0bb"
+      }
+    ],
+    "edge_reduction_cpu_s": [
+      0.005167542,
+      0.005180167
+    ],
+    "cloud_reduction_cpu_s": 2.2e-05,
+    "bitwise_equal_cloud_and_edges": true,
+    "final_payload_sha256": "c3a6e3580746bbfd05ae5677977c448abe9d0652290785473a11986a7d3c8551",
+    "timing_note": "Nested and concurrent socket/thread spans overlap; use the full phase exactly once. No latency is imputed to the training prefix."
+  }
+}

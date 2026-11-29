@@ -1,0 +1,4097 @@
+{
+  "scope": "post hoc training-prefix geometry only; actual fixed full-vocabulary one-step probability for deterministic lookup; no SD timing, no native MTP execution or quality/inference conclusion",
+  "probability_units": "0..1, multiply by 100 for percentage points",
+  "lookup": "longest most recent within the same committed prompt+earlier own answer; no later answer tokens available to lookup",
+  "probes": "up to 8 equally spaced action offsets in the first response of each previous training group",
+  "interpretation": "wave weights are from the logged update step; final checkpoints applied counterfactually to all fixed histories, with no claim those histories would reoccur under the changed policy",
+  "model_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "weight_name": "model.language_model.norm.weight",
+  "snapshots_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b",
+  "rollouts_sha256": "2824376ecb8c99088e8d20e4e1c4f8f208f69245fa94861d2073195692fff7ae",
+  "script_sha256": "2f9e3a5655f0813e05d2fe63dd853c2a18d1ea4fa455a69ca717b30b435dd6af",
+  "numeric_checks": {
+    "base_reconstruction_max_abs": 0.0,
+    "alternate_reconstruction_max_abs": 0.0,
+    "alternate_upstream_hidden_max_abs": 0.0
+  },
+  "load_seconds": 1.139130610972643,
+  "diagnostic_seconds": 2.667776893824339,
+  "all": {
+    "behavior->wave_client": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": -3.3312692092015195e-09,
+      "mean_delta_joint_lookup_mass_including_abstention": -1.3533281162381172e-09,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 1,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "wave_client->wave_edge": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": -3.8167211012198374e-07,
+      "mean_delta_joint_lookup_mass_including_abstention": -1.550542947370559e-07,
+      "p_lookup_increased": 1,
+      "p_lookup_decreased": 1,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "final_client->final_edge": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": -6.992083329420824e-08,
+      "mean_delta_joint_lookup_mass_including_abstention": -2.8405338525772095e-08,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 1,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "final_edge->cloud": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": -2.2237117473895734e-07,
+      "mean_delta_joint_lookup_mass_including_abstention": -9.033828973770142e-08,
+      "p_lookup_increased": 2,
+      "p_lookup_decreased": 1,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "cloud->minus": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": 0.0,
+      "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 0,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "cloud->plus": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": 0.0,
+      "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 0,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    },
+    "minus->plus": {
+      "prefixes": 64,
+      "lookup_available": 26,
+      "mean_delta_probability_conditional_on_available": 0.0,
+      "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+      "p_lookup_increased": 0,
+      "p_lookup_decreased": 0,
+      "formal_argmax_changed_all": 0,
+      "formal_argmax_changed_given_candidate": 0
+    }
+  },
+  "by_step_region": {
+    "step0_region0": {
+      "behavior->wave_client": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 2.3096799850463867e-07,
+        "mean_delta_joint_lookup_mass_including_abstention": 1.1548399925231934e-07,
+        "p_lookup_increased": 1,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "step0_region1": {
+      "behavior->wave_client": {
+        "prefixes": 16,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": -2.1653249859809875e-08,
+        "mean_delta_joint_lookup_mass_including_abstention": -5.413312464952469e-09,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 1,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 16,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": -2.4808687157928944e-06,
+        "mean_delta_joint_lookup_mass_including_abstention": -6.202171789482236e-07,
+        "p_lookup_increased": 1,
+        "p_lookup_decreased": 1,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 16,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": -4.544854164123535e-07,
+        "mean_delta_joint_lookup_mass_including_abstention": -1.1362135410308838e-07,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 1,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 16,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 2.2351741790771484e-07,
+        "mean_delta_joint_lookup_mass_including_abstention": 5.587935447692871e-08,
+        "p_lookup_increased": 1,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 16,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 16,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 16,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "step1_region0": {
+      "behavior->wave_client": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": -1.0654330253601074e-06,
+        "mean_delta_joint_lookup_mass_including_abstention": -5.327165126800537e-07,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 1,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 16,
+        "lookup_available": 8,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "step1_region1": {
+      "behavior->wave_client": {
+        "prefixes": 16,
+        "lookup_available": 6,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 16,
+        "lookup_available": 6,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 16,
+        "lookup_available": 6,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 16,
+        "lookup_available": 6,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 16,
+        "lookup_available": 6,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 16,
+        "lookup_available": 6,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 16,
+        "lookup_available": 6,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    }
+  },
+  "by_group": {
+    "train-6268": {
+      "behavior->wave_client": {
+        "prefixes": 8,
+        "lookup_available": 3,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 8,
+        "lookup_available": 3,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 8,
+        "lookup_available": 3,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 8,
+        "lookup_available": 3,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 8,
+        "lookup_available": 3,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 8,
+        "lookup_available": 3,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 8,
+        "lookup_available": 3,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "train-4752": {
+      "behavior->wave_client": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 3.695487976074219e-07,
+        "mean_delta_joint_lookup_mass_including_abstention": 2.3096799850463867e-07,
+        "p_lookup_increased": 1,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "train-638": {
+      "behavior->wave_client": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": -5.0067901611328125e-06,
+        "mean_delta_joint_lookup_mass_including_abstention": -1.2516975402832031e-06,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 1,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": -9.08970832824707e-07,
+        "mean_delta_joint_lookup_mass_including_abstention": -2.2724270820617676e-07,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 1,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 4.470348358154297e-07,
+        "mean_delta_joint_lookup_mass_including_abstention": 1.1175870895385742e-07,
+        "p_lookup_increased": 1,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "train-6450": {
+      "behavior->wave_client": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": -4.330649971961975e-08,
+        "mean_delta_joint_lookup_mass_including_abstention": -1.0826624929904938e-08,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 1,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 4.505272954702377e-08,
+        "mean_delta_joint_lookup_mass_including_abstention": 1.1263182386755943e-08,
+        "p_lookup_increased": 1,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 8,
+        "lookup_available": 2,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "train-3365": {
+      "behavior->wave_client": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": -2.130866050720215e-06,
+        "mean_delta_joint_lookup_mass_including_abstention": -1.0654330253601074e-06,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 1,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "train-1865": {
+      "behavior->wave_client": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 8,
+        "lookup_available": 4,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "train-634": {
+      "behavior->wave_client": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 8,
+        "lookup_available": 5,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    },
+    "train-1554": {
+      "behavior->wave_client": {
+        "prefixes": 8,
+        "lookup_available": 1,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "wave_client->wave_edge": {
+        "prefixes": 8,
+        "lookup_available": 1,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_client->final_edge": {
+        "prefixes": 8,
+        "lookup_available": 1,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "final_edge->cloud": {
+        "prefixes": 8,
+        "lookup_available": 1,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->minus": {
+        "prefixes": 8,
+        "lookup_available": 1,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "cloud->plus": {
+        "prefixes": 8,
+        "lookup_available": 1,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      },
+      "minus->plus": {
+        "prefixes": 8,
+        "lookup_available": 1,
+        "mean_delta_probability_conditional_on_available": 0.0,
+        "mean_delta_joint_lookup_mass_including_abstention": 0.0,
+        "p_lookup_increased": 0,
+        "p_lookup_decreased": 0,
+        "formal_argmax_changed_all": 0,
+        "formal_argmax_changed_given_candidate": 0
+      }
+    }
+  },
+  "prefix_rows": [
+    {
+      "id": "train-6268",
+      "step": 0,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 0,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 40110,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 40110,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 40110,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 40110,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 40110,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 40110,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 40110,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 40110,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 40110,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6268",
+      "step": 0,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 10,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 7842,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 7842,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 7842,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 7842,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 7842,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 7842,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 7842,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 7842,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 7842,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6268",
+      "step": 0,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 21,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 2702,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 2702,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 2702,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 2702,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 2702,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 2702,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 2702,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 2702,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 2702,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6268",
+      "step": 0,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 32,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 854,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 854,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 854,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 854,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 854,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 854,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 854,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 854,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 854,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6268",
+      "step": 0,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 42,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 17,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 17,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 17,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 17,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 17,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 17,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 17,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 17,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 17,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6268",
+      "step": 0,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 53,
+      "lookup_id": 220,
+      "lookup_ngram_width": 3,
+      "versions": {
+        "base": {
+          "argmax": 220,
+          "p_lookup": 0.9936345219612122
+        },
+        "behavior": {
+          "argmax": 220,
+          "p_lookup": 0.9936345219612122
+        },
+        "wave_client": {
+          "argmax": 220,
+          "p_lookup": 0.9936345219612122
+        },
+        "wave_edge": {
+          "argmax": 220,
+          "p_lookup": 0.9936345219612122
+        },
+        "final_client": {
+          "argmax": 220,
+          "p_lookup": 0.9936345219612122
+        },
+        "final_edge": {
+          "argmax": 220,
+          "p_lookup": 0.9936345219612122
+        },
+        "cloud": {
+          "argmax": 220,
+          "p_lookup": 0.9936345219612122
+        },
+        "plus": {
+          "argmax": 220,
+          "p_lookup": 0.9936345219612122
+        },
+        "minus": {
+          "argmax": 220,
+          "p_lookup": 0.9936345219612122
+        }
+      }
+    },
+    {
+      "id": "train-6268",
+      "step": 0,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 64,
+      "lookup_id": 17,
+      "lookup_ngram_width": 5,
+      "versions": {
+        "base": {
+          "argmax": 23,
+          "p_lookup": 0.37279993295669556
+        },
+        "behavior": {
+          "argmax": 23,
+          "p_lookup": 0.37279993295669556
+        },
+        "wave_client": {
+          "argmax": 23,
+          "p_lookup": 0.37279993295669556
+        },
+        "wave_edge": {
+          "argmax": 23,
+          "p_lookup": 0.37279993295669556
+        },
+        "final_client": {
+          "argmax": 23,
+          "p_lookup": 0.37279993295669556
+        },
+        "final_edge": {
+          "argmax": 23,
+          "p_lookup": 0.37279993295669556
+        },
+        "cloud": {
+          "argmax": 23,
+          "p_lookup": 0.37279993295669556
+        },
+        "plus": {
+          "argmax": 23,
+          "p_lookup": 0.37279993295669556
+        },
+        "minus": {
+          "argmax": 23,
+          "p_lookup": 0.37279993295669556
+        }
+      }
+    },
+    {
+      "id": "train-6268",
+      "step": 0,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 75,
+      "lookup_id": 248045,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 248044,
+          "p_lookup": 4.22282710133004e-06
+        },
+        "behavior": {
+          "argmax": 248044,
+          "p_lookup": 4.22282710133004e-06
+        },
+        "wave_client": {
+          "argmax": 248044,
+          "p_lookup": 4.22282710133004e-06
+        },
+        "wave_edge": {
+          "argmax": 248044,
+          "p_lookup": 4.22282710133004e-06
+        },
+        "final_client": {
+          "argmax": 248044,
+          "p_lookup": 4.22282710133004e-06
+        },
+        "final_edge": {
+          "argmax": 248044,
+          "p_lookup": 4.22282710133004e-06
+        },
+        "cloud": {
+          "argmax": 248044,
+          "p_lookup": 4.22282710133004e-06
+        },
+        "plus": {
+          "argmax": 248044,
+          "p_lookup": 4.22282710133004e-06
+        },
+        "minus": {
+          "argmax": 248044,
+          "p_lookup": 4.22282710133004e-06
+        }
+      }
+    },
+    {
+      "id": "train-4752",
+      "step": 0,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 0,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 1206,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-4752",
+      "step": 0,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 22,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 271,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-4752",
+      "step": 0,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 45,
+      "lookup_id": 38522,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 38522,
+          "p_lookup": 0.9615659117698669
+        },
+        "behavior": {
+          "argmax": 38522,
+          "p_lookup": 0.9615659117698669
+        },
+        "wave_client": {
+          "argmax": 38522,
+          "p_lookup": 0.9615659117698669
+        },
+        "wave_edge": {
+          "argmax": 38522,
+          "p_lookup": 0.9615659117698669
+        },
+        "final_client": {
+          "argmax": 38522,
+          "p_lookup": 0.9615659117698669
+        },
+        "final_edge": {
+          "argmax": 38522,
+          "p_lookup": 0.9615659117698669
+        },
+        "cloud": {
+          "argmax": 38522,
+          "p_lookup": 0.961567759513855
+        },
+        "plus": {
+          "argmax": 38522,
+          "p_lookup": 0.961567759513855
+        },
+        "minus": {
+          "argmax": 38522,
+          "p_lookup": 0.961567759513855
+        }
+      }
+    },
+    {
+      "id": "train-4752",
+      "step": 0,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 68,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 760,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 760,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 760,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 760,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 760,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 760,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 760,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 760,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 760,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-4752",
+      "step": 0,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 90,
+      "lookup_id": 12,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 12,
+          "p_lookup": 0.9957499504089355
+        },
+        "behavior": {
+          "argmax": 12,
+          "p_lookup": 0.9957499504089355
+        },
+        "wave_client": {
+          "argmax": 12,
+          "p_lookup": 0.9957499504089355
+        },
+        "wave_edge": {
+          "argmax": 12,
+          "p_lookup": 0.9957499504089355
+        },
+        "final_client": {
+          "argmax": 12,
+          "p_lookup": 0.9957499504089355
+        },
+        "final_edge": {
+          "argmax": 12,
+          "p_lookup": 0.9957499504089355
+        },
+        "cloud": {
+          "argmax": 12,
+          "p_lookup": 0.9957499504089355
+        },
+        "plus": {
+          "argmax": 12,
+          "p_lookup": 0.9957499504089355
+        },
+        "minus": {
+          "argmax": 12,
+          "p_lookup": 0.9957499504089355
+        }
+      }
+    },
+    {
+      "id": "train-4752",
+      "step": 0,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 113,
+      "lookup_id": 15,
+      "lookup_ngram_width": 3,
+      "versions": {
+        "base": {
+          "argmax": 15,
+          "p_lookup": 0.9999923706054688
+        },
+        "behavior": {
+          "argmax": 15,
+          "p_lookup": 0.9999923706054688
+        },
+        "wave_client": {
+          "argmax": 15,
+          "p_lookup": 0.9999923706054688
+        },
+        "wave_edge": {
+          "argmax": 15,
+          "p_lookup": 0.9999923706054688
+        },
+        "final_client": {
+          "argmax": 15,
+          "p_lookup": 0.9999923706054688
+        },
+        "final_edge": {
+          "argmax": 15,
+          "p_lookup": 0.9999923706054688
+        },
+        "cloud": {
+          "argmax": 15,
+          "p_lookup": 0.9999923706054688
+        },
+        "plus": {
+          "argmax": 15,
+          "p_lookup": 0.9999923706054688
+        },
+        "minus": {
+          "argmax": 15,
+          "p_lookup": 0.9999923706054688
+        }
+      }
+    },
+    {
+      "id": "train-4752",
+      "step": 0,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 136,
+      "lookup_id": 38522,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 38522,
+          "p_lookup": 0.9156409502029419
+        },
+        "behavior": {
+          "argmax": 38522,
+          "p_lookup": 0.9156409502029419
+        },
+        "wave_client": {
+          "argmax": 38522,
+          "p_lookup": 0.9156409502029419
+        },
+        "wave_edge": {
+          "argmax": 38522,
+          "p_lookup": 0.9156409502029419
+        },
+        "final_client": {
+          "argmax": 38522,
+          "p_lookup": 0.9156409502029419
+        },
+        "final_edge": {
+          "argmax": 38522,
+          "p_lookup": 0.9156409502029419
+        },
+        "cloud": {
+          "argmax": 38522,
+          "p_lookup": 0.9156409502029419
+        },
+        "plus": {
+          "argmax": 38522,
+          "p_lookup": 0.9156409502029419
+        },
+        "minus": {
+          "argmax": 38522,
+          "p_lookup": 0.9156409502029419
+        }
+      }
+    },
+    {
+      "id": "train-4752",
+      "step": 0,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 159,
+      "lookup_id": 220,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "behavior": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "wave_client": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "wave_edge": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "final_client": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "final_edge": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "cloud": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "plus": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "minus": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        }
+      }
+    },
+    {
+      "id": "train-638",
+      "step": 0,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 0,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 27174,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 27174,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 27174,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 27174,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 27174,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 27174,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 27174,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 27174,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 27174,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-638",
+      "step": 0,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 22,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 271,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 271,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-638",
+      "step": 0,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 45,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 33182,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 33182,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 33182,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 33182,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 33182,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 33182,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 33182,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 33182,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 33182,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-638",
+      "step": 0,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 68,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 198,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-638",
+      "step": 0,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 90,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 13,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 13,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 13,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 13,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 13,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 13,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 13,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 13,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 13,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-638",
+      "step": 0,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 113,
+      "lookup_id": 198,
+      "lookup_ngram_width": 3,
+      "versions": {
+        "base": {
+          "argmax": 198,
+          "p_lookup": 0.9771741628646851
+        },
+        "behavior": {
+          "argmax": 198,
+          "p_lookup": 0.9771741628646851
+        },
+        "wave_client": {
+          "argmax": 198,
+          "p_lookup": 0.9771741628646851
+        },
+        "wave_edge": {
+          "argmax": 198,
+          "p_lookup": 0.9771741628646851
+        },
+        "final_client": {
+          "argmax": 198,
+          "p_lookup": 0.9771741628646851
+        },
+        "final_edge": {
+          "argmax": 198,
+          "p_lookup": 0.9771741628646851
+        },
+        "cloud": {
+          "argmax": 198,
+          "p_lookup": 0.9771741628646851
+        },
+        "plus": {
+          "argmax": 198,
+          "p_lookup": 0.9771741628646851
+        },
+        "minus": {
+          "argmax": 198,
+          "p_lookup": 0.9771741628646851
+        }
+      }
+    },
+    {
+      "id": "train-638",
+      "step": 0,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 136,
+      "lookup_id": 393,
+      "lookup_ngram_width": 5,
+      "versions": {
+        "base": {
+          "argmax": 393,
+          "p_lookup": 0.4768802225589752
+        },
+        "behavior": {
+          "argmax": 393,
+          "p_lookup": 0.4768802225589752
+        },
+        "wave_client": {
+          "argmax": 393,
+          "p_lookup": 0.4768802225589752
+        },
+        "wave_edge": {
+          "argmax": 393,
+          "p_lookup": 0.47687020897865295
+        },
+        "final_client": {
+          "argmax": 393,
+          "p_lookup": 0.4768720269203186
+        },
+        "final_edge": {
+          "argmax": 393,
+          "p_lookup": 0.47687020897865295
+        },
+        "cloud": {
+          "argmax": 393,
+          "p_lookup": 0.4768711030483246
+        },
+        "plus": {
+          "argmax": 393,
+          "p_lookup": 0.4768711030483246
+        },
+        "minus": {
+          "argmax": 393,
+          "p_lookup": 0.4768711030483246
+        }
+      }
+    },
+    {
+      "id": "train-638",
+      "step": 0,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 159,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 15,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 15,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 15,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 15,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 15,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 15,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 15,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 15,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 15,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6450",
+      "step": 0,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 0,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 1206,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6450",
+      "step": 0,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 22,
+      "lookup_id": 303,
+      "lookup_ngram_width": 4,
+      "versions": {
+        "base": {
+          "argmax": 11,
+          "p_lookup": 0.0018163288477808237
+        },
+        "behavior": {
+          "argmax": 11,
+          "p_lookup": 0.0018163288477808237
+        },
+        "wave_client": {
+          "argmax": 11,
+          "p_lookup": 0.0018162422347813845
+        },
+        "wave_edge": {
+          "argmax": 11,
+          "p_lookup": 0.0018163323402404785
+        },
+        "final_client": {
+          "argmax": 11,
+          "p_lookup": 0.0018163323402404785
+        },
+        "final_edge": {
+          "argmax": 11,
+          "p_lookup": 0.0018163323402404785
+        },
+        "cloud": {
+          "argmax": 11,
+          "p_lookup": 0.0018163323402404785
+        },
+        "plus": {
+          "argmax": 11,
+          "p_lookup": 0.0018163323402404785
+        },
+        "minus": {
+          "argmax": 11,
+          "p_lookup": 0.0018163323402404785
+        }
+      }
+    },
+    {
+      "id": "train-6450",
+      "step": 0,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 45,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 393,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6450",
+      "step": 0,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 68,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 14427,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 14427,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 14427,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 14427,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 14427,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 14427,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 14427,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 14427,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 14427,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6450",
+      "step": 0,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 90,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 3,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 3,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 3,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 3,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 3,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 3,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 3,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 3,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 3,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6450",
+      "step": 0,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 113,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 393,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-6450",
+      "step": 0,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 136,
+      "lookup_id": 11,
+      "lookup_ngram_width": 4,
+      "versions": {
+        "base": {
+          "argmax": 13,
+          "p_lookup": 0.03093484602868557
+        },
+        "behavior": {
+          "argmax": 13,
+          "p_lookup": 0.03093484602868557
+        },
+        "wave_client": {
+          "argmax": 13,
+          "p_lookup": 0.03093484602868557
+        },
+        "wave_edge": {
+          "argmax": 13,
+          "p_lookup": 0.03093484602868557
+        },
+        "final_client": {
+          "argmax": 13,
+          "p_lookup": 0.03093484602868557
+        },
+        "final_edge": {
+          "argmax": 13,
+          "p_lookup": 0.03093484602868557
+        },
+        "cloud": {
+          "argmax": 13,
+          "p_lookup": 0.03093484602868557
+        },
+        "plus": {
+          "argmax": 13,
+          "p_lookup": 0.03093484602868557
+        },
+        "minus": {
+          "argmax": 13,
+          "p_lookup": 0.03093484602868557
+        }
+      }
+    },
+    {
+      "id": "train-6450",
+      "step": 0,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "base",
+      "answer_index": 0,
+      "answer_offset": 159,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 279,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 279,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 279,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 279,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 279,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 279,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 279,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 279,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 279,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-3365",
+      "step": 1,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 0,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 12702,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 12702,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 12702,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 12702,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 12702,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 12702,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 12702,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 12702,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 12702,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-3365",
+      "step": 1,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 16,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 3202,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 3202,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 3202,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 3202,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 3202,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 3202,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 3202,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 3202,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 3202,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-3365",
+      "step": 1,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 33,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 393,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 393,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-3365",
+      "step": 1,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 50,
+      "lookup_id": 15,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 21,
+          "p_lookup": 0.31946927309036255
+        },
+        "behavior": {
+          "argmax": 21,
+          "p_lookup": 0.31947779655456543
+        },
+        "wave_client": {
+          "argmax": 21,
+          "p_lookup": 0.31947779655456543
+        },
+        "wave_edge": {
+          "argmax": 21,
+          "p_lookup": 0.31947779655456543
+        },
+        "final_client": {
+          "argmax": 21,
+          "p_lookup": 0.31947779655456543
+        },
+        "final_edge": {
+          "argmax": 21,
+          "p_lookup": 0.31947779655456543
+        },
+        "cloud": {
+          "argmax": 21,
+          "p_lookup": 0.31946927309036255
+        },
+        "plus": {
+          "argmax": 21,
+          "p_lookup": 0.31946927309036255
+        },
+        "minus": {
+          "argmax": 21,
+          "p_lookup": 0.31946927309036255
+        }
+      }
+    },
+    {
+      "id": "train-3365",
+      "step": 1,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 66,
+      "lookup_id": 1754,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 4,
+          "p_lookup": 5.168813572709041e-07
+        },
+        "behavior": {
+          "argmax": 4,
+          "p_lookup": 5.168813572709041e-07
+        },
+        "wave_client": {
+          "argmax": 4,
+          "p_lookup": 5.168813572709041e-07
+        },
+        "wave_edge": {
+          "argmax": 4,
+          "p_lookup": 5.168813572709041e-07
+        },
+        "final_client": {
+          "argmax": 4,
+          "p_lookup": 5.168813572709041e-07
+        },
+        "final_edge": {
+          "argmax": 4,
+          "p_lookup": 5.168813572709041e-07
+        },
+        "cloud": {
+          "argmax": 4,
+          "p_lookup": 5.168813572709041e-07
+        },
+        "plus": {
+          "argmax": 4,
+          "p_lookup": 5.168813572709041e-07
+        },
+        "minus": {
+          "argmax": 4,
+          "p_lookup": 5.168813572709041e-07
+        }
+      }
+    },
+    {
+      "id": "train-3365",
+      "step": 1,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 83,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 220,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-3365",
+      "step": 1,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 100,
+      "lookup_id": 8,
+      "lookup_ngram_width": 3,
+      "versions": {
+        "base": {
+          "argmax": 283,
+          "p_lookup": 2.380729711148888e-07
+        },
+        "behavior": {
+          "argmax": 283,
+          "p_lookup": 2.380729711148888e-07
+        },
+        "wave_client": {
+          "argmax": 283,
+          "p_lookup": 2.380729711148888e-07
+        },
+        "wave_edge": {
+          "argmax": 283,
+          "p_lookup": 2.380729711148888e-07
+        },
+        "final_client": {
+          "argmax": 283,
+          "p_lookup": 2.380729711148888e-07
+        },
+        "final_edge": {
+          "argmax": 283,
+          "p_lookup": 2.380729711148888e-07
+        },
+        "cloud": {
+          "argmax": 283,
+          "p_lookup": 2.380729711148888e-07
+        },
+        "plus": {
+          "argmax": 283,
+          "p_lookup": 2.380729711148888e-07
+        },
+        "minus": {
+          "argmax": 283,
+          "p_lookup": 2.380729711148888e-07
+        }
+      }
+    },
+    {
+      "id": "train-3365",
+      "step": 1,
+      "region": 0,
+      "client": 0,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 117,
+      "lookup_id": 248045,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 248044,
+          "p_lookup": 7.889264452387579e-06
+        },
+        "behavior": {
+          "argmax": 248044,
+          "p_lookup": 7.889264452387579e-06
+        },
+        "wave_client": {
+          "argmax": 248044,
+          "p_lookup": 7.889264452387579e-06
+        },
+        "wave_edge": {
+          "argmax": 248044,
+          "p_lookup": 7.889264452387579e-06
+        },
+        "final_client": {
+          "argmax": 248044,
+          "p_lookup": 7.889264452387579e-06
+        },
+        "final_edge": {
+          "argmax": 248044,
+          "p_lookup": 7.889264452387579e-06
+        },
+        "cloud": {
+          "argmax": 248044,
+          "p_lookup": 7.889264452387579e-06
+        },
+        "plus": {
+          "argmax": 248044,
+          "p_lookup": 7.889264452387579e-06
+        },
+        "minus": {
+          "argmax": 248044,
+          "p_lookup": 7.889264452387579e-06
+        }
+      }
+    },
+    {
+      "id": "train-1865",
+      "step": 1,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 0,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 43,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 43,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 43,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 43,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 43,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 43,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 43,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 43,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 43,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1865",
+      "step": 1,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 22,
+      "lookup_id": 220,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 220,
+          "p_lookup": 0.9998970031738281
+        },
+        "behavior": {
+          "argmax": 220,
+          "p_lookup": 0.9998970031738281
+        },
+        "wave_client": {
+          "argmax": 220,
+          "p_lookup": 0.9998970031738281
+        },
+        "wave_edge": {
+          "argmax": 220,
+          "p_lookup": 0.9998970031738281
+        },
+        "final_client": {
+          "argmax": 220,
+          "p_lookup": 0.9998970031738281
+        },
+        "final_edge": {
+          "argmax": 220,
+          "p_lookup": 0.9998970031738281
+        },
+        "cloud": {
+          "argmax": 220,
+          "p_lookup": 0.9998970031738281
+        },
+        "plus": {
+          "argmax": 220,
+          "p_lookup": 0.9998970031738281
+        },
+        "minus": {
+          "argmax": 220,
+          "p_lookup": 0.9998970031738281
+        }
+      }
+    },
+    {
+      "id": "train-1865",
+      "step": 1,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 45,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 777,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 777,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 777,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 777,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 777,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 777,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 777,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 777,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 777,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1865",
+      "step": 1,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 68,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 16,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 16,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 16,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 16,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 16,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 16,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 16,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 16,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 16,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1865",
+      "step": 1,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 90,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 579,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 579,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 579,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 579,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 579,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 579,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 579,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 579,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 579,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1865",
+      "step": 1,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 113,
+      "lookup_id": 6056,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 198,
+          "p_lookup": 3.311553882667795e-05
+        },
+        "behavior": {
+          "argmax": 198,
+          "p_lookup": 3.311553882667795e-05
+        },
+        "wave_client": {
+          "argmax": 198,
+          "p_lookup": 3.311553882667795e-05
+        },
+        "wave_edge": {
+          "argmax": 198,
+          "p_lookup": 3.311553882667795e-05
+        },
+        "final_client": {
+          "argmax": 198,
+          "p_lookup": 3.311553882667795e-05
+        },
+        "final_edge": {
+          "argmax": 198,
+          "p_lookup": 3.311553882667795e-05
+        },
+        "cloud": {
+          "argmax": 198,
+          "p_lookup": 3.311553882667795e-05
+        },
+        "plus": {
+          "argmax": 198,
+          "p_lookup": 3.311553882667795e-05
+        },
+        "minus": {
+          "argmax": 198,
+          "p_lookup": 3.311553882667795e-05
+        }
+      }
+    },
+    {
+      "id": "train-1865",
+      "step": 1,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 136,
+      "lookup_id": 3,
+      "lookup_ngram_width": 5,
+      "versions": {
+        "base": {
+          "argmax": 283,
+          "p_lookup": 0.16306813061237335
+        },
+        "behavior": {
+          "argmax": 283,
+          "p_lookup": 0.16306813061237335
+        },
+        "wave_client": {
+          "argmax": 283,
+          "p_lookup": 0.16306813061237335
+        },
+        "wave_edge": {
+          "argmax": 283,
+          "p_lookup": 0.16306813061237335
+        },
+        "final_client": {
+          "argmax": 283,
+          "p_lookup": 0.16306813061237335
+        },
+        "final_edge": {
+          "argmax": 283,
+          "p_lookup": 0.16306813061237335
+        },
+        "cloud": {
+          "argmax": 283,
+          "p_lookup": 0.16306813061237335
+        },
+        "plus": {
+          "argmax": 283,
+          "p_lookup": 0.16306813061237335
+        },
+        "minus": {
+          "argmax": 283,
+          "p_lookup": 0.16306813061237335
+        }
+      }
+    },
+    {
+      "id": "train-1865",
+      "step": 1,
+      "region": 0,
+      "client": 1,
+      "behavior_version": "round0_edge0",
+      "answer_index": 0,
+      "answer_offset": 159,
+      "lookup_id": 478,
+      "lookup_ngram_width": 4,
+      "versions": {
+        "base": {
+          "argmax": 283,
+          "p_lookup": 1.8918577552540228e-05
+        },
+        "behavior": {
+          "argmax": 283,
+          "p_lookup": 1.8918577552540228e-05
+        },
+        "wave_client": {
+          "argmax": 283,
+          "p_lookup": 1.8918577552540228e-05
+        },
+        "wave_edge": {
+          "argmax": 283,
+          "p_lookup": 1.8918577552540228e-05
+        },
+        "final_client": {
+          "argmax": 283,
+          "p_lookup": 1.8918577552540228e-05
+        },
+        "final_edge": {
+          "argmax": 283,
+          "p_lookup": 1.8918577552540228e-05
+        },
+        "cloud": {
+          "argmax": 283,
+          "p_lookup": 1.8918577552540228e-05
+        },
+        "plus": {
+          "argmax": 283,
+          "p_lookup": 1.8918577552540228e-05
+        },
+        "minus": {
+          "argmax": 283,
+          "p_lookup": 1.8918577552540228e-05
+        }
+      }
+    },
+    {
+      "id": "train-634",
+      "step": 1,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 0,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 65930,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 65930,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 65930,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 65930,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 65930,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 65930,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 65930,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 65930,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 65930,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-634",
+      "step": 1,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 22,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 8628,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 8628,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 8628,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 8628,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 8628,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 8628,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 8628,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 8628,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 8628,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-634",
+      "step": 1,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 44,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 220,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-634",
+      "step": 1,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 67,
+      "lookup_id": 220,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "behavior": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "wave_client": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "wave_edge": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "final_client": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "final_edge": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "cloud": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "plus": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        },
+        "minus": {
+          "argmax": 220,
+          "p_lookup": 1.0
+        }
+      }
+    },
+    {
+      "id": "train-634",
+      "step": 1,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 89,
+      "lookup_id": 18,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 21,
+          "p_lookup": 4.779398295795545e-06
+        },
+        "behavior": {
+          "argmax": 21,
+          "p_lookup": 4.779398295795545e-06
+        },
+        "wave_client": {
+          "argmax": 21,
+          "p_lookup": 4.779398295795545e-06
+        },
+        "wave_edge": {
+          "argmax": 21,
+          "p_lookup": 4.779398295795545e-06
+        },
+        "final_client": {
+          "argmax": 21,
+          "p_lookup": 4.779398295795545e-06
+        },
+        "final_edge": {
+          "argmax": 21,
+          "p_lookup": 4.779398295795545e-06
+        },
+        "cloud": {
+          "argmax": 21,
+          "p_lookup": 4.779398295795545e-06
+        },
+        "plus": {
+          "argmax": 21,
+          "p_lookup": 4.779398295795545e-06
+        },
+        "minus": {
+          "argmax": 21,
+          "p_lookup": 4.779398295795545e-06
+        }
+      }
+    },
+    {
+      "id": "train-634",
+      "step": 1,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 112,
+      "lookup_id": 13,
+      "lookup_ngram_width": 6,
+      "versions": {
+        "base": {
+          "argmax": 92217,
+          "p_lookup": 5.789290487973053e-12
+        },
+        "behavior": {
+          "argmax": 92217,
+          "p_lookup": 5.789290487973053e-12
+        },
+        "wave_client": {
+          "argmax": 92217,
+          "p_lookup": 5.789290487973053e-12
+        },
+        "wave_edge": {
+          "argmax": 92217,
+          "p_lookup": 5.789290487973053e-12
+        },
+        "final_client": {
+          "argmax": 92217,
+          "p_lookup": 5.789290487973053e-12
+        },
+        "final_edge": {
+          "argmax": 92217,
+          "p_lookup": 5.789290487973053e-12
+        },
+        "cloud": {
+          "argmax": 92217,
+          "p_lookup": 5.789290487973053e-12
+        },
+        "plus": {
+          "argmax": 92217,
+          "p_lookup": 5.789290487973053e-12
+        },
+        "minus": {
+          "argmax": 92217,
+          "p_lookup": 5.789290487973053e-12
+        }
+      }
+    },
+    {
+      "id": "train-634",
+      "step": 1,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 134,
+      "lookup_id": 3,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 478,
+          "p_lookup": 9.422185485163936e-07
+        },
+        "behavior": {
+          "argmax": 478,
+          "p_lookup": 9.422185485163936e-07
+        },
+        "wave_client": {
+          "argmax": 478,
+          "p_lookup": 9.422185485163936e-07
+        },
+        "wave_edge": {
+          "argmax": 478,
+          "p_lookup": 9.422185485163936e-07
+        },
+        "final_client": {
+          "argmax": 478,
+          "p_lookup": 9.422185485163936e-07
+        },
+        "final_edge": {
+          "argmax": 478,
+          "p_lookup": 9.422185485163936e-07
+        },
+        "cloud": {
+          "argmax": 478,
+          "p_lookup": 9.422185485163936e-07
+        },
+        "plus": {
+          "argmax": 478,
+          "p_lookup": 9.422185485163936e-07
+        },
+        "minus": {
+          "argmax": 478,
+          "p_lookup": 9.422185485163936e-07
+        }
+      }
+    },
+    {
+      "id": "train-634",
+      "step": 1,
+      "region": 1,
+      "client": 2,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 157,
+      "lookup_id": 248045,
+      "lookup_ngram_width": 2,
+      "versions": {
+        "base": {
+          "argmax": 248044,
+          "p_lookup": 3.2887160159589257e-06
+        },
+        "behavior": {
+          "argmax": 248044,
+          "p_lookup": 3.2887160159589257e-06
+        },
+        "wave_client": {
+          "argmax": 248044,
+          "p_lookup": 3.2887160159589257e-06
+        },
+        "wave_edge": {
+          "argmax": 248044,
+          "p_lookup": 3.2887160159589257e-06
+        },
+        "final_client": {
+          "argmax": 248044,
+          "p_lookup": 3.2887160159589257e-06
+        },
+        "final_edge": {
+          "argmax": 248044,
+          "p_lookup": 3.2887160159589257e-06
+        },
+        "cloud": {
+          "argmax": 248044,
+          "p_lookup": 3.2887160159589257e-06
+        },
+        "plus": {
+          "argmax": 248044,
+          "p_lookup": 3.2887160159589257e-06
+        },
+        "minus": {
+          "argmax": 248044,
+          "p_lookup": 3.2887160159589257e-06
+        }
+      }
+    },
+    {
+      "id": "train-1554",
+      "step": 1,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 0,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 1206,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 1206,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1554",
+      "step": 1,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 22,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 799,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 799,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 799,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 799,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 799,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 799,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 799,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 799,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 799,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1554",
+      "step": 1,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 45,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 28,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 28,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 28,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 28,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 28,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 28,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 28,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 28,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 28,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1554",
+      "step": 1,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 68,
+      "lookup_id": 220,
+      "lookup_ngram_width": 3,
+      "versions": {
+        "base": {
+          "argmax": 220,
+          "p_lookup": 0.9572144150733948
+        },
+        "behavior": {
+          "argmax": 220,
+          "p_lookup": 0.9572144150733948
+        },
+        "wave_client": {
+          "argmax": 220,
+          "p_lookup": 0.9572144150733948
+        },
+        "wave_edge": {
+          "argmax": 220,
+          "p_lookup": 0.9572144150733948
+        },
+        "final_client": {
+          "argmax": 220,
+          "p_lookup": 0.9572144150733948
+        },
+        "final_edge": {
+          "argmax": 220,
+          "p_lookup": 0.9572144150733948
+        },
+        "cloud": {
+          "argmax": 220,
+          "p_lookup": 0.9572144150733948
+        },
+        "plus": {
+          "argmax": 220,
+          "p_lookup": 0.9572144150733948
+        },
+        "minus": {
+          "argmax": 220,
+          "p_lookup": 0.9572144150733948
+        }
+      }
+    },
+    {
+      "id": "train-1554",
+      "step": 1,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 90,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 220,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 220,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1554",
+      "step": 1,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 113,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 198,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 198,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1554",
+      "step": 1,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 136,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 15549,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 15549,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 15549,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 15549,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 15549,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 15549,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 15549,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 15549,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 15549,
+          "p_lookup": null
+        }
+      }
+    },
+    {
+      "id": "train-1554",
+      "step": 1,
+      "region": 1,
+      "client": 3,
+      "behavior_version": "round0_edge1",
+      "answer_index": 0,
+      "answer_offset": 159,
+      "lookup_id": null,
+      "lookup_ngram_width": 0,
+      "versions": {
+        "base": {
+          "argmax": 14717,
+          "p_lookup": null
+        },
+        "behavior": {
+          "argmax": 14717,
+          "p_lookup": null
+        },
+        "wave_client": {
+          "argmax": 14717,
+          "p_lookup": null
+        },
+        "wave_edge": {
+          "argmax": 14717,
+          "p_lookup": null
+        },
+        "final_client": {
+          "argmax": 14717,
+          "p_lookup": null
+        },
+        "final_edge": {
+          "argmax": 14717,
+          "p_lookup": null
+        },
+        "cloud": {
+          "argmax": 14717,
+          "p_lookup": null
+        },
+        "plus": {
+          "argmax": 14717,
+          "p_lookup": null
+        },
+        "minus": {
+          "argmax": 14717,
+          "p_lookup": null
+        }
+      }
+    }
+  ]
+}

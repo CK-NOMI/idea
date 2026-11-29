@@ -1,0 +1,128 @@
+{
+  "success": true,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "capability": [
+    8,
+    6
+  ],
+  "torch": "2.5.1+cu124",
+  "torch_cuda": "12.4",
+  "bf16_matmul_checked": true,
+  "total_bytes": 25296044032,
+  "mtp_layers": 1,
+  "native_tensors": {
+    "mtp.fc.weight": {
+      "shape": [
+        1024,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.030029296875
+    },
+    "mtp.layers.0.input_layernorm.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 1.09375
+    },
+    "mtp.layers.0.mlp.down_proj.weight": {
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.25
+    },
+    "mtp.layers.0.mlp.gate_proj.weight": {
+      "shape": [
+        3584,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.10888671875
+    },
+    "mtp.layers.0.mlp.up_proj.weight": {
+      "shape": [
+        3584,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.057373046875
+    },
+    "mtp.layers.0.post_attention_layernorm.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.8984375
+    },
+    "mtp.layers.0.self_attn.k_norm.weight": {
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 2.1875
+    },
+    "mtp.layers.0.self_attn.k_proj.weight": {
+      "shape": [
+        512,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.0166015625
+    },
+    "mtp.layers.0.self_attn.o_proj.weight": {
+      "shape": [
+        1024,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.3359375
+    },
+    "mtp.layers.0.self_attn.q_norm.weight": {
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 2.203125
+    },
+    "mtp.layers.0.self_attn.q_proj.weight": {
+      "shape": [
+        4096,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.00909423828125
+    },
+    "mtp.layers.0.self_attn.v_proj.weight": {
+      "shape": [
+        512,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.09130859375
+    },
+    "mtp.norm.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 6.125
+    },
+    "mtp.pre_fc_norm_embedding.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.6640625
+    },
+    "mtp.pre_fc_norm_hidden.weight": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "sample_max_abs": 0.72265625
+    }
+  }
+}

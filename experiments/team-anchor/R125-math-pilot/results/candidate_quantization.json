@@ -1,0 +1,153 @@
+{
+  "scope": "one realized BF16 training period, final RMSNorm only",
+  "dimensions": 1024,
+  "distinct_region_coordinates": 13,
+  "edge_gap_l2": 0.019136639311909676,
+  "edge_gap_max_abs": 0.0078125,
+  "changed_cloud_vs_base": 7,
+  "candidates": {
+    "minus": {
+      "region0_share": 0.4,
+      "changed_vs_cloud": 1,
+      "coordinates": [
+        66
+      ],
+      "l2": 0.001953125,
+      "max_abs": 0.001953125,
+      "exact_real_interpolation_effect_before_cast_l2": 0.0019136638615493574
+    },
+    "plus": {
+      "region0_share": 0.6,
+      "changed_vs_cloud": 5,
+      "coordinates": [
+        46,
+        74,
+        140,
+        164,
+        256
+      ],
+      "l2": 0.004367320332676172,
+      "max_abs": 0.001953125,
+      "exact_real_interpolation_effect_before_cast_l2": 0.0019136638615493574
+    }
+  },
+  "float32_coefficient_geometry": {
+    "contract": "Every FP32 a between FP32(.4) and FP32(.6), both endpoints included. b=FP32(1-float64(a)), separate FP32 products/add, then BF16 round-to-nearest-even. Positive normal finite inputs, single scalar region weight.",
+    "coefficient_count": 5033166,
+    "distinct_final_checkpoints": 18,
+    "registered_checkpoints": 3,
+    "coefficient_count_mapping_outside_registered_three": 173,
+    "untested_fraction_of_fp32_grid": 3.437200362555099e-05,
+    "status": "Exploratory parameter geometry only, no extra model runs or expansion of the quality/timing oracle.",
+    "states": [
+      {
+        "first": 0.4000000059604645,
+        "last": 0.49999842047691345,
+        "count": 3355059,
+        "tested_menu": true
+      },
+      {
+        "first": 0.4999786913394928,
+        "last": 0.5000045299530029,
+        "count": 449,
+        "tested_menu": true
+      },
+      {
+        "first": 0.5000030994415283,
+        "last": 0.5000102519989014,
+        "count": 82,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000081062316895,
+        "last": 0.5000106692314148,
+        "count": 6,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000081658363342,
+        "last": 0.5000120401382446,
+        "count": 11,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000082850456238,
+        "last": 0.5000095963478088,
+        "count": 5,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000084042549133,
+        "last": 0.5000110864639282,
+        "count": 9,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000098943710327,
+        "last": 0.5000124573707581,
+        "count": 7,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000099539756775,
+        "last": 0.5000128149986267,
+        "count": 6,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000100135803223,
+        "last": 0.5000109076499939,
+        "count": 2,
+        "tested_menu": false
+      },
+      {
+        "first": 0.500010073184967,
+        "last": 0.5000129342079163,
+        "count": 6,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000104308128357,
+        "last": 0.500012993812561,
+        "count": 6,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000108480453491,
+        "last": 0.5000147223472595,
+        "count": 11,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000118017196655,
+        "last": 0.5000144839286804,
+        "count": 9,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000119805335999,
+        "last": 0.5000128746032715,
+        "count": 2,
+        "tested_menu": false
+      },
+      {
+        "first": 0.500012218952179,
+        "last": 0.5000147819519043,
+        "count": 6,
+        "tested_menu": false
+      },
+      {
+        "first": 0.5000126361846924,
+        "last": 0.6000000238418579,
+        "count": 1677485,
+        "tested_menu": true
+      },
+      {
+        "first": 0.5000132918357849,
+        "last": 0.50001460313797,
+        "count": 5,
+        "tested_menu": false
+      }
+    ]
+  }
+}

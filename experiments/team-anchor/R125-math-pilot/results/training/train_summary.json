@@ -1,0 +1,483 @@
+{
+  "runtime": {
+    "torch": "2.5.1+cu124",
+    "transformers": "5.3.0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "peak_allocated_bytes": 2368059904
+  },
+  "configuration": {
+    "base": "models/qwen",
+    "hashes": {
+      "model_config": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "data": "b63221aacba53119009973a0a1db164e4004fc960e3129b547929bae860f3433",
+      "train_script": "6830ee28002992c68a120c969b60bb3a4a3a9f2d49be96962a56e3ddbfe2f9a5",
+      "math_data": "6276b12c5896a16cbbad1e62a8b814cf618088ba48b9f8170e6c1257aa421ddf"
+    },
+    "group_size": 4,
+    "max_new_tokens": 160,
+    "seed": 61903,
+    "lr": 0.003,
+    "optimizer": "per local one-step Adam FP32 master, actual checkpoint rounded to model dtype",
+    "algorithm": "one on-policy group-relative score-function step per prompt, no clipping/KL, token sums including EOS, zero-variance groups contribute zero",
+    "snapshot_dtype": "torch.bfloat16",
+    "parameter_name": "model.language_model.norm.weight",
+    "trainable_parameters": 1024
+  },
+  "startup_seconds": 2.905375871807337,
+  "stage_seconds": 60.89624395221472,
+  "clients": [
+    {
+      "step": 0,
+      "client": 0,
+      "region": 0,
+      "id": "train-6268",
+      "version": "base",
+      "generation_seconds": 5.431791480630636,
+      "reward_seconds": 0.0010417774319648743,
+      "forward_replay_seconds": 0.8383578695356846,
+      "backward_seconds": 0.014490455389022827,
+      "optimizer_seconds": 0.08100216090679169,
+      "sample_count": 4,
+      "rewards": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "nonzero_group": true,
+      "eos_count": 4,
+      "new_token_count": 281,
+      "gradient_l2": 1.3079220056533813,
+      "realized_bf16_change_l2": 0.022140203043818474,
+      "start_offset": 0.00014067813754081726,
+      "finish_offset": 6.411996655166149
+    },
+    {
+      "step": 0,
+      "client": 1,
+      "region": 0,
+      "id": "train-4752",
+      "version": "base",
+      "generation_seconds": 7.962871793657541,
+      "reward_seconds": 0.0008623227477073669,
+      "forward_replay_seconds": 0.0,
+      "backward_seconds": 0.0,
+      "optimizer_seconds": 0.0,
+      "sample_count": 4,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_group": false,
+      "eos_count": 1,
+      "new_token_count": 630,
+      "gradient_l2": 0.0,
+      "realized_bf16_change_l2": 0.0,
+      "start_offset": 6.412195708602667,
+      "finish_offset": 14.379681713879108
+    },
+    {
+      "step": 0,
+      "client": 2,
+      "region": 1,
+      "id": "train-638",
+      "version": "base",
+      "generation_seconds": 7.7715801782906055,
+      "reward_seconds": 0.0015437081456184387,
+      "forward_replay_seconds": 0.0,
+      "backward_seconds": 0.0,
+      "optimizer_seconds": 0.0,
+      "sample_count": 4,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_group": false,
+      "eos_count": 0,
+      "new_token_count": 640,
+      "gradient_l2": 0.0,
+      "realized_bf16_change_l2": 0.0,
+      "start_offset": 14.379822801798582,
+      "finish_offset": 22.1561667509377
+    },
+    {
+      "step": 0,
+      "client": 3,
+      "region": 1,
+      "id": "train-6450",
+      "version": "base",
+      "generation_seconds": 7.861259065568447,
+      "reward_seconds": 0.0012072846293449402,
+      "forward_replay_seconds": 0.9667961522936821,
+      "backward_seconds": 0.020147327333688736,
+      "optimizer_seconds": 0.0016682222485542297,
+      "sample_count": 4,
+      "rewards": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "nonzero_group": true,
+      "eos_count": 1,
+      "new_token_count": 626,
+      "gradient_l2": 1.8980845212936401,
+      "realized_bf16_change_l2": 0.021792884916067123,
+      "start_offset": 22.156303990632296,
+      "finish_offset": 31.01341514289379
+    },
+    {
+      "step": 1,
+      "client": 0,
+      "region": 0,
+      "id": "train-3365",
+      "version": "round0_edge0",
+      "generation_seconds": 5.707405235618353,
+      "reward_seconds": 0.0006367303431034088,
+      "forward_replay_seconds": 0.0,
+      "backward_seconds": 0.0,
+      "optimizer_seconds": 0.0,
+      "sample_count": 4,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_group": false,
+      "eos_count": 4,
+      "new_token_count": 280,
+      "gradient_l2": 0.0,
+      "realized_bf16_change_l2": 0.0,
+      "start_offset": 31.013900008052588,
+      "finish_offset": 36.72485947981477
+    },
+    {
+      "step": 1,
+      "client": 1,
+      "region": 0,
+      "id": "train-1865",
+      "version": "round0_edge0",
+      "generation_seconds": 7.571335546672344,
+      "reward_seconds": 0.0009389147162437439,
+      "forward_replay_seconds": 0.0,
+      "backward_seconds": 0.0,
+      "optimizer_seconds": 0.0,
+      "sample_count": 4,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_group": false,
+      "eos_count": 2,
+      "new_token_count": 452,
+      "gradient_l2": 0.0,
+      "realized_bf16_change_l2": 0.0,
+      "start_offset": 36.724966429173946,
+      "finish_offset": 44.30023843050003
+    },
+    {
+      "step": 1,
+      "client": 2,
+      "region": 1,
+      "id": "train-634",
+      "version": "round0_edge1",
+      "generation_seconds": 7.974652506411076,
+      "reward_seconds": 0.000897090882062912,
+      "forward_replay_seconds": 0.9069904126226902,
+      "backward_seconds": 0.01723942533135414,
+      "optimizer_seconds": 0.0015647448599338531,
+      "sample_count": 4,
+      "rewards": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "nonzero_group": true,
+      "eos_count": 3,
+      "new_token_count": 605,
+      "gradient_l2": 1.118939757347107,
+      "realized_bf16_change_l2": 0.02152871899306774,
+      "start_offset": 44.30033412948251,
+      "finish_offset": 53.2053086720407
+    },
+    {
+      "step": 1,
+      "client": 3,
+      "region": 1,
+      "id": "train-1554",
+      "version": "round0_edge1",
+      "generation_seconds": 7.671173635870218,
+      "reward_seconds": 0.000803925096988678,
+      "forward_replay_seconds": 0.0,
+      "backward_seconds": 0.0,
+      "optimizer_seconds": 0.0,
+      "sample_count": 4,
+      "rewards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_group": false,
+      "eos_count": 2,
+      "new_token_count": 467,
+      "gradient_l2": 0.0,
+      "realized_bf16_change_l2": 0.0,
+      "start_offset": 53.20547264441848,
+      "finish_offset": 60.88124543055892
+    }
+  ],
+  "aggregations": [
+    {
+      "stage": "edge",
+      "step": 0,
+      "region": 0,
+      "seconds": 0.00020473450422286987
+    },
+    {
+      "stage": "edge",
+      "step": 0,
+      "region": 1,
+      "seconds": 6.910040974617004e-05
+    },
+    {
+      "stage": "edge",
+      "step": 1,
+      "region": 0,
+      "seconds": 0.0002899467945098877
+    },
+    {
+      "stage": "edge",
+      "step": 1,
+      "region": 1,
+      "seconds": 7.145106792449951e-05
+    },
+    {
+      "stage": "minus",
+      "region0_weight": 0.4,
+      "seconds": 9.297952055931091e-05
+    },
+    {
+      "stage": "cloud",
+      "region0_weight": 0.5,
+      "seconds": 4.893168807029724e-05
+    },
+    {
+      "stage": "plus",
+      "region0_weight": 0.6,
+      "seconds": 5.075708031654358e-05
+    },
+    {
+      "stage": "flat_same_delegation",
+      "seconds": 0.00015872716903686523
+    }
+  ],
+  "ordinary_flat": {
+    "first_wave": "shared exactly with region-enabled branch",
+    "second_wave": [
+      {
+        "step": 1,
+        "client": 0,
+        "region": 0,
+        "id": "train-3365",
+        "version": "round0_client0",
+        "generation_seconds": 5.639034993946552,
+        "reward_seconds": 0.0007911324501037598,
+        "forward_replay_seconds": 0.0,
+        "backward_seconds": 0.0,
+        "optimizer_seconds": 0.0,
+        "sample_count": 4,
+        "rewards": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_group": false,
+        "eos_count": 4,
+        "new_token_count": 280,
+        "gradient_l2": 0.0,
+        "realized_bf16_change_l2": 0.0,
+        "implementation": "ordinary_flat",
+        "finish_offset": 5.642361160367727,
+        "duration_with_copies": 5.6420328095555305
+      },
+      {
+        "step": 1,
+        "client": 1,
+        "region": 0,
+        "id": "train-1865",
+        "version": "round0_client1",
+        "generation_seconds": 7.792331710457802,
+        "reward_seconds": 0.0007740743458271027,
+        "forward_replay_seconds": 0.0,
+        "backward_seconds": 0.0,
+        "optimizer_seconds": 0.0,
+        "sample_count": 4,
+        "rewards": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_group": false,
+        "eos_count": 2,
+        "new_token_count": 452,
+        "gradient_l2": 0.0,
+        "realized_bf16_change_l2": 0.0,
+        "implementation": "ordinary_flat",
+        "finish_offset": 13.43804258108139,
+        "duration_with_copies": 7.795565113425255
+      },
+      {
+        "step": 1,
+        "client": 2,
+        "region": 1,
+        "id": "train-634",
+        "version": "round0_client2",
+        "generation_seconds": 7.5380377396941185,
+        "reward_seconds": 0.0007885992527008057,
+        "forward_replay_seconds": 0.9259711727499962,
+        "backward_seconds": 0.017518281936645508,
+        "optimizer_seconds": 0.0017196834087371826,
+        "sample_count": 4,
+        "rewards": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "nonzero_group": true,
+        "eos_count": 3,
+        "new_token_count": 605,
+        "gradient_l2": 1.118908405303955,
+        "realized_bf16_change_l2": 0.021792884916067123,
+        "implementation": "ordinary_flat",
+        "finish_offset": 21.92575080692768,
+        "duration_with_copies": 8.487598527222872
+      },
+      {
+        "step": 1,
+        "client": 3,
+        "region": 1,
+        "id": "train-1554",
+        "version": "round0_client3",
+        "generation_seconds": 7.8703855983912945,
+        "reward_seconds": 0.0008220784366130829,
+        "forward_replay_seconds": 0.0,
+        "backward_seconds": 0.0,
+        "optimizer_seconds": 0.0,
+        "sample_count": 4,
+        "rewards": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_group": false,
+        "eos_count": 2,
+        "new_token_count": 467,
+        "gradient_l2": 0.0,
+        "realized_bf16_change_l2": 0.0,
+        "implementation": "ordinary_flat",
+        "finish_offset": 29.799581076949835,
+        "duration_with_copies": 7.873688127845526
+      }
+    ],
+    "cloud_reduce_seconds": 0.00011679902672767639,
+    "stage_seconds_reusing_identical_first_wave": 60.81265652924776,
+    "parameter_l2_from_hfl_cloud": 0.008843149989843369,
+    "logical_messages": "one down/up per client for one cloud period; no intermediate regional exchange",
+    "snapshot": "ordinary_flat"
+  },
+  "communication": {
+    "regional_parameter_bytes_each_message": 2048,
+    "client_messages_each_way": 8,
+    "edge_upload_messages": 2,
+    "edge_download_messages": 2,
+    "status": "logical bytes only",
+    "physical_wan_seconds": null,
+    "synchronization_wait_seconds": null,
+    "host_copies": [
+      {
+        "step": 0,
+        "client": 0,
+        "logical_parameter_bytes_each_way": 2048,
+        "host_device_down_seconds": 6.789714097976685e-05,
+        "device_host_up_seconds": 6.693601608276367e-05
+      },
+      {
+        "step": 0,
+        "client": 1,
+        "logical_parameter_bytes_each_way": 2048,
+        "host_device_down_seconds": 5.140528082847595e-05,
+        "device_host_up_seconds": 7.800012826919556e-05
+      },
+      {
+        "step": 0,
+        "client": 2,
+        "logical_parameter_bytes_each_way": 2048,
+        "host_device_down_seconds": 7.329508662223816e-05,
+        "device_host_up_seconds": 6.613880395889282e-05
+      },
+      {
+        "step": 0,
+        "client": 3,
+        "logical_parameter_bytes_each_way": 2048,
+        "host_device_down_seconds": 8.874014019966125e-05,
+        "device_host_up_seconds": 7.318705320358276e-05
+      },
+      {
+        "step": 1,
+        "client": 0,
+        "logical_parameter_bytes_each_way": 2048,
+        "host_device_down_seconds": 4.6581029891967773e-05,
+        "device_host_up_seconds": 5.6181102991104126e-05
+      },
+      {
+        "step": 1,
+        "client": 1,
+        "logical_parameter_bytes_each_way": 2048,
+        "host_device_down_seconds": 4.988908767700195e-05,
+        "device_host_up_seconds": 5.1371753215789795e-05
+      },
+      {
+        "step": 1,
+        "client": 2,
+        "logical_parameter_bytes_each_way": 2048,
+        "host_device_down_seconds": 4.756078124046326e-05,
+        "device_host_up_seconds": 5.869939923286438e-05
+      },
+      {
+        "step": 1,
+        "client": 3,
+        "logical_parameter_bytes_each_way": 2048,
+        "host_device_down_seconds": 4.158914089202881e-05,
+        "device_host_up_seconds": 5.0533562898635864e-05
+      }
+    ],
+    "implementation": "sequential clients on a single accelerator"
+  },
+  "worst_client_seconds_by_step": [
+    8.857111152261496,
+    8.904974542558193
+  ],
+  "nonzero_groups": 3,
+  "total_groups": 8,
+  "delegated_flat_cloud_max_abs": 0.0,
+  "direct_four_client_one_round_fp_max_abs": 0.0,
+  "candidate_delta_l2_from_cloud": {
+    "plus": 0.004367320332676172,
+    "minus": 0.001953125
+  },
+  "note": "Flat equality here concerns the parameter update on common realized samples and identical delegation; independent flat runtimes and standalone FL baselines have not been timed by this training job."
+}
