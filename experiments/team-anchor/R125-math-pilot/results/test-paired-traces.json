@@ -1,0 +1,156 @@
+{
+  "split": "test",
+  "arms": {
+    "ar": {
+      "input": "ar/bench_runs.jsonl",
+      "sha256": "a14e93d5372d04ac9107e5e828bc173575d8cb77bd0c8ae2e9235c26be173839",
+      "minus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 139,
+        "groups_all_four_unchanged": 23,
+        "groups_all_three_block_counters_unchanged": 48,
+        "groups_both_unchanged": 23,
+        "aggregate_counter_change": {
+          "num_drafts": 0,
+          "num_draft_tokens": 0,
+          "num_accepted_tokens": 0
+        }
+      },
+      "plus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 138,
+        "groups_all_four_unchanged": 22,
+        "groups_all_three_block_counters_unchanged": 48,
+        "groups_both_unchanged": 22,
+        "aggregate_counter_change": {
+          "num_drafts": 0,
+          "num_draft_tokens": 0,
+          "num_accepted_tokens": 0
+        }
+      }
+    },
+    "lookup2": {
+      "input": "lookup2/bench_runs.jsonl",
+      "sha256": "0c062454c02915b53b61ce6182baa3de19a247881a53fe4ea4ce4a43b43fe97f",
+      "minus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 132,
+        "groups_all_four_unchanged": 24,
+        "groups_all_three_block_counters_unchanged": 24,
+        "groups_both_unchanged": 24,
+        "aggregate_counter_change": {
+          "num_drafts": 164,
+          "num_draft_tokens": 329,
+          "num_accepted_tokens": 81
+        }
+      },
+      "plus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 128,
+        "groups_all_four_unchanged": 22,
+        "groups_all_three_block_counters_unchanged": 23,
+        "groups_both_unchanged": 22,
+        "aggregate_counter_change": {
+          "num_drafts": 150,
+          "num_draft_tokens": 299,
+          "num_accepted_tokens": 104
+        }
+      }
+    },
+    "lookup4": {
+      "input": "lookup4/bench_runs.jsonl",
+      "sha256": "536806efd0b3f3640ccc4c17cbee7cb3667cd2fe4cbcd3290f96ed4b7e10e9a8",
+      "minus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 114,
+        "groups_all_four_unchanged": 16,
+        "groups_all_three_block_counters_unchanged": 17,
+        "groups_both_unchanged": 16,
+        "aggregate_counter_change": {
+          "num_drafts": 29,
+          "num_draft_tokens": 117,
+          "num_accepted_tokens": 3
+        }
+      },
+      "plus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 133,
+        "groups_all_four_unchanged": 26,
+        "groups_all_three_block_counters_unchanged": 26,
+        "groups_both_unchanged": 26,
+        "aggregate_counter_change": {
+          "num_drafts": 8,
+          "num_draft_tokens": 34,
+          "num_accepted_tokens": -16
+        }
+      }
+    },
+    "mtp1": {
+      "input": "mtp1/bench_runs.jsonl",
+      "sha256": "ac6029598c6a870ced156d1c94c47f9742d8f8d2d3b669da332dc6e02f0ff8c5",
+      "minus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 118,
+        "groups_all_four_unchanged": 12,
+        "groups_all_three_block_counters_unchanged": 14,
+        "groups_both_unchanged": 12,
+        "aggregate_counter_change": {
+          "num_drafts": -380,
+          "num_draft_tokens": -380,
+          "num_accepted_tokens": -254
+        }
+      },
+      "plus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 116,
+        "groups_all_four_unchanged": 14,
+        "groups_all_three_block_counters_unchanged": 14,
+        "groups_both_unchanged": 14,
+        "aggregate_counter_change": {
+          "num_drafts": -23,
+          "num_draft_tokens": -23,
+          "num_accepted_tokens": -77
+        }
+      }
+    },
+    "mtp2": {
+      "input": "mtp2/bench_runs.jsonl",
+      "sha256": "64d49727142bf584886104d2f4aa377bb53ab720a6cf3f20efbf9d963dbc00e9",
+      "minus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 90,
+        "groups_all_four_unchanged": 5,
+        "groups_all_three_block_counters_unchanged": 4,
+        "groups_both_unchanged": 4,
+        "aggregate_counter_change": {
+          "num_drafts": -28,
+          "num_draft_tokens": -56,
+          "num_accepted_tokens": -49
+        }
+      },
+      "plus": {
+        "groups": 48,
+        "responses": 192,
+        "unchanged_responses": 65,
+        "groups_all_four_unchanged": 3,
+        "groups_all_three_block_counters_unchanged": 3,
+        "groups_both_unchanged": 3,
+        "aggregate_counter_change": {
+          "num_drafts": 72,
+          "num_draft_tokens": 144,
+          "num_accepted_tokens": 294
+        }
+      }
+    }
+  },
+  "interpretation": "Conditional common-seed comparisons within each decoder. Matched aggregate counters need not imply identical internal decisions. No statistical identification of an acceptance mechanism from elapsed time alone."
+}

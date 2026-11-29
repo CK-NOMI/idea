@@ -1,0 +1,352 @@
+{
+  "stage": "test",
+  "profile": {
+    "base_weight_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "cuda": "12.8",
+    "dtype": "bfloat16",
+    "enable_prefix_caching": false,
+    "enforce_eager": false,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "gpu_memory_utilization": 0.7,
+    "max_model_len": 1024,
+    "max_new": "160",
+    "max_num_seqs": 4,
+    "seed": 641,
+    "snapshot_file_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b",
+    "torch": "2.10.0+cu128",
+    "vllm": "0.17.1"
+  },
+  "versions": [
+    "cloud",
+    "minus",
+    "plus"
+  ],
+  "controls": [],
+  "arms": [
+    "ar"
+  ],
+  "repeats": 3,
+  "data_sha256": "b63221aacba53119009973a0a1db164e4004fc960e3129b547929bae860f3433",
+  "evidence": [
+    {
+      "source": "ar/bench_runs.jsonl",
+      "sha256": "a14e93d5372d04ac9107e5e828bc173575d8cb77bd0c8ae2e9235c26be173839"
+    }
+  ],
+  "docs": [
+    "test-978",
+    "test-488",
+    "test-1253",
+    "test-849",
+    "test-626",
+    "test-937",
+    "test-202",
+    "test-1095",
+    "test-528",
+    "test-441",
+    "test-900",
+    "test-718",
+    "test-744",
+    "test-115",
+    "test-58",
+    "test-576"
+  ],
+  "requested_arms": [
+    "ar",
+    "lookup2",
+    "lookup4",
+    "mtp1",
+    "mtp2"
+  ],
+  "calibration_decoder_screen": {
+    "ar": {
+      "admitted": true
+    },
+    "lookup2": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/lookup2/test-853",
+      "type": "ValueError"
+    },
+    "lookup4": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/lookup4/test-853",
+      "type": "ValueError"
+    },
+    "mtp1": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/mtp1/test-853",
+      "type": "ValueError"
+    },
+    "mtp2": {
+      "admitted": false,
+      "reason": "nonmatching greedy canary: cloud/mtp2/test-853",
+      "type": "ValueError"
+    }
+  },
+  "full_planned_decoder_menu": false,
+  "full_decoder_menu_requested": true,
+  "groups": {
+    "cloud/ar": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 10.086512578030428,
+      "pass_at_1": 0.24479166666666666,
+      "region_accuracy": {
+        "0": 0.3333333333333333,
+        "1": 0.15625
+      },
+      "cap_rate": 0.3229166666666667
+    },
+    "minus/ar": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 9.000441094239553,
+      "pass_at_1": 0.25,
+      "region_accuracy": {
+        "0": 0.34375,
+        "1": 0.15625
+      },
+      "cap_rate": 0.3489583333333333
+    },
+    "plus/ar": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 9.077735856175423,
+      "pass_at_1": 0.22916666666666666,
+      "region_accuracy": {
+        "0": 0.3020833333333333,
+        "1": 0.15625
+      },
+      "cap_rate": 0.3333333333333333
+    }
+  },
+  "lock_sha256": "952244163921165131e5f5a5ac7482bbcbac5e525925be114df27baeb8a78c07",
+  "selection": {
+    "technical_ar_control": [
+      "cloud",
+      "ar"
+    ],
+    "calibration_cloud_ar_quality_gate": false,
+    "reference": [
+      "cloud",
+      "ar"
+    ],
+    "locked_sd_engine": null,
+    "feedback_choice": [
+      "cloud",
+      "ar"
+    ],
+    "timing_feedback": [
+      "cloud",
+      "ar"
+    ],
+    "verifier_choice": [
+      "cloud",
+      "ar"
+    ],
+    "verifier_choice_before_reference_guard": null,
+    "verifier_guard": "ordinary AR fallback; no SD passed the stated independent calibration admission policy",
+    "sd_intervention_observed": false,
+    "quality_admitted_cloud_engines": [
+      "ar"
+    ],
+    "verifier_feedback_off": null,
+    "verifier_feedback_off_same_deployed_engine": null,
+    "verifier_formal_version_differs_from_blocked": null,
+    "verifier_formal_version_differs_from_timing": null,
+    "sd_minus_ar_control": null,
+    "ar_timing_control": [
+      "cloud",
+      "ar"
+    ],
+    "feedback_off": null
+  },
+  "supplemental_cloud_ar_quality_screen_selection": {
+    "technical_ar_control": [
+      "cloud",
+      "ar"
+    ],
+    "calibration_cloud_ar_quality_gate": true,
+    "reference": [
+      "cloud",
+      "ar"
+    ],
+    "locked_sd_engine": null,
+    "feedback_choice": [
+      "cloud",
+      "ar"
+    ],
+    "timing_feedback": [
+      "cloud",
+      "ar"
+    ],
+    "verifier_choice": [
+      "cloud",
+      "ar"
+    ],
+    "verifier_choice_before_reference_guard": null,
+    "verifier_guard": "ordinary AR fallback; no SD passed the stated independent calibration admission policy",
+    "sd_intervention_observed": false,
+    "quality_admitted_cloud_engines": [
+      "ar"
+    ],
+    "verifier_feedback_off": null,
+    "verifier_feedback_off_same_deployed_engine": null,
+    "verifier_formal_version_differs_from_blocked": null,
+    "verifier_formal_version_differs_from_timing": null,
+    "sd_minus_ar_control": null,
+    "ar_timing_control": [
+      "cloud",
+      "ar"
+    ],
+    "feedback_off": null
+  },
+  "observed_serial_group_window_oracle": {
+    "reference_s": 10.086512578030428,
+    "one_global_update_and_engine_s": 9.000441094239553,
+    "one_global_update_fixed_reference_engine_s": 9.000441094239553,
+    "fixed_reference_update_one_engine_s": 10.086512578030428,
+    "relaxed_per_question_update_and_engine_s": 8.883009782681864
+  },
+  "group_window_optimistic_savings": 0.11931802850966844,
+  "heldout_quality_for_reference_and_choices": {
+    "reference": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 10.086512578030428,
+      "pass_at_1": 0.24479166666666666,
+      "region_accuracy": {
+        "0": 0.3333333333333333,
+        "1": 0.15625
+      },
+      "cap_rate": 0.3229166666666667
+    },
+    "timing_feedback": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 10.086512578030428,
+      "pass_at_1": 0.24479166666666666,
+      "region_accuracy": {
+        "0": 0.3333333333333333,
+        "1": 0.15625
+      },
+      "cap_rate": 0.3229166666666667
+    },
+    "feedback_choice": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 10.086512578030428,
+      "pass_at_1": 0.24479166666666666,
+      "region_accuracy": {
+        "0": 0.3333333333333333,
+        "1": 0.15625
+      },
+      "cap_rate": 0.3229166666666667
+    },
+    "verifier_choice": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 10.086512578030428,
+      "pass_at_1": 0.24479166666666666,
+      "region_accuracy": {
+        "0": 0.3333333333333333,
+        "1": 0.15625
+      },
+      "cap_rate": 0.3229166666666667
+    },
+    "verifier_feedback_off": null,
+    "verifier_feedback_off_same_deployed_engine": null,
+    "sd_minus_ar_control": null,
+    "ar_timing_control": {
+      "speculative_blocks_all_repeats": 0,
+      "accepted_draft_tokens_all_repeats": 0,
+      "accepted_tokens_per_speculative_block": null,
+      "seconds": 10.086512578030428,
+      "pass_at_1": 0.24479166666666666,
+      "region_accuracy": {
+        "0": 0.3333333333333333,
+        "1": 0.15625
+      },
+      "cap_rate": 0.3229166666666667
+    },
+    "feedback_off": null
+  },
+  "question_cluster_intervals": {
+    "fixed_choice_generation_savings": [
+      0.0,
+      0.0
+    ],
+    "relaxed_oracle_generation_savings": [
+      0.07157147113486906,
+      0.1655126511414422
+    ],
+    "quality_difference": [
+      0.0,
+      0.0
+    ]
+  },
+  "end_to_end": {
+    "scope": "one_serial_cycle",
+    "evidence": [
+      {
+        "source": "results/training/train_summary.json",
+        "sha256": "c28abfd3c41d6d3e7601ae66c9cd03cb6f59c42451ea7db7637d39c5abb5562f",
+        "field": "max(clients[*].finish_offset)"
+      }
+    ],
+    "reference_seconds": 70.96775800858934,
+    "optimistic_seconds": 69.76425521324079,
+    "observed_menu_optimistic_savings": 0.016958444639083803,
+    "below_15pct_on_observed_menu": true,
+    "measured_closed_loop_savings": null
+  },
+  "heldout_empirical_no_quality_drop": true,
+  "reference_vs_cloud_ar_heldout_empirical_no_quality_drop": true,
+  "feedback_choice_vs_cloud_ar_heldout_empirical_no_quality_drop": true,
+  "verifier_choice_vs_cloud_ar_heldout_empirical_no_quality_drop": true,
+  "sd_intervention_observed_in_calibration": false,
+  "verifier_heldout_empirical_no_quality_drop": null,
+  "verifier_group_window_savings_vs_reference": null,
+  "verifier_group_window_savings_vs_feedback_off_same_engine": null,
+  "version_diagnostics": {
+    "same_prompt_group_profile": {
+      "client": {},
+      "edge": {},
+      "cloud": {
+        "ar": {
+          "speculative_blocks_all_repeats": 0,
+          "accepted_draft_tokens_all_repeats": 0,
+          "accepted_tokens_per_speculative_block": null,
+          "seconds": 10.086512578030428,
+          "pass_at_1": 0.24479166666666666,
+          "region_accuracy": {
+            "0": 0.3333333333333333,
+            "1": 0.15625
+          },
+          "cap_rate": 0.3229166666666667
+        }
+      },
+      "base": {},
+      "flat": {},
+      "ordinary_flat": {}
+    },
+    "paired_stage_contrasts": {},
+    "scope": "natural EOS, whole-group wall time; changing answer difficulty and length can affect a cross-version contrast"
+  },
+  "more_optimistic_per_question_per_repeat_s": 8.786113027483225,
+  "selected_tensor_comparison": {
+    "parameter": "model.language_model.norm.weight",
+    "pairs": {
+      "verifier_choice_vs_verifier_feedback_off": null,
+      "verifier_choice_vs_timing_feedback": null,
+      "timing_feedback_vs_feedback_off": null
+    }
+  }
+}

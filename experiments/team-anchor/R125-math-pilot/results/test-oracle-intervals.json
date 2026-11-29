@@ -1,0 +1,56 @@
+{
+  "reference": [
+    "cloud",
+    "ar"
+  ],
+  "question_count": 16,
+  "complete_timed_cells": 720,
+  "total_expected": 720,
+  "q_cluster_draws": 3000,
+  "reference_common_s": 60.88124543055892,
+  "intervals": {
+    "one_update_and_engine_generation": {
+      "observed": 0.10767561884138843,
+      "percentile95": [
+        0.059938716299949624,
+        0.15003506887667717
+      ]
+    },
+    "one_update_and_engine_conditional_cycle": {
+      "observed": 0.015303731078265548,
+      "percentile95": [
+        0.008202066811315523,
+        0.021985196911374683
+      ]
+    },
+    "per_question_generation": {
+      "observed": 0.11931802850966844,
+      "percentile95": [
+        0.0690620646307677,
+        0.16499499322746813
+      ]
+    },
+    "per_question_conditional_cycle": {
+      "observed": 0.016958444639083803,
+      "percentile95": [
+        0.00954265931888576,
+        0.024105446986828705
+      ]
+    },
+    "per_question_repeat_generation": {
+      "observed": 0.14238324933896251,
+      "percentile95": [
+        0.08990088555211517,
+        0.19139048256231428
+      ]
+    },
+    "per_question_repeat_conditional_cycle": {
+      "observed": 0.020236660642209747,
+      "percentile95": [
+        0.012309622977548007,
+        0.02790567209581496
+      ]
+    }
+  },
+  "scope": "Descriptive 95% stratified question bootstrap at one training seed/clock trace. Each draw repeats the hindsight optimizations. No certification for new training trajectories. Any absent eligible timing cells are set to zero in favor of the oracle. These are not simultaneous confidence bands."
+}
