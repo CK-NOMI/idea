@@ -1,0 +1,33 @@
+{
+  "engine": "ar",
+  "options": {
+    "model": "/root/rivermind-data/hfl-math-pilot-01/models/qwen",
+    "dtype": "bfloat16",
+    "max_model_len": 1024,
+    "max_num_seqs": 4,
+    "enable_prefix_caching": false,
+    "gpu_memory_utilization": 0.65,
+    "disable_log_stats": false,
+    "enforce_eager": false,
+    "trust_remote_code": false,
+    "seed": 1280331,
+    "generation_config": "vllm",
+    "worker_extension_cls": "bench_worker.PilotWorker"
+  },
+  "installed": [
+    {
+      "parameter": "language_model.model.norm.weight",
+      "version": "cloud",
+      "sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+      "dtype": "torch.bfloat16"
+    }
+  ],
+  "torch": "2.10.0+cu128",
+  "vllm": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "data_sha256": "c841a7d2982d2902aff2f657bef44409456c6d78178f61dee9a5594b191e3093",
+  "instrument_sha256": "4988336f0da32c77a0adf6bca9b5bfe8f2de0dd63c73bced82b491e94203865c",
+  "archive_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b",
+  "caps": 256,
+  "mode": "strict separate scoring contracts; direct and arithmetic expression end after first line; all same numeric gold"
+}

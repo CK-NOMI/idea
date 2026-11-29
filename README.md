@@ -4304,3 +4304,9 @@ H未执行：只有真实训练部署确实将同一合法GRPO组跨区域分配
 
 - 继承 R126 `b579a6a`，先于正式 GPU 冻结 `7dae301`。真实 RTX 3090、Qwen3.5-0.8B、48 道留出 GSM8K，AR/MTP1 各 48 个四答组。前端逐帧与正式输出及独立计数对账。6,087 帧的提议数恰与非首输出机会一致；非终止接受数由每步提交数恢复，终止裁切可能藏一个接受位。250 ms 主截止有 47/48 组已观察接受，36/48 组仅从普通进度重构三计数完全相同，33/48 可由接受区间唯一认证。加入不匹配残差后，留题预测 MAE 增加 2.19 ms，95% 区间 [−3.74,+7.83]。无获得新增预测价值的证据。[实验报告](experiments/team-anchor/R127-live-deadline/report.md) · [原始数据和历史审计](experiments/team-anchor/R127-live-deadline/results)
 - 可代换上界为实际同质量动作差绝对值与截止前插补失败指示的乘积期望。单卡尚没有测到同质量同步动作的耗时差，局部预测与假设性余时代理不能否决正式15%。停止把标准 MTP1 接受/提议计数当核心创新。保留真实不可重构且提前到达的执行反馈方向，仍需测正式双向作用、真实物理布局和公平同委托 flat，G1/G2/G5/G6未过。[理论](experiments/team-anchor/R127-live-deadline/theory.md) · [近期原始文献](experiments/team-anchor/R127-live-deadline/literature.md)
+
+### team-anchor/R128｜混合奖励组的同步上界与可执行推理表示
+
+- 起点 `d265130`，GPU 前规约 `c07aaad`。按 R125–127 实际时钟复算，免费跳过全同奖励组，四客户端同步临界路径代理仅 1.000–1.060×；额外免费删除保留组前向重放后，R126 也只有 1.142–1.153×。原 GSM8K 奖励的严格提前终止上界约 1.006–1.008×。[负结果和界](experiments/team-anchor/R128-structural-speedup/report.md#旧动作的关键路径上界)
+- RTX 3090、固定 Qwen3.5-0.8B，32 道新题、两引擎、三形式，共 192 个四答组。简短推理 AR 和原生 MTP1 分别答对 26/128、28/128，直接数字与一行算式仅 1–2/128。逐题读取 gold 的免费六路选优相对较快 AR/简短推理仅 1.901×；冻结模型初筛未获等质量两倍生成证据。[原始运行和选优](experiments/team-anchor/R128-structural-speedup/results/action-comparison.json)
+- 紧凑算术指令在官方 GSM8K 的 4,848/7,473 条训练标签通过重新执行。未覆盖题保留原解答，全语料标签 689,403→309,414 token（2.228×），尚未训练新策略。需独立验证同质量生成、慢组 p95、正式聚合反馈及同委托平坦对照。G1/G2/G5/G6 未过；G3/G4/G7 部分。[报告、门槛与复跑](experiments/team-anchor/R128-structural-speedup/report.md)

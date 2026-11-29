@@ -1,0 +1,3508 @@
+{
+  "source": {
+    "r127_commit": "d26513041fd59fd8a11dcb99dccd14f0d27b08b1",
+    "cohort_sha256": "c538cb0db3318c8988472d8d302299435b8e543b631d9277409218d686bfef1f",
+    "r125_scorer_sha256": "6276b12c5896a16cbbad1e62a8b814cf618088ba48b9f8170e6c1257aa421ddf",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizers_version": "0.22.2"
+  },
+  "contract": {
+    "cap": 256,
+    "eos": 248046,
+    "scope": "Original R125/R127 terminal parser. No task modification and no new GPU run. Ideal full support, causal prefix-only stopping, exact zero reward-only group update.",
+    "counterfactual_witness": "While enough slots remain, append a fresh line with the gold number for reward 1, or a fresh line with an exclamation mark for reward 0. Natural EOS follows when there is room; exact-cap continuations terminate by length.",
+    "time_bound": "Finite R127 observed-time bound with unchanged operation before eligibility. Includes the whole next engine frame and final frontend overhead in favor of early stopping. Group oracle ignores certificate cost and learns true eventual reward once no member retains a certified pair of witnesses. Any-member oracle erases all remaining time from the earliest near-cap budget boundary of any member, including other still-active streams. A natural stop before the budget threshold is not an intervention opportunity.",
+    "token_scope": "Includes any observed trajectory near enough to the length cap for the two-witness argument to stop applying, generously including the whole boundary step. Natural stop earlier than the threshold provides no generation work to avoid. Does not count objective or path-law changes."
+  },
+  "statistics": {
+    "ar": {
+      "trace_sha256": "2f7b05b12a16d596b59f2e517dcebcd3c1953d5a54aa67d04e34405277aca140",
+      "groups": 48,
+      "homogeneous_groups": 29,
+      "witnessed_ambiguous_live_prefixes": 29949,
+      "witness_max_token_width_histogram": {
+        "2": 5,
+        "3": 28,
+        "4": 11,
+        "5": 3,
+        "8": 1
+      },
+      "observed_s": 39.54250029847026,
+      "zero_group_fixed_prefix_oracle_upper_seconds_removable": 0.22884925454854965,
+      "zero_group_fixed_prefix_oracle_upper_speedup": 1.0058211142560347,
+      "all_time_erased_after_near_cap_boundary_upper_seconds_removable": 0.34365127608180046,
+      "all_time_erased_after_near_cap_boundary_upper_speedup": 1.008766871595784,
+      "individual_near_cap_upper_token_fraction_of_full_trace": 0.006084788029925187,
+      "individual_near_cap_upper_tokens": 183,
+      "total_committed_tokens": 30075,
+      "per_question": [
+        {
+          "id": "test-260",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 0.7663249708712101,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              16
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 511,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.7660623528063297,
+            0.4411506950855255,
+            0.14827118441462517,
+            0.7638292461633682
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0002626180648803711,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 511,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-369",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 0.9366122782230377,
+          "witness_lengths": [
+            2,
+            5
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              16,
+              24,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 846,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.5332978330552578,
+            0.9178300723433495,
+            0.7811891250312328,
+            0.9210724905133247
+          ],
+          "group_zero_only_upper_seconds_removable": 0.015539787709712982,
+          "any_member_budget_boundary_upper_seconds_removable": 0.018782205879688263,
+          "individual_max_committed_tokens_removable": 10,
+          "total_committed_tokens": 854,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-780",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.2822193019092083,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 868,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.2692400962114334,
+            0.7828908674418926,
+            1.2724041044712067,
+            1.2724041044712067
+          ],
+          "group_zero_only_upper_seconds_removable": 0.009815197438001633,
+          "any_member_budget_boundary_upper_seconds_removable": 0.012979205697774887,
+          "individual_max_committed_tokens_removable": 9,
+          "total_committed_tokens": 874,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-240",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.7507288716733456,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              16
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 355,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.7477722242474556,
+            0.12305852025747299,
+            0.12640107050538063,
+            0.4985189139842987
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 355,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-865",
+          "client": 2,
+          "homogeneous_reward": false,
+          "observed_s": 0.9070911221206188,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              18
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 639,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.7921884581446648,
+            0.8981686681509018,
+            0.11837363615632057,
+            0.6145091615617275
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.008922453969717026,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 641,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-1111",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.9164324291050434,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              20,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 737,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.5849664695560932,
+            0.7528268396854401,
+            0.9049013219773769,
+            0.5585269592702389
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.011531107127666473,
+          "individual_max_committed_tokens_removable": 4,
+          "total_committed_tokens": 740,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-163",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.9334775432944298,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 864,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.9201974458992481,
+            0.42525432258844376,
+            0.9234315417706966,
+            0.9234315417706966
+          ],
+          "group_zero_only_upper_seconds_removable": 0.010046001523733139,
+          "any_member_budget_boundary_upper_seconds_removable": 0.013280097395181656,
+          "individual_max_committed_tokens_removable": 9,
+          "total_committed_tokens": 870,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-574",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.9396808668971062,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 767,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.9263944663107395,
+            0.1166418008506298,
+            0.9296185709536076,
+            0.9296185709536076
+          ],
+          "group_zero_only_upper_seconds_removable": 0.010062295943498611,
+          "any_member_budget_boundary_upper_seconds_removable": 0.013286400586366653,
+          "individual_max_committed_tokens_removable": 9,
+          "total_committed_tokens": 773,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-530",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 0.9337761253118515,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 948,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.9250467158854008,
+            0.9049173779785633,
+            0.8598319441080093,
+            0.8076965250074863
+          ],
+          "group_zero_only_upper_seconds_removable": 0.00872940942645073,
+          "any_member_budget_boundary_upper_seconds_removable": 0.00872940942645073,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 950,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-1197",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 0.946319118142128,
+          "witness_lengths": [
+            2,
+            5
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              19,
+              15,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 741,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.421313863247633,
+            0.930044412612915,
+            0.5840482898056507,
+            0.930044412612915
+          ],
+          "group_zero_only_upper_seconds_removable": 0.01627470552921295,
+          "any_member_budget_boundary_upper_seconds_removable": 0.01627470552921295,
+          "individual_max_committed_tokens_removable": 10,
+          "total_committed_tokens": 749,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-571",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.5897610448300838,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              15,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 311,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.5866455063223839,
+            0.30022771283984184,
+            0.3225402608513832,
+            0.10506511852145195
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 311,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-442",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 0.9314447157084942,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              19,
+              24
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 768,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.9185221716761589,
+            0.9185221716761589,
+            0.9217764623463154,
+            0.11426970362663269
+          ],
+          "group_zero_only_upper_seconds_removable": 0.009668253362178802,
+          "any_member_budget_boundary_upper_seconds_removable": 0.012922544032335281,
+          "individual_max_committed_tokens_removable": 9,
+          "total_committed_tokens": 774,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-168",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.28981373086571693,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 214,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.2864203155040741,
+            0.2864203155040741,
+            0.20829059556126595,
+            0.2864203155040741
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 214,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-607",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 0.7726520746946335,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 566,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.7696679159998894,
+            0.7633207999169827,
+            0.12460485100746155,
+            0.5251730903983116
+          ],
+          "group_zero_only_upper_seconds_removable": 0.00298415869474411,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 566,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-1023",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.7651807144284248,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              22,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 368,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.20419147610664368,
+            0.7620431147515774,
+            0.10832886770367622,
+            0.44188983738422394
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 368,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-1119",
+          "client": 3,
+          "homogeneous_reward": false,
+          "observed_s": 0.9252056926488876,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 696,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.9126860536634922,
+            0.3878024332225323,
+            0.9156931415200233,
+            0.42716801166534424
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.012519638985395432,
+          "individual_max_committed_tokens_removable": 6,
+          "total_committed_tokens": 700,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-1198",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 0.9167447946965694,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              19,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 750,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.905227541923523,
+            0.5672763176262379,
+            0.8349231220781803,
+            0.511969368904829
+          ],
+          "group_zero_only_upper_seconds_removable": 0.011517252773046494,
+          "any_member_budget_boundary_upper_seconds_removable": 0.011517252773046494,
+          "individual_max_committed_tokens_removable": 4,
+          "total_committed_tokens": 753,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-397",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.315078217536211,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 227,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.26832859590649605,
+            0.22907399013638496,
+            0.3001256175339222,
+            0.31200676411390305
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 227,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-564",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.9376460872590542,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              19,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 959,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.921230360865593,
+            0.92447404935956,
+            0.7513426579535007,
+            0.92447404935956
+          ],
+          "group_zero_only_upper_seconds_removable": 0.013172037899494171,
+          "any_member_budget_boundary_upper_seconds_removable": 0.016415726393461227,
+          "individual_max_committed_tokens_removable": 12,
+          "total_committed_tokens": 968,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-345",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.4643658883869648,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              16,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 415,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.42900221422314644,
+            0.4613780379295349,
+            0.4358419105410576,
+            0.41901247575879097
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 415,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-667",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.31702329590916634,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20,
+              18
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 206,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.12059380486607552,
+            0.15970028191804886,
+            0.22951139137148857,
+            0.31421545147895813
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 206,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-540",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 0.938872504979372,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              24
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 1016,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.9253948777914047,
+            0.9287071600556374,
+            0.9287071600556374,
+            0.9287071600556374
+          ],
+          "group_zero_only_upper_seconds_removable": 0.010165344923734665,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0134776271879673,
+          "individual_max_committed_tokens_removable": 12,
+          "total_committed_tokens": 1024,
+          "finish_counts": {
+            "length": 4
+          }
+        },
+        {
+          "id": "test-807",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 0.9105101525783539,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              19
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 593,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.4043623208999634,
+            0.9046693705022335,
+            0.3717116750776768,
+            0.6207626424729824
+          ],
+          "group_zero_only_upper_seconds_removable": 0.005840782076120377,
+          "any_member_budget_boundary_upper_seconds_removable": 0.005840782076120377,
+          "individual_max_committed_tokens_removable": 2,
+          "total_committed_tokens": 594,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-295",
+          "client": 3,
+          "homogeneous_reward": false,
+          "observed_s": 0.8958229124546051,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              22,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 569,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.8839829601347446,
+            0.6222094818949699,
+            0.47910957783460617,
+            0.23749297484755516
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.011839952319860458,
+          "individual_max_committed_tokens_removable": 4,
+          "total_committed_tokens": 572,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-1187",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 0.9391945898532867,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 939,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.8854563236236572,
+            0.9301110357046127,
+            0.7126257717609406,
+            0.9332497343420982
+          ],
+          "group_zero_only_upper_seconds_removable": 0.005944855511188507,
+          "any_member_budget_boundary_upper_seconds_removable": 0.009083554148674011,
+          "individual_max_committed_tokens_removable": 4,
+          "total_committed_tokens": 941,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-969",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 0.736682940274477,
+          "witness_lengths": [
+            2,
+            5
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              23,
+              15,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 534,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.33379851281642914,
+            0.5084001794457436,
+            0.32079336792230606,
+            0.7336220890283585
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0030608512461185455,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 534,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-316",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.930890504270792,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              20,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 954,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.8216290436685085,
+            0.8673302009701729,
+            0.9223088175058365,
+            0.8962529599666595
+          ],
+          "group_zero_only_upper_seconds_removable": 0.00858168676495552,
+          "any_member_budget_boundary_upper_seconds_removable": 0.00858168676495552,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 956,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-328",
+          "client": 0,
+          "homogeneous_reward": true,
+          "observed_s": 0.9248009882867336,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 847,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6879827976226807,
+            0.6488817520439625,
+            0.9188252240419388,
+            0.8789087347686291
+          ],
+          "group_zero_only_upper_seconds_removable": 0.005975764244794846,
+          "any_member_budget_boundary_upper_seconds_removable": 0.005975764244794846,
+          "individual_max_committed_tokens_removable": 2,
+          "total_committed_tokens": 848,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-238",
+          "client": 0,
+          "homogeneous_reward": true,
+          "observed_s": 0.6451716907322407,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              21,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 530,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6421117223799229,
+            0.30710363015532494,
+            0.6302148811519146,
+            0.5191525630652905
+          ],
+          "group_zero_only_upper_seconds_removable": 0.00305996835231781,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 530,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-697",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 0.8823429681360722,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 448,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.5991320013999939,
+            0.12813424319028854,
+            0.15748509392142296,
+            0.8734730258584023
+          ],
+          "group_zero_only_upper_seconds_removable": 0.008869942277669907,
+          "any_member_budget_boundary_upper_seconds_removable": 0.008869942277669907,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 450,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-309",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.5993255190551281,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 349,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.43558409437537193,
+            0.5961688049137592,
+            0.3243933990597725,
+            0.10566367208957672
+          ],
+          "group_zero_only_upper_seconds_removable": 0.003156714141368866,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 349,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-1163",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.616709977388382,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              17
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 390,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.29821107909083366,
+            0.3178115710616112,
+            0.3547896184027195,
+            0.613628450781107
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 390,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-1084",
+          "client": 0,
+          "homogeneous_reward": true,
+          "observed_s": 0.8640926890075207,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 565,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.8543838784098625,
+            0.05286145955324173,
+            0.21924787387251854,
+            0.8543838784098625
+          ],
+          "group_zero_only_upper_seconds_removable": 0.009708810597658157,
+          "any_member_budget_boundary_upper_seconds_removable": 0.009708810597658157,
+          "individual_max_committed_tokens_removable": 6,
+          "total_committed_tokens": 569,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-250",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.9452615864574909,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 1016,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.9318729303777218,
+            0.9318729303777218,
+            0.9352677576243877,
+            0.9352677576243877
+          ],
+          "group_zero_only_upper_seconds_removable": 0.00999382883310318,
+          "any_member_budget_boundary_upper_seconds_removable": 0.013388656079769135,
+          "individual_max_committed_tokens_removable": 12,
+          "total_committed_tokens": 1024,
+          "finish_counts": {
+            "length": 4
+          }
+        },
+        {
+          "id": "test-324",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.9159726575016975,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              19
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 610,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.4139345698058605,
+            0.9074050448834896,
+            0.09789281710982323,
+            0.9074050448834896
+          ],
+          "group_zero_only_upper_seconds_removable": 0.008567612618207932,
+          "any_member_budget_boundary_upper_seconds_removable": 0.008567612618207932,
+          "individual_max_committed_tokens_removable": 6,
+          "total_committed_tokens": 614,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-1315",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.8621601201593876,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 481,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.30271030962467194,
+            0.4297701381146908,
+            0.2799074165523052,
+            0.8561900071799755
+          ],
+          "group_zero_only_upper_seconds_removable": 0.005970112979412079,
+          "any_member_budget_boundary_upper_seconds_removable": 0.005970112979412079,
+          "individual_max_committed_tokens_removable": 2,
+          "total_committed_tokens": 482,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-130",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.8748280964791775,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 392,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.49480336531996727,
+            0.13628126308321953,
+            0.8661728575825691,
+            0.11015820875763893
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.008655238896608353,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 394,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-68",
+          "client": 0,
+          "homogeneous_reward": true,
+          "observed_s": 0.9405967108905315,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 871,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.9275846816599369,
+            0.9307149425148964,
+            0.45632755383849144,
+            0.9307149425148964
+          ],
+          "group_zero_only_upper_seconds_removable": 0.009881768375635147,
+          "any_member_budget_boundary_upper_seconds_removable": 0.013012029230594635,
+          "individual_max_committed_tokens_removable": 9,
+          "total_committed_tokens": 877,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-1318",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.9271096177399158,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              19
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 711,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.791178934276104,
+            0.9182694926857948,
+            0.587949100881815,
+            0.4476468563079834
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.008840125054121017,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 713,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-248",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.8795637674629688,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              15,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 550,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.8680001795291901,
+            0.41700490191578865,
+            0.5122666992247105,
+            0.3452792838215828
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.011563587933778763,
+          "individual_max_committed_tokens_removable": 4,
+          "total_committed_tokens": 553,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-167",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.9199494458734989,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 793,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.7330480590462685,
+            0.9113244339823723,
+            0.6755580864846706,
+            0.6788400150835514
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.008625011891126633,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 795,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-918",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.9236885458230972,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 552,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.9109883047640324,
+            0.15969232842326164,
+            0.19239020720124245,
+            0.9142082221806049
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.012700241059064865,
+          "individual_max_committed_tokens_removable": 6,
+          "total_committed_tokens": 556,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-1279",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.8201083019375801,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              23,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 590,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.2447471171617508,
+            0.817200805991888,
+            0.5739100836217403,
+            0.6316006369888783
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0029074959456920624,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 590,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-837",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 0.9316778443753719,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              17,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 834,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.7057446055114269,
+            0.5569403991103172,
+            0.9186459332704544,
+            0.9186459332704544
+          ],
+          "group_zero_only_upper_seconds_removable": 0.013031911104917526,
+          "any_member_budget_boundary_upper_seconds_removable": 0.013031911104917526,
+          "individual_max_committed_tokens_removable": 8,
+          "total_committed_tokens": 840,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-201",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.8617327399551868,
+          "witness_lengths": [
+            2,
+            8
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              16,
+              19,
+              11,
+              17,
+              15,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 521,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.22603703290224075,
+            0.6279615238308907,
+            0.3726658448576927,
+            0.8586356416344643
+          ],
+          "group_zero_only_upper_seconds_removable": 0.00309709832072258,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 521,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-794",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.6546064279973507,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              17
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 537,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.4542028419673443,
+            0.651471447199583,
+            0.4149458594620228,
+            0.6227587424218655
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 537,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-821",
+          "client": 3,
+          "homogeneous_reward": false,
+          "observed_s": 0.9446551091969013,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 695,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.3983802832663059,
+            0.5288651511073112,
+            0.9358972273766994,
+            0.8286249786615372
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.008757881820201874,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 697,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-270",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 0.7185930050909519,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              22,
+              21,
+              17
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 306,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.11555306613445282,
+            0.12224126234650612,
+            0.4324179030954838,
+            0.715630017220974
+          ],
+          "group_zero_only_upper_seconds_removable": 0.002962987869977951,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 306,
+          "finish_counts": {
+            "stop": 4
+          }
+        }
+      ]
+    },
+    "mtp1": {
+      "trace_sha256": "61824ea3c0f511a0322e944c9b6f8aab495563c2af49d2cb92067f6e28f6c89a",
+      "groups": 48,
+      "homogeneous_groups": 26,
+      "witnessed_ambiguous_live_prefixes": 16706,
+      "witness_max_token_width_histogram": {
+        "2": 5,
+        "3": 28,
+        "4": 11,
+        "5": 3,
+        "8": 1
+      },
+      "observed_s": 45.88304292038083,
+      "zero_group_fixed_prefix_oracle_upper_seconds_removable": 0.3473008908331394,
+      "zero_group_fixed_prefix_oracle_upper_speedup": 1.0076269953086034,
+      "all_time_erased_after_near_cap_boundary_upper_seconds_removable": 1.3420618437230587,
+      "all_time_erased_after_near_cap_boundary_upper_speedup": 1.0301309448351237,
+      "individual_near_cap_upper_token_fraction_of_full_trace": 0.006058059319956578,
+      "individual_near_cap_upper_tokens": 173,
+      "total_committed_tokens": 28557,
+      "per_question": [
+        {
+          "id": "test-260",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.6129127368330956,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              16
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 152,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6063036359846592,
+            0.18145634606480598,
+            0.22194163501262665,
+            0.4102333262562752
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 259,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-369",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.1795865930616856,
+          "witness_lengths": [
+            2,
+            5
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              16,
+              24,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 535,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.0645961128175259,
+            0.7176600471138954,
+            1.1185098476707935,
+            1.1511961184442043
+          ],
+          "group_zero_only_upper_seconds_removable": 0.02839047461748123,
+          "any_member_budget_boundary_upper_seconds_removable": 0.1149904802441597,
+          "individual_max_committed_tokens_removable": 15,
+          "total_committed_tokens": 929,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-780",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.8232155032455921,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 570,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.7213447913527489,
+            1.5543345250189304,
+            1.8025082387030125,
+            1.8098087571561337
+          ],
+          "group_zero_only_upper_seconds_removable": 0.013406746089458466,
+          "any_member_budget_boundary_upper_seconds_removable": 0.10187071189284325,
+          "individual_max_committed_tokens_removable": 9,
+          "total_committed_tokens": 962,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-240",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.6262719817459583,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              16
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 167,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6126786544919014,
+            0.1393267810344696,
+            0.15307625755667686,
+            0.619392815977335
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 302,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-865",
+          "client": 2,
+          "homogeneous_reward": false,
+          "observed_s": 1.061372060328722,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              18
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 337,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.0391764305531979,
+            0.5812125578522682,
+            0.12479600310325623,
+            1.0457885786890984
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.02219562977552414,
+          "individual_max_committed_tokens_removable": 6,
+          "total_committed_tokens": 629,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-1111",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 1.0040638595819473,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              20,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 322,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.60917529463768,
+            0.9883947595953941,
+            0.6875332482159138,
+            0.21281970664858818
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.015669099986553192,
+          "individual_max_committed_tokens_removable": 4,
+          "total_committed_tokens": 582,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-163",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 1.2084386758506298,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 597,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.170940663665533,
+            1.1133441515266895,
+            1.1993068233132362,
+            1.170940663665533
+          ],
+          "group_zero_only_upper_seconds_removable": 0.00913185253739357,
+          "any_member_budget_boundary_upper_seconds_removable": 0.09509452432394028,
+          "individual_max_committed_tokens_removable": 12,
+          "total_committed_tokens": 1024,
+          "finish_counts": {
+            "length": 4
+          }
+        },
+        {
+          "id": "test-574",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 1.130923256278038,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 382,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.1168287992477417,
+            0.21903179213404655,
+            0.6218332387506962,
+            1.0771486945450306
+          ],
+          "group_zero_only_upper_seconds_removable": 0.014094457030296326,
+          "any_member_budget_boundary_upper_seconds_removable": 0.05377456173300743,
+          "individual_max_committed_tokens_removable": 6,
+          "total_committed_tokens": 658,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-530",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.1216208785772324,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 513,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6246546171605587,
+            0.8690885677933693,
+            1.105604499578476,
+            1.078525148332119
+          ],
+          "group_zero_only_upper_seconds_removable": 0.01601637899875641,
+          "any_member_budget_boundary_upper_seconds_removable": 0.04309573024511337,
+          "individual_max_committed_tokens_removable": 6,
+          "total_committed_tokens": 842,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-1197",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 1.1665571182966232,
+          "witness_lengths": [
+            2,
+            5
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              19,
+              15,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 526,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.0428015179932117,
+            0.8142046183347702,
+            1.1459418721497059,
+            1.0776431411504745
+          ],
+          "group_zero_only_upper_seconds_removable": 0.020615246146917343,
+          "any_member_budget_boundary_upper_seconds_removable": 0.12375560030341148,
+          "individual_max_committed_tokens_removable": 15,
+          "total_committed_tokens": 951,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-571",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.7362778782844543,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              15,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 191,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.3953123837709427,
+            0.42287350073456764,
+            0.7292773276567459,
+            0.232938751578331
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 331,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-442",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.1653021425008774,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              19,
+              24
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 439,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.102281004190445,
+            1.0748223587870598,
+            1.1561837196350098,
+            0.16912879049777985
+          ],
+          "group_zero_only_upper_seconds_removable": 0.009118422865867615,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0904797837138176,
+          "individual_max_committed_tokens_removable": 9,
+          "total_committed_tokens": 776,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-168",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.38200562074780464,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 95,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.2540890574455261,
+            0.32243527844548225,
+            0.3754677101969719,
+            0.12923729419708252
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 160,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-607",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 1.1462925411760807,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 392,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.130818072706461,
+            1.0270186513662338,
+            0.14210264012217522,
+            0.8409523442387581
+          ],
+          "group_zero_only_upper_seconds_removable": 0.015474468469619751,
+          "any_member_budget_boundary_upper_seconds_removable": 0.015474468469619751,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 668,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-1023",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.568480484187603,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              22,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 188,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.28523803874850273,
+            0.5355182811617851,
+            0.2784062996506691,
+            0.561115525662899
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 339,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-1119",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.182047814130783,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 477,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.511262334883213,
+            1.166373584419489,
+            0.93577915802598,
+            0.9223365634679794
+          ],
+          "group_zero_only_upper_seconds_removable": 0.015674229711294174,
+          "any_member_budget_boundary_upper_seconds_removable": 0.015674229711294174,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 780,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-1198",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.0034478977322578,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              19,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 411,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.8033649958670139,
+            0.9882781058549881,
+            0.6459855437278748,
+            0.6798061020672321
+          ],
+          "group_zero_only_upper_seconds_removable": 0.015169791877269745,
+          "any_member_budget_boundary_upper_seconds_removable": 0.015169791877269745,
+          "individual_max_committed_tokens_removable": 4,
+          "total_committed_tokens": 742,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-397",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.5993179604411125,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 219,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.34699809551239014,
+            0.5801744125783443,
+            0.2565145082771778,
+            0.5925708338618279
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 372,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-564",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 1.1249037310481071,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              19,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 591,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.0134450644254684,
+            1.1100698001682758,
+            1.0466962903738022,
+            1.0531481802463531
+          ],
+          "group_zero_only_upper_seconds_removable": 0.014833930879831314,
+          "any_member_budget_boundary_upper_seconds_removable": 0.1114586666226387,
+          "individual_max_committed_tokens_removable": 16,
+          "total_committed_tokens": 1024,
+          "finish_counts": {
+            "length": 4
+          }
+        },
+        {
+          "id": "test-345",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.6705667711794376,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              16,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 292,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6639316044747829,
+            0.5069838054478168,
+            0.5803074687719345,
+            0.5870789140462875
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 544,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-667",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.4508599452674389,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20,
+              18
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 127,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.2368539199233055,
+            0.2172478809952736,
+            0.444323617964983,
+            0.31301795691251755
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 204,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-540",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.184418462216854,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              24
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 616,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.1170830354094505,
+            1.1758106090128422,
+            1.123444490134716,
+            1.149965651333332
+          ],
+          "group_zero_only_upper_seconds_removable": 0.008607853204011917,
+          "any_member_budget_boundary_upper_seconds_removable": 0.06733542680740356,
+          "individual_max_committed_tokens_removable": 12,
+          "total_committed_tokens": 1024,
+          "finish_counts": {
+            "length": 4
+          }
+        },
+        {
+          "id": "test-807",
+          "client": 3,
+          "homogeneous_reward": false,
+          "observed_s": 0.7450146228075027,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              19
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 308,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6793022528290749,
+            0.7362621985375881,
+            0.37120895460247993,
+            0.6212234608829021
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 502,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-295",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 0.510253369808197,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              22,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 182,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.4846849851310253,
+            0.406728096306324,
+            0.1830591782927513,
+            0.5035636648535728
+          ],
+          "group_zero_only_upper_seconds_removable": 0.006689704954624176,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 312,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-1187",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 1.2230410054326057,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 519,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.8699585944414139,
+            1.1214984729886055,
+            0.6991268061101437,
+            1.2158227860927582
+          ],
+          "group_zero_only_upper_seconds_removable": 0.007218219339847565,
+          "any_member_budget_boundary_upper_seconds_removable": 0.10154253244400024,
+          "individual_max_committed_tokens_removable": 4,
+          "total_committed_tokens": 832,
+          "finish_counts": {
+            "stop": 2,
+            "length": 2
+          }
+        },
+        {
+          "id": "test-969",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.6309510208666325,
+          "witness_lengths": [
+            2,
+            5
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              23,
+              15,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 236,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6239893808960915,
+            0.4443536214530468,
+            0.5629981011152267,
+            0.47402022406458855
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 384,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-316",
+          "client": 2,
+          "homogeneous_reward": false,
+          "observed_s": 0.8297145590186119,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              20,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 320,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.46351223066449165,
+            0.582522813230753,
+            0.7695721052587032,
+            0.8223301991820335
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 574,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-328",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 1.19167023524642,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 530,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.1429050229489803,
+            1.1845006830990314,
+            1.1568374410271645,
+            0.5912241786718369
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.048765212297439575,
+          "individual_max_committed_tokens_removable": 6,
+          "total_committed_tokens": 897,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-238",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.9271429218351841,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              21,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 320,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6546310782432556,
+            0.46616243571043015,
+            0.919833354651928,
+            0.5946469679474831
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 586,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-697",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.2703648321330547,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 306,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.7937545068562031,
+            0.145197045058012,
+            1.2561130821704865,
+            0.45944565534591675
+          ],
+          "group_zero_only_upper_seconds_removable": 0.014251749962568283,
+          "any_member_budget_boundary_upper_seconds_removable": 0.014251749962568283,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 481,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-309",
+          "client": 2,
+          "homogeneous_reward": false,
+          "observed_s": 1.2501171566545963,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              23
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 323,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.46908966451883316,
+            1.2410036139190197,
+            0.6036886051297188,
+            0.3039599247276783
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.00911354273557663,
+          "individual_max_committed_tokens_removable": 2,
+          "total_committed_tokens": 487,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-1163",
+          "client": 0,
+          "homogeneous_reward": true,
+          "observed_s": 1.041151188313961,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              17
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 378,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6169345565140247,
+            0.3912088982760906,
+            1.0009476840496063,
+            1.034369871020317
+          ],
+          "group_zero_only_upper_seconds_removable": 0.006781317293643951,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 586,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-1084",
+          "client": 0,
+          "homogeneous_reward": true,
+          "observed_s": 0.4486950971186161,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              17,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 79,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.1446964330971241,
+            0.1446964330971241,
+            0.20441338792443275,
+            0.44222842901945114
+          ],
+          "group_zero_only_upper_seconds_removable": 0.006466668099164963,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 125,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-250",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 1.187491800636053,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              22
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 457,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.057128980755806,
+            0.11535481363534927,
+            1.1360622011125088,
+            1.1745648942887783
+          ],
+          "group_zero_only_upper_seconds_removable": 0.01292690634727478,
+          "any_member_budget_boundary_upper_seconds_removable": 0.13036281988024712,
+          "individual_max_committed_tokens_removable": 9,
+          "total_committed_tokens": 771,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-324",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 1.1819967851042747,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              19
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 470,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.1169258318841457,
+            1.1169258318841457,
+            0.11146127060055733,
+            1.1689366921782494
+          ],
+          "group_zero_only_upper_seconds_removable": 0.01306009292602539,
+          "any_member_budget_boundary_upper_seconds_removable": 0.06507095322012901,
+          "individual_max_committed_tokens_removable": 9,
+          "total_committed_tokens": 770,
+          "finish_counts": {
+            "stop": 1,
+            "length": 3
+          }
+        },
+        {
+          "id": "test-1315",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 1.0934345610439777,
+          "witness_lengths": [
+            2,
+            2
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 299,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.2860746458172798,
+            0.38230473920702934,
+            0.5247748121619225,
+            1.0867043733596802
+          ],
+          "group_zero_only_upper_seconds_removable": 0.006730187684297562,
+          "any_member_budget_boundary_upper_seconds_removable": 0.006730187684297562,
+          "individual_max_committed_tokens_removable": 2,
+          "total_committed_tokens": 484,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-130",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 0.5443102195858955,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 123,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.5358884073793888,
+            0.11818955466151237,
+            0.3455105125904083,
+            0.13148462027311325
+          ],
+          "group_zero_only_upper_seconds_removable": 0.008421812206506729,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 202,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-68",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.9702509790658951,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 390,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.5869896374642849,
+            0.9631779603660107,
+            0.7106011658906937,
+            0.6334357410669327
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 715,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-1318",
+          "client": 1,
+          "homogeneous_reward": true,
+          "observed_s": 1.2050129547715187,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              19
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 375,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.4677676074206829,
+            0.7347524277865887,
+            0.4947284087538719,
+            1.189684670418501
+          ],
+          "group_zero_only_upper_seconds_removable": 0.015328284353017807,
+          "any_member_budget_boundary_upper_seconds_removable": 0.015328284353017807,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 615,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-248",
+          "client": 0,
+          "homogeneous_reward": true,
+          "observed_s": 0.733775194734335,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              15,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 240,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.34473028033971786,
+            0.5162963345646858,
+            0.7271970473229885,
+            0.34473028033971786
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0065781474113464355,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 428,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-167",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 1.0446503981947899,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 395,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6457855515182018,
+            1.0355123542249203,
+            0.6321077756583691,
+            0.6457855515182018
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.009138043969869614,
+          "individual_max_committed_tokens_removable": 3,
+          "total_committed_tokens": 717,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-918",
+          "client": 1,
+          "homogeneous_reward": false,
+          "observed_s": 0.8749368228018284,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              20,
+              21
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 226,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.34597722440958023,
+            0.20995619893074036,
+            0.44407202303409576,
+            0.8683193773031235
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 398,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-1279",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 1.0725117810070515,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              23,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 402,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.8220373094081879,
+            1.065917644649744,
+            0.6768098622560501,
+            0.6697869151830673
+          ],
+          "group_zero_only_upper_seconds_removable": 0.006594136357307434,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 707,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-837",
+          "client": 3,
+          "homogeneous_reward": true,
+          "observed_s": 1.1721086092293262,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              17,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 508,
+          "four_individual_possible_eligibility_lower_times_s": [
+            1.1493413858115673,
+            0.8795961476862431,
+            0.9889843612909317,
+            0.8727654665708542
+          ],
+          "group_zero_only_upper_seconds_removable": 0.02276722341775894,
+          "any_member_budget_boundary_upper_seconds_removable": 0.02276722341775894,
+          "individual_max_committed_tokens_removable": 4,
+          "total_committed_tokens": 850,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-201",
+          "client": 2,
+          "homogeneous_reward": true,
+          "observed_s": 1.1691856049001217,
+          "witness_lengths": [
+            2,
+            8
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              16,
+              16,
+              19,
+              11,
+              17,
+              15,
+              15
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 408,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.5292192846536636,
+            0.8563510663807392,
+            1.1362330168485641,
+            0.7182447873055935
+          ],
+          "group_zero_only_upper_seconds_removable": 0.03295258805155754,
+          "any_member_budget_boundary_upper_seconds_removable": 0.03295258805155754,
+          "individual_max_committed_tokens_removable": 8,
+          "total_committed_tokens": 687,
+          "finish_counts": {
+            "stop": 3,
+            "length": 1
+          }
+        },
+        {
+          "id": "test-794",
+          "client": 0,
+          "homogeneous_reward": false,
+          "observed_s": 0.761090848594904,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              17
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 264,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.5424981452524662,
+            0.556854635477066,
+            0.7538653016090393,
+            0.3878210037946701
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 468,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-821",
+          "client": 3,
+          "homogeneous_reward": false,
+          "observed_s": 0.7011388726532459,
+          "witness_lengths": [
+            2,
+            3
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              18,
+              20
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 245,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.6934202387928963,
+            0.6043372042477131,
+            0.4273248612880707,
+            0.4647715613245964
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 414,
+          "finish_counts": {
+            "stop": 4
+          }
+        },
+        {
+          "id": "test-270",
+          "client": 2,
+          "homogeneous_reward": false,
+          "observed_s": 0.9541475661098957,
+          "witness_lengths": [
+            2,
+            4
+          ],
+          "witness_ids": [
+            [
+              198,
+              0
+            ],
+            [
+              198,
+              22,
+              21,
+              17
+            ]
+          ],
+          "witnessed_ambiguous_live_prefixes": 264,
+          "four_individual_possible_eligibility_lower_times_s": [
+            0.1594635248184204,
+            0.9471906796097755,
+            0.5400575026869774,
+            0.6771602183580399
+          ],
+          "group_zero_only_upper_seconds_removable": 0.0,
+          "any_member_budget_boundary_upper_seconds_removable": 0.0,
+          "individual_max_committed_tokens_removable": 0,
+          "total_committed_tokens": 463,
+          "finish_counts": {
+            "stop": 4
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "Training annotations only, no language model training, execution timing, or quality. Canonical tokenization of the program alone (no prompt, traces, executor time or templates), paired to full GSM8K training explanations with annotated calculators. These labels are arithmetic-and-operand certificates, which do not establish that all problem semantics were used correctly.",
+  "schema": "Operands use q<i> for the ith question number, r<i> for a verified earlier result, and c<i> for a fixed allowed constant. The last register is the numeric answer.",
+  "allowed_constants": [
+    "0",
+    "1",
+    "2",
+    "7",
+    "12",
+    "24",
+    "60",
+    "100",
+    "365"
+  ],
+  "upstream_revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "total_training_examples": 7473,
+  "all_original_explanation_tokens": 924919,
+  "source_token_counts_include_annotations": true,
+  "results": {
+    "question_operands_only": {
+      "outcomes": {
+        "invalid or ungrounded calculation": 4611,
+        "success": 2418,
+        "missing question number or annotation": 230,
+        "final annotated result differs from gold": 167,
+        "unusable annotated target": 43,
+        "no supported linked calculation": 4
+      },
+      "n": 2418,
+      "coverage": 0.3235648334002409,
+      "eligible_original_tokens": 272860,
+      "eligible_program_tokens": 47490,
+      "median_program_tokens": 17.0,
+      "eligible_only_token_ratio": 5.745630659086124,
+      "all_train_token_ratio_if_original_fallback": 1.3221647089767836
+    },
+    "with_fixed_constants": {
+      "outcomes": {
+        "success": 4069,
+        "invalid or ungrounded calculation": 2860,
+        "missing question number or annotation": 230,
+        "final annotated result differs from gold": 239,
+        "unusable annotated target": 50,
+        "no supported linked calculation": 25
+      },
+      "n": 4069,
+      "coverage": 0.5444935099692225,
+      "eligible_original_tokens": 478991,
+      "eligible_program_tokens": 83284,
+      "median_program_tokens": 18,
+      "eligible_only_token_ratio": 5.751296767686471,
+      "all_train_token_ratio_if_original_fallback": 1.7477286985177962
+    }
+  }
+}

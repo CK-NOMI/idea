@@ -1,0 +1,442 @@
+{
+  "scope": "Frozen model local serial generation plus actual scorer. No new optimization/training, WAN, or same-target production sampling claim.",
+  "input_sha256": {
+    "cohort": "c841a7d2982d2902aff2f657bef44409456c6d78178f61dee9a5594b191e3093",
+    "ar": "99074b8c6cc0a1110630bde35a1a3518016122372a69270deed8bc3d4c20777f",
+    "mtp1": "c75402b80932329678805611dcf4795a27e8483e95607fbb6be4866d1855174f"
+  },
+  "summary": {
+    "ar/brief": {
+      "wall_s": 23.86278808861971,
+      "generate_s": 23.85487597808242,
+      "cpu_score_s": 0.007912110537290573,
+      "group_median_s": 0.8570724483579397,
+      "group_p95_s": 0.9644640944898129,
+      "tokens": 16600,
+      "accuracy": 0.203125,
+      "correct": 26,
+      "answers": 128,
+      "mixed_reward_groups": 15,
+      "parseable": 87,
+      "actual_operator_expressions": 0,
+      "correct_actual_operator_expressions": 0,
+      "cap": 16,
+      "per_client": {
+        "0": {
+          "accuracy": 0.15625,
+          "seconds": 5.284643217921257
+        },
+        "1": {
+          "accuracy": 0.21875,
+          "seconds": 5.698468711227179
+        },
+        "2": {
+          "accuracy": 0.21875,
+          "seconds": 6.632719956338406
+        },
+        "3": {
+          "accuracy": 0.21875,
+          "seconds": 6.246956203132868
+        }
+      },
+      "worst_client_accuracy": 0.15625,
+      "native_spec_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "ar/number": {
+      "wall_s": 3.9815298095345497,
+      "generate_s": 3.97943115234375,
+      "cpu_score_s": 0.002098657190799713,
+      "group_median_s": 0.10913441330194473,
+      "group_p95_s": 0.2384142056107521,
+      "tokens": 627,
+      "accuracy": 0.0078125,
+      "correct": 1,
+      "answers": 128,
+      "mixed_reward_groups": 1,
+      "parseable": 120,
+      "actual_operator_expressions": 0,
+      "correct_actual_operator_expressions": 0,
+      "cap": 0,
+      "per_client": {
+        "0": {
+          "accuracy": 0.0,
+          "seconds": 1.0267460905015469
+        },
+        "1": {
+          "accuracy": 0.0,
+          "seconds": 0.9018535800278187
+        },
+        "2": {
+          "accuracy": 0.0,
+          "seconds": 1.162892423570156
+        },
+        "3": {
+          "accuracy": 0.03125,
+          "seconds": 0.8900377154350281
+        }
+      },
+      "worst_client_accuracy": 0.0,
+      "native_spec_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "ar/expression": {
+      "wall_s": 6.8971166126430035,
+      "generate_s": 6.886612616479397,
+      "cpu_score_s": 0.010503996163606644,
+      "group_median_s": 0.18520690873265266,
+      "group_p95_s": 0.47220056504011154,
+      "tokens": 2769,
+      "accuracy": 0.015625,
+      "correct": 2,
+      "answers": 128,
+      "mixed_reward_groups": 2,
+      "parseable": 63,
+      "actual_operator_expressions": 59,
+      "correct_actual_operator_expressions": 2,
+      "cap": 1,
+      "per_client": {
+        "0": {
+          "accuracy": 0.0,
+          "seconds": 1.8896344415843487
+        },
+        "1": {
+          "accuracy": 0.03125,
+          "seconds": 1.340828012675047
+        },
+        "2": {
+          "accuracy": 0.03125,
+          "seconds": 1.8973358049988747
+        },
+        "3": {
+          "accuracy": 0.0,
+          "seconds": 1.7693183533847332
+        }
+      },
+      "worst_client_accuracy": 0.0,
+      "native_spec_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mtp1/brief": {
+      "wall_s": 31.07691117376089,
+      "generate_s": 31.067571491003036,
+      "cpu_score_s": 0.009339682757854462,
+      "group_median_s": 1.0562984514981508,
+      "group_p95_s": 1.2600283697247505,
+      "tokens": 17288,
+      "accuracy": 0.21875,
+      "correct": 28,
+      "answers": 128,
+      "mixed_reward_groups": 17,
+      "parseable": 93,
+      "actual_operator_expressions": 0,
+      "correct_actual_operator_expressions": 0,
+      "cap": 25,
+      "per_client": {
+        "0": {
+          "accuracy": 0.28125,
+          "seconds": 6.876095425337553
+        },
+        "1": {
+          "accuracy": 0.25,
+          "seconds": 7.151869490742683
+        },
+        "2": {
+          "accuracy": 0.28125,
+          "seconds": 8.598995987325907
+        },
+        "3": {
+          "accuracy": 0.0625,
+          "seconds": 8.449950270354748
+        }
+      },
+      "worst_client_accuracy": 0.0625,
+      "native_spec_counts": [
+        10068,
+        10068,
+        7155
+      ]
+    },
+    "mtp1/number": {
+      "wall_s": 4.722853787243366,
+      "generate_s": 4.72000727057457,
+      "cpu_score_s": 0.0028465166687965393,
+      "group_median_s": 0.14294991828501225,
+      "group_p95_s": 0.23232023045420647,
+      "tokens": 564,
+      "accuracy": 0.0078125,
+      "correct": 1,
+      "answers": 128,
+      "mixed_reward_groups": 1,
+      "parseable": 123,
+      "actual_operator_expressions": 0,
+      "correct_actual_operator_expressions": 0,
+      "cap": 0,
+      "per_client": {
+        "0": {
+          "accuracy": 0.03125,
+          "seconds": 1.3666568771004677
+        },
+        "1": {
+          "accuracy": 0.0,
+          "seconds": 1.177691400051117
+        },
+        "2": {
+          "accuracy": 0.0,
+          "seconds": 1.075282245874405
+        },
+        "3": {
+          "accuracy": 0.0,
+          "seconds": 1.1032232642173767
+        }
+      },
+      "worst_client_accuracy": 0.0,
+      "native_spec_counts": [
+        328,
+        328,
+        181
+      ]
+    },
+    "mtp1/expression": {
+      "wall_s": 8.09725671261549,
+      "generate_s": 8.084001746028662,
+      "cpu_score_s": 0.013254966586828232,
+      "group_median_s": 0.23058202117681503,
+      "group_p95_s": 0.4552200362086296,
+      "tokens": 2590,
+      "accuracy": 0.0078125,
+      "correct": 1,
+      "answers": 128,
+      "mixed_reward_groups": 1,
+      "parseable": 61,
+      "actual_operator_expressions": 53,
+      "correct_actual_operator_expressions": 1,
+      "cap": 0,
+      "per_client": {
+        "0": {
+          "accuracy": 0.0,
+          "seconds": 2.0528906546533108
+        },
+        "1": {
+          "accuracy": 0.03125,
+          "seconds": 1.7112607769668102
+        },
+        "2": {
+          "accuracy": 0.0,
+          "seconds": 2.1820758506655693
+        },
+        "3": {
+          "accuracy": 0.0,
+          "seconds": 2.1510294303297997
+        }
+      },
+      "worst_client_accuracy": 0.0,
+      "native_spec_counts": [
+        1622,
+        1622,
+        883
+      ]
+    }
+  },
+  "contrast": {
+    "ar/expression_vs_ar/brief": {
+      "speedup": 3.4598208829581307,
+      "quality_delta": -0.1875,
+      "percentile95": [
+        [
+          2.8385618704506896,
+          4.133297637372762
+        ],
+        [
+          -0.265625,
+          -0.1171875
+        ]
+      ],
+      "scope": "Within-client question bootstrap, same snapshots and one repeat. Does not establish equal-quality training."
+    },
+    "ar/expression_vs_mtp1/brief": {
+      "speedup": 4.505783056762337,
+      "quality_delta": -0.203125,
+      "percentile95": [
+        [
+          3.6543702580583717,
+          5.477539115981516
+        ],
+        [
+          -0.2890625,
+          -0.125
+        ]
+      ],
+      "scope": "Within-client question bootstrap, same snapshots and one repeat. Does not establish equal-quality training."
+    },
+    "ar/expression_vs_ar/number": {
+      "speedup": 0.5772745384986048,
+      "quality_delta": 0.0078125,
+      "percentile95": [
+        [
+          0.4857590894991018,
+          0.677796152370221
+        ],
+        [
+          -0.015625,
+          0.03125
+        ]
+      ],
+      "scope": "Within-client question bootstrap, same snapshots and one repeat. Does not establish equal-quality training."
+    },
+    "ar/expression_vs_mtp1/number": {
+      "speedup": 0.6847577114450947,
+      "quality_delta": 0.0078125,
+      "percentile95": [
+        [
+          0.5928388206657067,
+          0.7998285811849124
+        ],
+        [
+          -0.015625,
+          0.03125
+        ]
+      ],
+      "scope": "Within-client question bootstrap, same snapshots and one repeat. Does not establish equal-quality training."
+    },
+    "mtp1/expression_vs_ar/brief": {
+      "speedup": 2.947021310494157,
+      "quality_delta": -0.1953125,
+      "percentile95": [
+        [
+          2.5349373748826967,
+          3.380631854157362
+        ],
+        [
+          -0.2734375,
+          -0.1171875
+        ]
+      ],
+      "scope": "Within-client question bootstrap, same snapshots and one repeat. Does not establish equal-quality training."
+    },
+    "mtp1/expression_vs_mtp1/brief": {
+      "speedup": 3.8379555294749643,
+      "quality_delta": -0.2109375,
+      "percentile95": [
+        [
+          3.282240030504493,
+          4.456735803759748
+        ],
+        [
+          -0.2890625,
+          -0.1328125
+        ]
+      ],
+      "scope": "Within-client question bootstrap, same snapshots and one repeat. Does not establish equal-quality training."
+    },
+    "mtp1/expression_vs_ar/number": {
+      "speedup": 0.49171342231639315,
+      "quality_delta": 0.0,
+      "percentile95": [
+        [
+          0.40896431818144546,
+          0.5831697399289164
+        ],
+        [
+          -0.015625,
+          0.0234375
+        ]
+      ],
+      "scope": "Within-client question bootstrap, same snapshots and one repeat. Does not establish equal-quality training."
+    },
+    "mtp1/expression_vs_mtp1/number": {
+      "speedup": 0.583265907808651,
+      "quality_delta": 0.0,
+      "percentile95": [
+        [
+          0.5061990946117259,
+          0.6762693441922252
+        ],
+        [
+          -0.0234375,
+          0.0234375
+        ]
+      ],
+      "scope": "Within-client question bootstrap, same snapshots and one repeat. Does not establish equal-quality training."
+    }
+  },
+  "free_hindsight_by_question_at_least_same_number_of_correct_members": {
+    "ar/brief": {
+      "cost_s": 12.553332593291998,
+      "ratio": 1.9009125992066072,
+      "choice_counts": {
+        "ar/brief": 12,
+        "ar/number": 14,
+        "mtp1/expression": 1,
+        "mtp1/number": 3,
+        "mtp1/brief": 2
+      },
+      "observed_quality": 0.2265625
+    },
+    "ar/number": {
+      "cost_s": 3.529174327850342,
+      "ratio": 1.128176009361301,
+      "choice_counts": {
+        "ar/number": 26,
+        "mtp1/expression": 1,
+        "mtp1/number": 3,
+        "ar/expression": 2
+      },
+      "observed_quality": 0.0078125
+    },
+    "ar/expression": {
+      "cost_s": 3.620600964874029,
+      "ratio": 1.9049645844865906,
+      "choice_counts": {
+        "ar/number": 23,
+        "mtp1/expression": 1,
+        "ar/expression": 4,
+        "mtp1/number": 4
+      },
+      "observed_quality": 0.015625
+    },
+    "mtp1/brief": {
+      "cost_s": 14.590647365897894,
+      "ratio": 2.1299199682116674,
+      "choice_counts": {
+        "ar/brief": 5,
+        "ar/number": 15,
+        "mtp1/brief": 10,
+        "mtp1/number": 2
+      },
+      "observed_quality": 0.2421875
+    },
+    "mtp1/number": {
+      "cost_s": 3.528392679989338,
+      "ratio": 1.3385283939704913,
+      "choice_counts": {
+        "ar/number": 24,
+        "mtp1/expression": 1,
+        "mtp1/number": 5,
+        "ar/expression": 2
+      },
+      "observed_quality": 0.0078125
+    },
+    "mtp1/expression": {
+      "cost_s": 3.589677542448044,
+      "ratio": 2.255705872425918,
+      "choice_counts": {
+        "ar/number": 24,
+        "mtp1/expression": 1,
+        "mtp1/number": 4,
+        "ar/expression": 3
+      },
+      "observed_quality": 0.0078125
+    }
+  },
+  "hindsight_scope": "Oracle after observing gold scores can change task format and engine per question at no cost. Not an online controller or an end-to-end ceiling across architectures."
+}

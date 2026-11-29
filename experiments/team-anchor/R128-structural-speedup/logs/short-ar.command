@@ -1,0 +1,1 @@
+../hfl-math-pilot-01/vllm-env/bin/python -u -B code/action_screen.py --model ../hfl-math-pilot-01/models/qwen --archive ../hfl-math-pilot-01/results/training/snapshots.pt --data data/action-cohort.jsonl --engine ar --out results/short-ar 

@@ -1,0 +1,16 @@
+{
+  "scope": "Canonical training-label tokens only, calculator annotations removed from reference text. Gold was used to validate training labels, never to supply test operands. Excludes question-format overhead, model prediction, rollout, training compute, real tools and networking. Roundtrip ensures numeric arithmetic and operand types, not proof of semantic correctness of natural-language translation.",
+  "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "train_count": 7473,
+  "ledger": {
+    "original_cohort_tokens": 689403,
+    "covered": 4848,
+    "original_covered_tokens": 420355,
+    "infix_record_tokens": 100024,
+    "bytecode_record_tokens": 40366,
+    "uncovered_initial": 2625
+  },
+  "all_corpus_tokens_with_unchanged_text_fallback": 309414,
+  "corpus_label_token_ratio": 2.228092458647637,
+  "eligible_explanation_vs_bytecode_token_ratio": 10.413590645592826
+}

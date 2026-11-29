@@ -1,0 +1,925 @@
+{
+  "scope": "Pure counterfactual upper bound for deletion only, conditional on this frozen, actually sampled workload. No online label predictor, conditional sampler, equality of training trajectories under removal, statistical generalization or 2x against a contemporary SOTA training method established.",
+  "objective_contract": "For exactly the recorded binary, group-relative centered reward-only update, a homogeneous reward vector has zero policy gradient. Does not infer zero optimizer state change in implementations with per-step Adam momentum, weight decay, KL, entropy, clipping mixed with regularizers, dynamic renormalization, or fewer valid groups. A dropped group must preserve estimator weighting, optimizer/scheduler/collective state and sample independence.",
+  "oracle_contract": "Full future rewards are free and known before generation; zero-advantage group rollout and associated measured serial group work become zero while retaining actual sampled informative groups and fixed aggregation. No paired actual end-to-end same-accuracy replacement, network capacity or deployment RAM measured.",
+  "input_hashes": {
+    "r125_train_summary": {
+      "path": "results/training/train_summary.json",
+      "sha256": "c28abfd3c41d6d3e7601ae66c9cd03cb6f59c42451ea7db7637d39c5abb5562f"
+    },
+    "r125_generate": {
+      "path": "results/training/train_rollouts.jsonl",
+      "sha256": "2824376ecb8c99088e8d20e4e1c4f8f208f69245fa94861d2073195692fff7ae"
+    },
+    "r125_main_rows": {
+      "path": "results/training/client_updates.jsonl",
+      "sha256": "8e7a8668a5d78ce781029f695d885b4540ca078718e0bfc6c6f01cf56942b2df"
+    },
+    "r125_flat_generate": {
+      "path": "results/training/ordinary_flat_rollouts.jsonl",
+      "sha256": "326b9880f56311d169434b54f0267b619b06451f5db6e91b6acac94454da8cff"
+    },
+    "r125_flat_rows": {
+      "path": "results/training/ordinary_flat_updates.jsonl",
+      "sha256": "ed91a3ab57e548af93a587a7705083746d14b3e86128dee74438165536f82cc1"
+    },
+    "r125_continuation": {
+      "path": "results/continued/ar-replay/continuation.json",
+      "sha256": "9288e3504b1026abc3e358e6445f3e0b048857f72fc52b4bd89d4727fb477197"
+    },
+    "r126_summary": {
+      "path": "results/sync/summary.json",
+      "sha256": "6f9f792a4e8f0938923670fbd6fec2802f4f6d5d604c25b9c6d13f9e563374d0"
+    },
+    "r126_rollouts": {
+      "path": "results/sync/rollouts.jsonl",
+      "sha256": "b6739067b8fc07429220839ca05c37cce08a57468a3d088dfff1865a0ce95b08"
+    },
+    "r126_groups": {
+      "path": "results/sync/groups.jsonl",
+      "sha256": "e264456a07c11807c46806f8e6c812c064aa68b7013f4af2a54d0cd64272ac27"
+    },
+    "r127_cohort": {
+      "path": "data/test.jsonl",
+      "sha256": "c538cb0db3318c8988472d8d302299435b8e543b631d9277409218d686bfef1f"
+    },
+    "r127_ar": {
+      "path": "results/ar/groups.jsonl",
+      "sha256": "2f7b05b12a16d596b59f2e517dcebcd3c1953d5a54aa67d04e34405277aca140"
+    },
+    "r127_mtp1": {
+      "path": "results/mtp1/groups.jsonl",
+      "sha256": "61824ea3c0f511a0322e944c9b6f8aab495563c2af49d2cb92067f6e28f6c89a"
+    }
+  },
+  "r125_main_train": {
+    "groups": 8,
+    "prompt_ids_with_zero_group": [
+      "train-4752",
+      "train-638",
+      "train-3365",
+      "train-1865",
+      "train-1554"
+    ],
+    "groups_by_correct_count": {
+      "0": 5,
+      "1": 2,
+      "3": 1
+    },
+    "zero_advantage_groups": 5,
+    "mixed_groups": 3,
+    "decoded_tokens": 3981,
+    "zero_group_decoded_tokens": 2469,
+    "observed_non_length_terminations": 17,
+    "zero_group_non_length_terminations": 9,
+    "serial_generation_oracle": {
+      "baseline_seconds": 57.95206944271922,
+      "free_skip_seconds": 36.68436639010906,
+      "remaining_seconds": 21.26770305261016,
+      "fraction_removed": 0.6330121899506711,
+      "speedup": 2.72488614775947,
+      "overhead_margin_seconds_at_2x": 7.708331668749452,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+    },
+    "serial_whole_groups_oracle": {
+      "baseline_seconds": 60.87977588549256,
+      "free_skip_seconds": 36.705834213644266,
+      "remaining_seconds": 24.173941671848297,
+      "fraction_removed": 0.6029232808393294,
+      "speedup": 2.518405012798966,
+      "overhead_margin_seconds_at_2x": 6.2659462708979845,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+    },
+    "phase_ledger": {
+      "generation": {
+        "all_seconds": 57.95206944271922,
+        "zero_advantage_group_seconds": 36.68436639010906
+      },
+      "reward": {
+        "all_seconds": 0.007931753993034363,
+        "zero_advantage_group_seconds": 0.004785601049661636
+      },
+      "forward_replay": {
+        "all_seconds": 2.712144434452057,
+        "zero_advantage_group_seconds": 0.0
+      },
+      "backward": {
+        "all_seconds": 0.051877208054065704,
+        "zero_advantage_group_seconds": 0.0
+      },
+      "optimizer": {
+        "all_seconds": 0.08423512801527977,
+        "zero_advantage_group_seconds": 0.0
+      },
+      "group_elapsed": {
+        "all_seconds": 60.87977588549256,
+        "zero_advantage_group_seconds": 36.705834213644266
+      }
+    },
+    "counterfactual_four_client_wave_barrier": {
+      "baseline_seconds": 17.76208569481969,
+      "free_skip_seconds": 0.0,
+      "remaining_seconds": 17.76208569481969,
+      "fraction_removed": 0.0,
+      "speedup": 1.0,
+      "overhead_margin_seconds_at_2x": -8.881042847409844,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.5,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+      "wave_baseline_seconds": [
+        8.857111152261496,
+        8.904974542558193
+      ],
+      "wave_remaining_seconds": [
+        8.857111152261496,
+        8.904974542558193
+      ],
+      "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+    },
+    "group_p95_before_s": 8.88822235595435,
+    "group_p95_same_scheduled_slots_skip_zeros_s": 8.88822235595435,
+    "group_p95_retained_mixed_only_s": 8.900188203528524,
+    "max_group_seconds_before": 8.904974542558193,
+    "max_group_seconds_retained": 8.904974542558193,
+    "eval_accuracy_note": "Observed original samples only. Removed rollouts cannot be used for evaluation.",
+    "train_cycle_keep_unattributed_seconds": {
+      "baseline_seconds": 60.89624395221472,
+      "free_skip_seconds": 36.705834213644266,
+      "remaining_seconds": 24.19040973857045,
+      "fraction_removed": 0.602760233331424,
+      "speedup": 2.517371330635982,
+      "overhead_margin_seconds_at_2x": 6.257712237536907,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+    },
+    "train_cycle_generation_and_grading_only": {
+      "baseline_seconds": 60.89624395221472,
+      "free_skip_seconds": 36.689151991158724,
+      "remaining_seconds": 24.207091961055994,
+      "fraction_removed": 0.6024862883160528,
+      "speedup": 2.515636494056522,
+      "overhead_margin_seconds_at_2x": 6.241030015051365,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+    },
+    "unattributed_cycle_seconds": 0.016468066722154617,
+    "compound_zero_group_and_free_exact_forward_replay_oracle": {
+      "conditional_serial_cycle": {
+        "baseline_seconds": 60.89624395221472,
+        "free_skip_seconds": 39.41797864809632,
+        "remaining_seconds": 21.478265304118395,
+        "fraction_removed": 0.6472973715591984,
+        "speedup": 2.8352496391101956,
+        "overhead_margin_seconds_at_2x": 8.969856671988964,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "counterfactual_four_client_wave_barrier": {
+        "baseline_seconds": 17.76208569481969,
+        "free_skip_seconds": 1.8737865649163723,
+        "remaining_seconds": 15.888299129903316,
+        "fraction_removed": 0.10549361134221202,
+        "speedup": 1.117935000442541,
+        "overhead_margin_seconds_at_2x": -7.007256282493472,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.4410324997787295,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+        "wave_baseline_seconds": [
+          8.857111152261496,
+          8.904974542558193
+        ],
+        "wave_remaining_seconds": [
+          7.8903149999678135,
+          7.997984129935503
+        ],
+        "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+      },
+      "extra_seconds_removed_from_retained_mixed_groups": 2.712144434452057,
+      "scope": "Also delete every retained group's teacher-forced forward replay at no memory/correctness cost. Backward remains. This optimization was not implemented or timed."
+    }
+  },
+  "r125_same_workload_ordinary_flat_proxy": {
+    "groups": 8,
+    "prompt_ids_with_zero_group": [
+      "train-4752",
+      "train-638",
+      "train-3365",
+      "train-1865",
+      "train-1554"
+    ],
+    "groups_by_correct_count": {
+      "0": 5,
+      "1": 2,
+      "3": 1
+    },
+    "zero_advantage_groups": 5,
+    "mixed_groups": 3,
+    "decoded_tokens": 3981,
+    "zero_group_decoded_tokens": 2469,
+    "observed_non_length_terminations": 17,
+    "zero_group_non_length_terminations": 9,
+    "serial_generation_oracle": {
+      "baseline_seconds": 57.867292560637,
+      "free_skip_seconds": 37.036204274743795,
+      "remaining_seconds": 20.831088285893202,
+      "fraction_removed": 0.6400196490260007,
+      "speedup": 2.7779293989082983,
+      "overhead_margin_seconds_at_2x": 8.102557994425297,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+    },
+    "serial_whole_groups_oracle": {
+      "baseline_seconds": 60.81168166175485,
+      "free_skip_seconds": 37.05511600524187,
+      "remaining_seconds": 23.756565656512976,
+      "fraction_removed": 0.6093420703500501,
+      "speedup": 2.5597842104371273,
+      "overhead_margin_seconds_at_2x": 6.649275174364448,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+    },
+    "phase_ledger": {
+      "generation": {
+        "all_seconds": 57.867292560637,
+        "zero_advantage_group_seconds": 37.036204274743795
+      },
+      "reward": {
+        "all_seconds": 0.007830977439880371,
+        "zero_advantage_group_seconds": 0.004793316125869751
+      },
+      "forward_replay": {
+        "all_seconds": 2.731125194579363,
+        "zero_advantage_group_seconds": 0.0
+      },
+      "backward": {
+        "all_seconds": 0.05215606465935707,
+        "zero_advantage_group_seconds": 0.0
+      },
+      "optimizer": {
+        "all_seconds": 0.0843900665640831,
+        "zero_advantage_group_seconds": 0.0
+      },
+      "group_elapsed": {
+        "all_seconds": 60.81168166175485,
+        "zero_advantage_group_seconds": 37.05511600524187
+      }
+    },
+    "counterfactual_four_client_wave_barrier": {
+      "baseline_seconds": 17.344709679484367,
+      "free_skip_seconds": 0.0,
+      "remaining_seconds": 17.344709679484367,
+      "fraction_removed": 0.0,
+      "speedup": 1.0,
+      "overhead_margin_seconds_at_2x": -8.672354839742184,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.5,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+      "wave_baseline_seconds": [
+        8.857111152261496,
+        8.487598527222872
+      ],
+      "wave_remaining_seconds": [
+        8.857111152261496,
+        8.487598527222872
+      ],
+      "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+    },
+    "group_p95_before_s": 8.727781733497977,
+    "group_p95_same_scheduled_slots_skip_zeros_s": 8.727781733497977,
+    "group_p95_retained_mixed_only_s": 8.820159889757633,
+    "max_group_seconds_before": 8.857111152261496,
+    "max_group_seconds_retained": 8.857111152261496,
+    "eval_accuracy_note": "Observed original samples only. Removed rollouts cannot be used for evaluation.",
+    "train_cycle_keep_unattributed_seconds": {
+      "baseline_seconds": 60.81265652924776,
+      "free_skip_seconds": 37.05511600524187,
+      "remaining_seconds": 23.75754052400589,
+      "fraction_removed": 0.6093323021897632,
+      "speedup": 2.559720206214082,
+      "overhead_margin_seconds_at_2x": 6.6487877406179905,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+    },
+    "train_cycle_generation_and_grading_only": {
+      "baseline_seconds": 60.81265652924776,
+      "free_skip_seconds": 37.040997590869665,
+      "remaining_seconds": 23.771658938378096,
+      "fraction_removed": 0.6091001397555269,
+      "speedup": 2.558199942498288,
+      "overhead_margin_seconds_at_2x": 6.634669326245785,
+      "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+      "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+    },
+    "unattributed_cycle_seconds": 0.0009748674929141998,
+    "compound_zero_group_and_free_exact_forward_replay_oracle": {
+      "conditional_serial_cycle": {
+        "baseline_seconds": 60.81265652924776,
+        "free_skip_seconds": 39.786241199821234,
+        "remaining_seconds": 21.026415329426527,
+        "fraction_removed": 0.6542427756084969,
+        "speedup": 2.892202763832039,
+        "overhead_margin_seconds_at_2x": 9.379912935197353,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "counterfactual_four_client_wave_barrier": {
+        "baseline_seconds": 17.344709679484367,
+        "free_skip_seconds": 1.8927673250436783,
+        "remaining_seconds": 15.451942354440689,
+        "fraction_removed": 0.10912649217083624,
+        "speedup": 1.1224938122099402,
+        "overhead_margin_seconds_at_2x": -6.779587514698505,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.4387530938950299,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+        "wave_baseline_seconds": [
+          8.857111152261496,
+          8.487598527222872
+        ],
+        "wave_remaining_seconds": [
+          7.8903149999678135,
+          7.561627354472876
+        ],
+        "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+      },
+      "extra_seconds_removed_from_retained_mixed_groups": 2.731125194579363,
+      "scope": "Also delete every retained group's teacher-forced forward replay at no memory/correctness cost. Backward remains. This optimization was not implemented or timed."
+    }
+  },
+  "r125_new_continuation": {
+    "new_groups": 4,
+    "mixed_groups": 0,
+    "raw_rollout_seconds": 4.183042619377375,
+    "actual_parameter_delta_l2": 0.0,
+    "excluded_from_speedup_reason": "No mixed group or nonzero training update; deleting the entire continuation cannot establish faster task-quality improvements."
+  },
+  "r126_two_branches_train": {
+    "early": {
+      "groups": 8,
+      "prompt_ids_with_zero_group": [
+        "train-5164",
+        "train-1597",
+        "train-5349",
+        "train-5333"
+      ],
+      "groups_by_correct_count": {
+        "0": 4,
+        "1": 1,
+        "2": 3
+      },
+      "zero_advantage_groups": 4,
+      "mixed_groups": 4,
+      "decoded_tokens": 3556,
+      "zero_group_decoded_tokens": 1619,
+      "observed_non_length_terminations": 31,
+      "zero_group_non_length_terminations": 16,
+      "serial_generation_oracle": {
+        "baseline_seconds": 69.36861973255873,
+        "free_skip_seconds": 32.996152345091105,
+        "remaining_seconds": 36.37246738746762,
+        "fraction_removed": 0.47566395976023856,
+        "speedup": 1.907173879450921,
+        "overhead_margin_seconds_at_2x": -1.6881575211882591,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.04641306027453956,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "serial_whole_groups_oracle": {
+        "baseline_seconds": 73.1869336143136,
+        "free_skip_seconds": 33.008894361555576,
+        "remaining_seconds": 40.178039252758026,
+        "fraction_removed": 0.45102168831814304,
+        "speedup": 1.8215655859634732,
+        "overhead_margin_seconds_at_2x": -3.584572445601225,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.08921720701826338,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "phase_ledger": {
+        "generation": {
+          "all_seconds": 69.36861973255873,
+          "zero_advantage_group_seconds": 32.996152345091105
+        },
+        "reward": {
+          "all_seconds": 0.00722900778055191,
+          "zero_advantage_group_seconds": 0.0033204257488250732
+        },
+        "forward_replay": {
+          "all_seconds": 3.635703667998314,
+          "zero_advantage_group_seconds": 0.0
+        },
+        "backward": {
+          "all_seconds": 0.06992536783218384,
+          "zero_advantage_group_seconds": 0.0
+        },
+        "optimizer": {
+          "all_seconds": 0.08174281939864159,
+          "zero_advantage_group_seconds": 0.0
+        },
+        "group_elapsed": {
+          "all_seconds": 73.1869336143136,
+          "zero_advantage_group_seconds": 33.008894361555576
+        }
+      },
+      "counterfactual_four_client_wave_barrier": {
+        "baseline_seconds": 24.5831346064806,
+        "free_skip_seconds": 1.3957659527659416,
+        "remaining_seconds": 23.187368653714657,
+        "fraction_removed": 0.05677737908972724,
+        "speedup": 1.0601950990477023,
+        "overhead_margin_seconds_at_2x": -10.895801350474358,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.46990245047614887,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+        "wave_baseline_seconds": [
+          13.176816541701555,
+          11.406318064779043
+        ],
+        "wave_remaining_seconds": [
+          13.176816541701555,
+          10.010552112013102
+        ],
+        "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+      },
+      "group_p95_before_s": 12.557142074778675,
+      "group_p95_same_scheduled_slots_skip_zeros_s": 12.25299331769347,
+      "group_p95_retained_mixed_only_s": 12.780892302840947,
+      "max_group_seconds_before": 13.176816541701555,
+      "max_group_seconds_retained": 13.176816541701555,
+      "eval_accuracy_note": "Observed original samples only. Removed rollouts cannot be used for evaluation.",
+      "train_cycle_keep_unattributed_seconds": {
+        "baseline_seconds": 73.18750131875277,
+        "free_skip_seconds": 33.008894361555576,
+        "remaining_seconds": 40.17860695719719,
+        "fraction_removed": 0.4510181898107476,
+        "speedup": 1.8215539776359195,
+        "overhead_margin_seconds_at_2x": -3.5848562978208065,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.08922301118204029,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "train_cycle_generation_and_grading_only": {
+        "baseline_seconds": 73.18750131875277,
+        "free_skip_seconds": 32.99947277083993,
+        "remaining_seconds": 40.188028547912836,
+        "fraction_removed": 0.4508894575744247,
+        "speedup": 1.821126936632321,
+        "overhead_margin_seconds_at_2x": -3.5942778885364532,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.08943653168383951,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "unattributed_cycle_seconds": 0.000567704439163208,
+      "compound_zero_group_and_free_exact_forward_replay_oracle": {
+        "conditional_serial_cycle": {
+          "baseline_seconds": 73.18750131875277,
+          "free_skip_seconds": 36.64459802955389,
+          "remaining_seconds": 36.542903289198875,
+          "fraction_removed": 0.500694754831922,
+          "speedup": 2.0027828861749217,
+          "overhead_margin_seconds_at_2x": 0.0508473701775074,
+          "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+          "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+        },
+        "counterfactual_four_client_wave_barrier": {
+          "baseline_seconds": 24.5831346064806,
+          "free_skip_seconds": 3.2676810175180435,
+          "remaining_seconds": 21.315453588962555,
+          "fraction_removed": 0.13292369219084935,
+          "speedup": 1.153301031286057,
+          "overhead_margin_seconds_at_2x": -9.023886285722256,
+          "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.4233494843569715,
+          "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+          "wave_baseline_seconds": [
+            13.176816541701555,
+            11.406318064779043
+          ],
+          "wave_remaining_seconds": [
+            12.207537300884724,
+            9.107916288077831
+          ],
+          "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+        },
+        "extra_seconds_removed_from_retained_mixed_groups": 3.635703667998314,
+        "scope": "Also delete every retained group's teacher-forced forward replay at no memory/correctness cost. Backward remains. This optimization was not implemented or timed."
+      }
+    },
+    "late": {
+      "groups": 8,
+      "prompt_ids_with_zero_group": [
+        "train-5164",
+        "train-1597",
+        "train-5349",
+        "train-5333"
+      ],
+      "groups_by_correct_count": {
+        "0": 4,
+        "1": 1,
+        "2": 3
+      },
+      "zero_advantage_groups": 4,
+      "mixed_groups": 4,
+      "decoded_tokens": 3559,
+      "zero_group_decoded_tokens": 1619,
+      "observed_non_length_terminations": 31,
+      "zero_group_non_length_terminations": 16,
+      "serial_generation_oracle": {
+        "baseline_seconds": 69.76996959000826,
+        "free_skip_seconds": 32.96987983956933,
+        "remaining_seconds": 36.80008975043893,
+        "fraction_removed": 0.47255115679871157,
+        "speedup": 1.8959184627851644,
+        "overhead_margin_seconds_at_2x": -1.9151049554347992,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.052040768607417784,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "serial_whole_groups_oracle": {
+        "baseline_seconds": 73.56286891177297,
+        "free_skip_seconds": 32.99271489307284,
+        "remaining_seconds": 40.57015401870012,
+        "fraction_removed": 0.44849684876540624,
+        "speedup": 1.8132262667246817,
+        "overhead_margin_seconds_at_2x": -3.7887195628136396,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.09338686663765915,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "phase_ledger": {
+        "generation": {
+          "all_seconds": 69.76996959000826,
+          "zero_advantage_group_seconds": 32.96987983956933
+        },
+        "reward": {
+          "all_seconds": 0.00664844736456871,
+          "zero_advantage_group_seconds": 0.0031664185225963593
+        },
+        "forward_replay": {
+          "all_seconds": 3.675509139895439,
+          "zero_advantage_group_seconds": 0.0
+        },
+        "backward": {
+          "all_seconds": 0.06960533559322357,
+          "zero_advantage_group_seconds": 0.0
+        },
+        "optimizer": {
+          "all_seconds": 0.004768010228872299,
+          "zero_advantage_group_seconds": 0.0
+        },
+        "group_elapsed": {
+          "all_seconds": 73.56286891177297,
+          "zero_advantage_group_seconds": 32.99271489307284
+        }
+      },
+      "counterfactual_four_client_wave_barrier": {
+        "baseline_seconds": 25.03314247354865,
+        "free_skip_seconds": 1.2466554753482342,
+        "remaining_seconds": 23.786486998200417,
+        "fraction_removed": 0.04980019894288209,
+        "speedup": 1.0524102392859673,
+        "overhead_margin_seconds_at_2x": -11.269915761426091,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.47379488035701633,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+        "wave_baseline_seconds": [
+          13.299419455230236,
+          11.733723018318415
+        ],
+        "wave_remaining_seconds": [
+          13.299419455230236,
+          10.48706754297018
+        ],
+        "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+      },
+      "group_p95_before_s": 12.751425702311098,
+      "group_p95_same_scheduled_slots_skip_zeros_s": 12.315096285939216,
+      "group_p95_retained_mixed_only_s": 12.877566668391227,
+      "max_group_seconds_before": 13.299419455230236,
+      "max_group_seconds_retained": 13.299419455230236,
+      "eval_accuracy_note": "Observed original samples only. Removed rollouts cannot be used for evaluation.",
+      "train_cycle_keep_unattributed_seconds": {
+        "baseline_seconds": 73.5632300786674,
+        "free_skip_seconds": 32.99271489307284,
+        "remaining_seconds": 40.57051518559456,
+        "fraction_removed": 0.4484946468200341,
+        "speedup": 1.8132190272207247,
+        "overhead_margin_seconds_at_2x": -3.7889001462608576,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.09339048638963768,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "train_cycle_generation_and_grading_only": {
+        "baseline_seconds": 73.5632300786674,
+        "free_skip_seconds": 32.97304625809193,
+        "remaining_seconds": 40.590183820575476,
+        "fraction_removed": 0.44822727635574255,
+        "speedup": 1.812340402394966,
+        "overhead_margin_seconds_at_2x": -3.8085687812417746,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.09382979880251692,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "unattributed_cycle_seconds": 0.00036116689443588257,
+      "compound_zero_group_and_free_exact_forward_replay_oracle": {
+        "conditional_serial_cycle": {
+          "baseline_seconds": 73.5632300786674,
+          "free_skip_seconds": 36.66822403296828,
+          "remaining_seconds": 36.89500604569912,
+          "fraction_removed": 0.498458591252122,
+          "speedup": 1.993853314119262,
+          "overhead_margin_seconds_at_2x": -0.11339100636541843,
+          "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0030733429403689313,
+          "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+        },
+        "counterfactual_four_client_wave_barrier": {
+          "baseline_seconds": 25.03314247354865,
+          "free_skip_seconds": 3.1166513189673424,
+          "remaining_seconds": 21.91649115458131,
+          "fraction_removed": 0.12450100191218749,
+          "speedup": 1.142205761724584,
+          "overhead_margin_seconds_at_2x": -9.399919917806983,
+          "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.428897119137708,
+          "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+          "wave_baseline_seconds": [
+            13.299419455230236,
+            11.733723018318415
+          ],
+          "wave_remaining_seconds": [
+            12.328450694680214,
+            9.588040459901094
+          ],
+          "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+        },
+        "extra_seconds_removed_from_retained_mixed_groups": 3.675509139895439,
+        "scope": "Also delete every retained group's teacher-forced forward replay at no memory/correctness cost. Backward remains. This optimization was not implemented or timed."
+      }
+    }
+  },
+  "r127_frozen_checkpoint_generation_only": {
+    "ar": {
+      "groups": 48,
+      "prompt_ids_with_zero_group": [
+        "test-260",
+        "test-369",
+        "test-780",
+        "test-163",
+        "test-574",
+        "test-530",
+        "test-1197",
+        "test-442",
+        "test-607",
+        "test-1198",
+        "test-564",
+        "test-540",
+        "test-807",
+        "test-1187",
+        "test-969",
+        "test-316",
+        "test-328",
+        "test-238",
+        "test-697",
+        "test-309",
+        "test-1084",
+        "test-250",
+        "test-324",
+        "test-1315",
+        "test-68",
+        "test-1279",
+        "test-837",
+        "test-201",
+        "test-270"
+      ],
+      "groups_by_correct_count": {
+        "0": 29,
+        "1": 7,
+        "2": 9,
+        "3": 3
+      },
+      "zero_advantage_groups": 29,
+      "mixed_groups": 19,
+      "decoded_tokens": 30075,
+      "zero_group_decoded_tokens": 20691,
+      "observed_non_length_terminations": 137,
+      "zero_group_non_length_terminations": 72,
+      "serial_generation_oracle": {
+        "baseline_seconds": 39.54250029847026,
+        "free_skip_seconds": 25.664885390549898,
+        "remaining_seconds": 13.87761490792036,
+        "fraction_removed": 0.6490455888431205,
+        "speedup": 2.849372933377925,
+        "overhead_margin_seconds_at_2x": 5.893635241314769,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "serial_whole_groups_oracle": {
+        "baseline_seconds": 39.54250029847026,
+        "free_skip_seconds": 25.664885390549898,
+        "remaining_seconds": 13.87761490792036,
+        "fraction_removed": 0.6490455888431205,
+        "speedup": 2.849372933377925,
+        "overhead_margin_seconds_at_2x": 5.893635241314769,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "phase_ledger": {
+        "generation": {
+          "all_seconds": 39.54250029847026,
+          "zero_advantage_group_seconds": 25.664885390549898
+        },
+        "group_elapsed": {
+          "all_seconds": 39.54250029847026,
+          "zero_advantage_group_seconds": 25.664885390549898
+        }
+      },
+      "counterfactual_four_client_wave_barrier": {
+        "baseline_seconds": 11.534160893410444,
+        "free_skip_seconds": 2.8515502884984016,
+        "remaining_seconds": 8.682610604912043,
+        "fraction_removed": 0.2472265052352022,
+        "speedup": 1.3284208423311283,
+        "overhead_margin_seconds_at_2x": -2.9155301582068205,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.3357895788344358,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+        "wave_baseline_seconds": [
+          0.9366122782230377,
+          1.2822193019092083,
+          0.946319118142128,
+          0.9376460872590542,
+          0.930890504270792,
+          0.9167447946965694,
+          0.9452615864574909,
+          0.9391945898532867,
+          0.9405967108905315,
+          0.8823429681360722,
+          0.9316778443753719,
+          0.9446551091969013
+        ],
+        "wave_remaining_seconds": [
+          0.9070911221206188,
+          0.9164324291050434,
+          0.7651807144284248,
+          0.5897610448300838,
+          0.9252056926488876,
+          0.315078217536211,
+          0.616709977388382,
+          0.0,
+          0.8958229124546051,
+          0.8795637674629688,
+          0.9271096177399158,
+          0.9446551091969013
+        ],
+        "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+      },
+      "group_p95_before_s": 0.9450493194162846,
+      "group_p95_same_scheduled_slots_skip_zeros_s": 0.924674691259861,
+      "group_p95_retained_mixed_only_s": 0.9288641668856144,
+      "max_group_seconds_before": 1.2822193019092083,
+      "max_group_seconds_retained": 0.9446551091969013,
+      "eval_accuracy_note": "Observed original samples only. Removed rollouts cannot be used for evaluation.",
+      "terminal_only_knowledge": {
+        "baseline_seconds": 39.54250029847026,
+        "free_skip_seconds": 0.006094846874475479,
+        "remaining_seconds": 39.53640545159578,
+        "fraction_removed": 0.0001541340792431192,
+        "speedup": 1.0001541578402198,
+        "overhead_margin_seconds_at_2x": -19.765155302360654,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.49992292107989006,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "terminal_only_note": "A trigger observing only actual terminal labels cannot know zero variance until the fourth label. Endpoint-to-return overhead is an upper bound before charging the scorer; no early generation avoided.",
+      "fraction_removed_bootstrap_95_stratified_by_client": [
+        0.5290720802964167,
+        0.7657149488880232
+      ]
+    },
+    "mtp1": {
+      "groups": 48,
+      "prompt_ids_with_zero_group": [
+        "test-369",
+        "test-780",
+        "test-163",
+        "test-574",
+        "test-530",
+        "test-1197",
+        "test-442",
+        "test-607",
+        "test-1119",
+        "test-1198",
+        "test-564",
+        "test-540",
+        "test-295",
+        "test-1187",
+        "test-697",
+        "test-1163",
+        "test-1084",
+        "test-250",
+        "test-324",
+        "test-1315",
+        "test-130",
+        "test-1318",
+        "test-248",
+        "test-1279",
+        "test-837",
+        "test-201"
+      ],
+      "groups_by_correct_count": {
+        "0": 25,
+        "1": 13,
+        "2": 3,
+        "3": 6,
+        "4": 1
+      },
+      "zero_advantage_groups": 26,
+      "mixed_groups": 22,
+      "decoded_tokens": 28557,
+      "zero_group_decoded_tokens": 18230,
+      "observed_non_length_terminations": 140,
+      "zero_group_non_length_terminations": 60,
+      "serial_generation_oracle": {
+        "baseline_seconds": 45.88304292038083,
+        "free_skip_seconds": 28.29008761793375,
+        "remaining_seconds": 17.59295530244708,
+        "fraction_removed": 0.6165695607203844,
+        "speedup": 2.608034985116955,
+        "overhead_margin_seconds_at_2x": 5.348566157743335,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "serial_whole_groups_oracle": {
+        "baseline_seconds": 45.88304292038083,
+        "free_skip_seconds": 28.29008761793375,
+        "remaining_seconds": 17.59295530244708,
+        "fraction_removed": 0.6165695607203844,
+        "speedup": 2.608034985116955,
+        "overhead_margin_seconds_at_2x": 5.348566157743335,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.0,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "phase_ledger": {
+        "generation": {
+          "all_seconds": 45.88304292038083,
+          "zero_advantage_group_seconds": 28.29008761793375
+        },
+        "group_elapsed": {
+          "all_seconds": 45.88304292038083,
+          "zero_advantage_group_seconds": 28.29008761793375
+        }
+      },
+      "counterfactual_four_client_wave_barrier": {
+        "baseline_seconds": 14.7099414691329,
+        "free_skip_seconds": 4.733036283403635,
+        "remaining_seconds": 9.976905185729265,
+        "fraction_removed": 0.3217576557551477,
+        "speedup": 1.4743992445847496,
+        "overhead_margin_seconds_at_2x": -2.621934451162815,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.26280037770762515,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost.",
+        "wave_baseline_seconds": [
+          1.1795865930616856,
+          1.8232155032455921,
+          1.1665571182966232,
+          1.1653021425008774,
+          1.19167023524642,
+          1.2501171566545963,
+          1.187491800636053,
+          1.2230410054326057,
+          1.0934345610439777,
+          1.2703648321330547,
+          1.2050129547715187,
+          0.9541475661098957
+        ],
+        "wave_remaining_seconds": [
+          1.061372060328722,
+          1.0040638595819473,
+          0.568480484187603,
+          0.7362778782844543,
+          1.19167023524642,
+          1.2501171566545963,
+          0.4508599452674389,
+          0.7450146228075027,
+          0.9702509790658951,
+          0.0,
+          1.0446503981947899,
+          0.9541475661098957
+        ],
+        "scope": "Counterfactual synchronous four independent clients, one group each per wave, all start together at recorded duration, no network, contention or startup. Not observed."
+      },
+      "group_p95_before_s": 1.2406405037268995,
+      "group_p95_same_scheduled_slots_skip_zeros_s": 1.0555194785818458,
+      "group_p95_retained_mixed_only_s": 1.185155326500535,
+      "max_group_seconds_before": 1.8232155032455921,
+      "max_group_seconds_retained": 1.2501171566545963,
+      "eval_accuracy_note": "Observed original samples only. Removed rollouts cannot be used for evaluation.",
+      "terminal_only_knowledge": {
+        "baseline_seconds": 45.88304292038083,
+        "free_skip_seconds": 0.010353710502386093,
+        "remaining_seconds": 45.872689209878445,
+        "fraction_removed": 0.00022565439960798827,
+        "speedup": 1.0002257053310089,
+        "overhead_margin_seconds_at_2x": -22.93116774968803,
+        "additional_fraction_of_retained_work_to_eliminate_for_2x": 0.4998871473344955,
+        "interpretation_of_margin": "Positive is maximum all-in new cost at 2x; negative is additional work to remove even with zero new cost."
+      },
+      "terminal_only_note": "A trigger observing only actual terminal labels cannot know zero variance until the fourth label. Endpoint-to-return overhead is an upper bound before charging the scorer; no early generation avoided.",
+      "fraction_removed_bootstrap_95_stratified_by_client": [
+        0.48805441126959953,
+        0.7332265712750075
+      ]
+    }
+  },
+  "global_metrics_2x": {
+    "time_to_quality": null,
+    "physical_WAN": null,
+    "peak_GPU_memory": null,
+    "exact_GSM8K_accuracy_doubled": null,
+    "reason": "No deployment experiment to measure these, and maximizing accuracy has a hard upper bound of one. A loss or error ratio is a different target from raw accuracy."
+  }
+}

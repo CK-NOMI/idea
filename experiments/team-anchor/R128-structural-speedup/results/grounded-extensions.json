@@ -1,0 +1,23 @@
+{
+  "scope": "Exploratory post-primary training label audit. Source CoT excludes embedded <<calculator>> strings. Estimates only label serialization length; prompt expansion, generated tool traffic, real policy success, training and performance not measured. English normalization is a deterministic heuristic and can miss or misread contextual mentions.",
+  "source_revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "source_tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "examples": 7473,
+  "source_without_tags_tokens": 689403,
+  "results": {
+    "baseline_literals": {
+      "covered": 4069,
+      "covered_human_tokens": 349789,
+      "program_tokens": 83284,
+      "eligible_only_ratio": 4.19995437298881,
+      "fallback_corpus_ratio": 1.6301874210802605
+    },
+    "normalised_english": {
+      "covered": 4848,
+      "covered_human_tokens": 420355,
+      "program_tokens": 100024,
+      "eligible_only_ratio": 4.202541390066384,
+      "fallback_corpus_ratio": 1.8679363376251787
+    }
+  }
+}
