@@ -4299,3 +4299,8 @@ H未执行：只有真实训练部署确实将同一合法GRPO组跨区域分配
 - 基于 R125 `b49413d`，`6209745` 于 GPU 执行前冻结规约。单张 RTX 3090、Qwen3.5-0.8B、8 道未在 R125 使用的 GSM8K 训练题。同一真实区域初态，早同步和晚一轮同步分别训练两波，各答对 7/32，31/32 个配对回答逐 token 与终止相同，正式云参数仅差 1 个 BF16 坐标。两分支训练组墙钟 73.187/73.563 s，未测真实 WAN 与同质量到达时间。[实验报告](experiments/team-anchor/R126-sync-decision/report.md)
 - 24 个固定前缀的真实原生 MTP1 第一提议及首个正式 token 逐处相同，同版本各 23/29 个草稿 token 实际接受。参考 BF16 前向的最大正式分布 TV 3.90e−7。R125 含同张量 A/A 的复算显示，允许同题免费探针按接受率选候选仍节时 −0.014%，信号没有归因证据。[固定前缀](experiments/team-anchor/R126-sync-decision/results/fixed-target.json) · [历史复算](experiments/team-anchor/R126-sync-decision/results/r125-counter-audit.json)
 - 精确有理枚举检验 AR 条件重放的联合律（12 个配置、1,037 个原子），另给出准确率固定时平均接受和同步工期可同时上升的反例。待验证论文问题为验证反馈是否比强对照更早揭示关键路径，且足以改变正式同步决策。未升级 G1/G2/G5/G6，不扩当前 RMSNorm 配置。保留协议等价、等质量、真实拓扑与 15% 停止线。[论文提案](experiments/team-anchor/R126-sync-decision/research-direction.md) · [一手相关工作](experiments/team-anchor/R126-sync-decision/literature.md)
+
+### team-anchor/R127｜实时验证计数的可重构性与截止前决策价值
+
+- 继承 R126 `b579a6a`，先于正式 GPU 冻结 `7dae301`。真实 RTX 3090、Qwen3.5-0.8B、48 道留出 GSM8K，AR/MTP1 各 48 个四答组。前端逐帧与正式输出及独立计数对账。6,087 帧的提议数恰与非首输出机会一致；非终止接受数由每步提交数恢复，终止裁切可能藏一个接受位。250 ms 主截止有 47/48 组已观察接受，36/48 组仅从普通进度重构三计数完全相同，33/48 可由接受区间唯一认证。加入不匹配残差后，留题预测 MAE 增加 2.19 ms，95% 区间 [−3.74,+7.83]。无获得新增预测价值的证据。[实验报告](experiments/team-anchor/R127-live-deadline/report.md) · [原始数据和历史审计](experiments/team-anchor/R127-live-deadline/results)
+- 可代换上界为实际同质量动作差绝对值与截止前插补失败指示的乘积期望。单卡尚没有测到同质量同步动作的耗时差，局部预测与假设性余时代理不能否决正式15%。停止把标准 MTP1 接受/提议计数当核心创新。保留真实不可重构且提前到达的执行反馈方向，仍需测正式双向作用、真实物理布局和公平同委托 flat，G1/G2/G5/G6未过。[理论](experiments/team-anchor/R127-live-deadline/theory.md) · [近期原始文献](experiments/team-anchor/R127-live-deadline/literature.md)

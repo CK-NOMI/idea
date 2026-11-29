@@ -1,0 +1,5154 @@
+{
+  "source_shas": {
+    "data": "c538cb0db3318c8988472d8d302299435b8e543b631d9277409218d686bfef1f",
+    "mtp": "61824ea3c0f511a0322e944c9b6f8aab495563c2af49d2cb92067f6e28f6c89a",
+    "ar": "2f7b05b12a16d596b59f2e517dcebcd3c1953d5a54aa67d04e34405277aca140"
+  },
+  "all_mtp_frames": {
+    "messages": 6087,
+    "no_delta_messages": 96,
+    "messages_with_ambiguous_terminal": 108,
+    "messages_native_draft_differs_from_progress_opportunities": 0
+  },
+  "rows": [
+    {
+      "deadline_s": 0.1,
+      "counts": {
+        "groups_at_deadline": 48,
+        "groups_already_finished": 0,
+        "groups_active_unfinished": 48,
+        "groups_with_accepted_tokens_so_far": 1,
+        "groups_with_certified_accepted_count": 48,
+        "groups_with_empirically_exact_all_counters": 48,
+        "messages": 103,
+        "no_delta_messages": 96,
+        "messages_with_ambiguous_terminal": 0,
+        "messages_native_draft_differs_from_progress_opportunities": 0
+      },
+      "per_group": {
+        "test-260": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0012355931103229523,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-369": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009669363498687744,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-780": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.001158691942691803,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-240": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0008472129702568054,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-865": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0010762698948383331,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1111": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009715929627418518,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-163": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0013976320624351501,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-574": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0017630122601985931,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-530": {
+          "accepted_lower": 15,
+          "accepted_upper": 15,
+          "drafts_if_every_noninitial_event_drafts": 24,
+          "native": [
+            24,
+            24,
+            15
+          ],
+          "events_checked": {
+            "messages": 9,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            11,
+            11,
+            9,
+            12
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.09765201807022095,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 39,
+          "recent_events": 6,
+          "emitted_steps": 7
+        },
+        "test-1197": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.000880267471075058,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-571": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009087659418582916,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-442": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009496845304965973,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-168": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0008146911859512329,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-607": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.000921785831451416,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1023": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0008283592760562897,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1119": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009589642286300659,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1198": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009908229112625122,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-397": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009057745337486267,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-564": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0008691512048244476,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-345": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009086243808269501,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-667": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.000883202999830246,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-540": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.000842653214931488,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-807": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009157136082649231,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-295": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.000774681568145752,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1187": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0022271163761615753,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-969": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0015999041497707367,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-316": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.001418285071849823,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-328": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0027254559099674225,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-238": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0013064220547676086,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-697": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.00154108926653862,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-309": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009573549032211304,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1163": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009510032832622528,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1084": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009017623960971832,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-250": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.001133151352405548,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-324": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.001035694032907486,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1315": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0010151714086532593,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-130": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.001103963702917099,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-68": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0016409121453762054,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1318": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.000911269336938858,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-248": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0008046776056289673,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-167": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0011589713394641876,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-918": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.000866863876581192,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-1279": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0010739006102085114,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-837": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009309202432632446,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-201": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009780414402484894,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-794": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0010005831718444824,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-821": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009183585643768311,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-270": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.0009978115558624268,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        }
+      },
+      "perfect_label_revelation_on_ambiguous_only_s": 0,
+      "hypothetical_upper_fraction_if_action_gap_only_residual_generation": 0.0,
+      "mean_action_gap_on_ambiguous_needed_for_15pct_of_same_local_total_s": null,
+      "accepted_oracle_scope": "Free perfect hindsight on potentially ambiguous accepted-count groups. Only a local proxy if each possible action gap is bounded by remaining local generation and the denominator uses this same serial sum.",
+      "causal_imputation_audit": {
+        "rule": "D and B predict one after each first delta; A predicts the committed-stream lower bound. No native counters used at inference.",
+        "actual_mismatch_group_ids": [],
+        "sum_residual_local_generation_on_actual_mismatches_s": 0,
+        "hypothetical_gain_fraction_upper_if_action_gap_only_residual_local_generation": 0.0,
+        "scope": "A finite-sample replacement sensitivity. Requires actual paired action gap for an end-to-end bound. If native S equals the imputation, any enhanced policy can be mimicked at this point."
+      },
+      "forecast": {
+        "weak_progress": {
+          "MAE_s": 0.22665243353089373,
+          "predicted_s": {
+            "test-260": 0.7313524735213686,
+            "test-369": 0.9608388463012141,
+            "test-780": 1.0418340366941006,
+            "test-240": 0.7539365449940972,
+            "test-865": 0.9065901650154153,
+            "test-1111": 0.8350100640342126,
+            "test-163": 0.8350100640342126,
+            "test-574": 0.962622002953443,
+            "test-530": 0.962622002953443,
+            "test-1197": 0.7583508703189974,
+            "test-571": 0.7931743254999395,
+            "test-442": 0.985182593003102,
+            "test-168": 0.6204383942527711,
+            "test-607": 0.8780197902672218,
+            "test-1023": 0.713323892366168,
+            "test-1119": 1.1929105689402262,
+            "test-1198": 1.030686230964796,
+            "test-397": 0.7571876731567795,
+            "test-564": 0.8033481983150456,
+            "test-345": 0.737016102456853,
+            "test-667": 0.7934175775810005,
+            "test-540": 0.9371209348725797,
+            "test-807": 0.899432154917295,
+            "test-295": 1.0472242156396643,
+            "test-1187": 0.7718500687178118,
+            "test-969": 0.7849039933473707,
+            "test-316": 0.9280641953097761,
+            "test-328": 0.7491139428567694,
+            "test-238": 0.7133535423229492,
+            "test-697": 0.9023423199063514,
+            "test-309": 0.9062205278292955,
+            "test-1163": 0.6852143684704594,
+            "test-1084": 0.7764971350437563,
+            "test-250": 0.8723449606548916,
+            "test-324": 0.8078479311146504,
+            "test-1315": 0.7988484655154408,
+            "test-130": 0.8554592002175627,
+            "test-68": 0.6924116989390913,
+            "test-1318": 0.7427930122195154,
+            "test-248": 0.69535461112453,
+            "test-167": 0.6489018014830855,
+            "test-918": 0.7562719529548897,
+            "test-1279": 0.9946995786216359,
+            "test-837": 1.3329741106473405,
+            "test-201": 0.9457015604161987,
+            "test-794": 0.7313524735213686,
+            "test-821": 0.9853282760947384,
+            "test-270": 0.9731075872157399
+          }
+        },
+        "strong_progress": {
+          "MAE_s": 0.5817887078275846,
+          "predicted_s": {
+            "test-260": 0.7314508068605977,
+            "test-369": 0.9606098180510387,
+            "test-780": 1.0418205964993026,
+            "test-240": 0.6935728310243905,
+            "test-865": 0.9065507207506425,
+            "test-1111": 0.8348894951051284,
+            "test-163": 0.8352761253558445,
+            "test-574": 1.0791168754051268,
+            "test-530": 18.3024771370095,
+            "test-1197": 0.7580366453521796,
+            "test-571": 0.792819879801748,
+            "test-442": 0.9569261700608218,
+            "test-168": 0.6199778415725858,
+            "test-607": 0.8384027516470415,
+            "test-1023": 0.7130969172551533,
+            "test-1119": 1.1927091914693129,
+            "test-1198": 1.0304153637257139,
+            "test-397": 0.7568330044644741,
+            "test-564": 0.8030178075979006,
+            "test-345": 0.6866804080658492,
+            "test-667": 0.7418576044905087,
+            "test-540": 0.9366645023496986,
+            "test-807": 0.8992483928694345,
+            "test-295": 0.9912102032280353,
+            "test-1187": 0.7730910809964117,
+            "test-969": 0.7853633251941419,
+            "test-316": 0.9283309687533409,
+            "test-328": 0.750601647109574,
+            "test-238": 0.7135350443917575,
+            "test-697": 0.9027810216376752,
+            "test-309": 0.8746632484974173,
+            "test-1163": 0.6849267319558378,
+            "test-1084": 0.7272682023627203,
+            "test-250": 0.8722779921909785,
+            "test-324": 0.8077096422875086,
+            "test-1315": 0.7986871278258542,
+            "test-130": 0.8472277870103532,
+            "test-68": 0.6930323669651479,
+            "test-1318": 0.7424470711100701,
+            "test-248": 0.6949576947368301,
+            "test-167": 0.6489873392744313,
+            "test-918": 0.7560715989911595,
+            "test-1279": 0.9945418960806796,
+            "test-837": 1.3325930773769883,
+            "test-201": 0.920199244216229,
+            "test-794": 0.7311792616479789,
+            "test-821": 0.9851302708297056,
+            "test-270": 0.9728518782065756
+          }
+        },
+        "strong_plus_native_residuals": {
+          "MAE_s": 0.5817887078275846,
+          "predicted_s": {
+            "test-260": 0.7314508068605977,
+            "test-369": 0.9606098180510387,
+            "test-780": 1.0418205964993026,
+            "test-240": 0.6935728310243905,
+            "test-865": 0.9065507207506425,
+            "test-1111": 0.8348894951051284,
+            "test-163": 0.8352761253558445,
+            "test-574": 1.0791168754051268,
+            "test-530": 18.3024771370095,
+            "test-1197": 0.7580366453521796,
+            "test-571": 0.792819879801748,
+            "test-442": 0.9569261700608218,
+            "test-168": 0.6199778415725858,
+            "test-607": 0.8384027516470415,
+            "test-1023": 0.7130969172551533,
+            "test-1119": 1.1927091914693129,
+            "test-1198": 1.0304153637257139,
+            "test-397": 0.7568330044644741,
+            "test-564": 0.8030178075979006,
+            "test-345": 0.6866804080658492,
+            "test-667": 0.7418576044905087,
+            "test-540": 0.9366645023496986,
+            "test-807": 0.8992483928694345,
+            "test-295": 0.9912102032280353,
+            "test-1187": 0.7730910809964117,
+            "test-969": 0.7853633251941419,
+            "test-316": 0.9283309687533409,
+            "test-328": 0.750601647109574,
+            "test-238": 0.7135350443917575,
+            "test-697": 0.9027810216376752,
+            "test-309": 0.8746632484974173,
+            "test-1163": 0.6849267319558378,
+            "test-1084": 0.7272682023627203,
+            "test-250": 0.8722779921909785,
+            "test-324": 0.8077096422875086,
+            "test-1315": 0.7986871278258542,
+            "test-130": 0.8472277870103532,
+            "test-68": 0.6930323669651479,
+            "test-1318": 0.7424470711100701,
+            "test-248": 0.6949576947368301,
+            "test-167": 0.6489873392744313,
+            "test-918": 0.7560715989911595,
+            "test-1279": 0.9945418960806796,
+            "test-837": 1.3325930773769883,
+            "test-201": 0.920199244216229,
+            "test-794": 0.7311792616479789,
+            "test-821": 0.9851302708297056,
+            "test-270": 0.9728518782065756
+          }
+        },
+        "weak_plus_native_residuals_sensitivity": {
+          "MAE_s": 0.22665243353089373,
+          "predicted_s": {
+            "test-260": 0.7313524735213686,
+            "test-369": 0.9608388463012141,
+            "test-780": 1.0418340366941006,
+            "test-240": 0.7539365449940972,
+            "test-865": 0.9065901650154153,
+            "test-1111": 0.8350100640342126,
+            "test-163": 0.8350100640342126,
+            "test-574": 0.962622002953443,
+            "test-530": 0.962622002953443,
+            "test-1197": 0.7583508703189974,
+            "test-571": 0.7931743254999395,
+            "test-442": 0.985182593003102,
+            "test-168": 0.6204383942527711,
+            "test-607": 0.8780197902672218,
+            "test-1023": 0.713323892366168,
+            "test-1119": 1.1929105689402262,
+            "test-1198": 1.030686230964796,
+            "test-397": 0.7571876731567795,
+            "test-564": 0.8033481983150456,
+            "test-345": 0.737016102456853,
+            "test-667": 0.7934175775810005,
+            "test-540": 0.9371209348725797,
+            "test-807": 0.899432154917295,
+            "test-295": 1.0472242156396643,
+            "test-1187": 0.7718500687178118,
+            "test-969": 0.7849039933473707,
+            "test-316": 0.9280641953097761,
+            "test-328": 0.7491139428567694,
+            "test-238": 0.7133535423229492,
+            "test-697": 0.9023423199063514,
+            "test-309": 0.9062205278292955,
+            "test-1163": 0.6852143684704594,
+            "test-1084": 0.7764971350437563,
+            "test-250": 0.8723449606548916,
+            "test-324": 0.8078479311146504,
+            "test-1315": 0.7988484655154408,
+            "test-130": 0.8554592002175627,
+            "test-68": 0.6924116989390913,
+            "test-1318": 0.7427930122195154,
+            "test-248": 0.69535461112453,
+            "test-167": 0.6489018014830855,
+            "test-918": 0.7562719529548897,
+            "test-1279": 0.9946995786216359,
+            "test-837": 1.3329741106473405,
+            "test-201": 0.9457015604161987,
+            "test-794": 0.7313524735213686,
+            "test-821": 0.9853282760947384,
+            "test-270": 0.9731075872157399
+          }
+        },
+        "strong_minus_native_mae_s": {
+          "observed": 0.0,
+          "paired_within_client_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "weak_minus_native_mae_s_sensitivity": {
+          "observed": 0.0,
+          "paired_within_client_95": [
+            0.0,
+            0.0
+          ],
+          "note": "Added after inspecting the primary comparison because the simpler ordinary progress model scored better. Exploratory."
+        },
+        "scope": "Fixed-capacity leave-cohort-out ridge. Target is remaining local generation wall time, not formal synchronization regret. Repeated questions not split across folds. Descriptive bootstrap conditional on fitted predictions/single GPU."
+      }
+    },
+    {
+      "deadline_s": 0.25,
+      "counts": {
+        "groups_at_deadline": 48,
+        "groups_already_finished": 0,
+        "groups_active_unfinished": 48,
+        "groups_with_accepted_tokens_so_far": 47,
+        "groups_with_certified_accepted_count": 33,
+        "groups_with_empirically_exact_all_counters": 36,
+        "messages": 1091,
+        "no_delta_messages": 96,
+        "messages_with_ambiguous_terminal": 17,
+        "messages_native_draft_differs_from_progress_opportunities": 0
+      },
+      "per_group": {
+        "test-260": {
+          "accepted_lower": 38,
+          "accepted_upper": 39,
+          "drafts_if_every_noninitial_event_drafts": 65,
+          "native": [
+            65,
+            65,
+            38
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            35,
+            15,
+            26,
+            31
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.24819353222846985,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 20,
+          "recent_events": 6,
+          "emitted_steps": 21
+        },
+        "test-369": {
+          "accepted_lower": 51,
+          "accepted_upper": 51,
+          "drafts_if_every_noninitial_event_drafts": 77,
+          "native": [
+            77,
+            77,
+            51
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            35,
+            31,
+            34,
+            32
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.2477705255150795,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 36,
+          "recent_events": 5,
+          "emitted_steps": 21
+        },
+        "test-780": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.001158691942691803,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-240": {
+          "accepted_lower": 33,
+          "accepted_upper": 34,
+          "drafts_if_every_noninitial_event_drafts": 50,
+          "native": [
+            50,
+            50,
+            34
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            35,
+            8,
+            10,
+            34
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.24692654982209206,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 21,
+          "recent_events": 6,
+          "emitted_steps": 21
+        },
+        "test-865": {
+          "accepted_lower": 55,
+          "accepted_upper": 56,
+          "drafts_if_every_noninitial_event_drafts": 60,
+          "native": [
+            60,
+            60,
+            55
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            40,
+            37,
+            3,
+            39
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.24941983446478844,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 36,
+          "recent_events": 6,
+          "emitted_steps": 21
+        },
+        "test-1111": {
+          "accepted_lower": 56,
+          "accepted_upper": 56,
+          "drafts_if_every_noninitial_event_drafts": 78,
+          "native": [
+            78,
+            78,
+            56
+          ],
+          "events_checked": {
+            "messages": 24,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            36,
+            41,
+            35,
+            26
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.24565884843468666,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 34,
+          "recent_events": 6,
+          "emitted_steps": 22
+        },
+        "test-163": {
+          "accepted_lower": 50,
+          "accepted_upper": 50,
+          "drafts_if_every_noninitial_event_drafts": 73,
+          "native": [
+            73,
+            73,
+            50
+          ],
+          "events_checked": {
+            "messages": 22,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            33,
+            32,
+            29,
+            33
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24826688319444656,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 44,
+          "recent_events": 6,
+          "emitted_steps": 20
+        },
+        "test-574": {
+          "accepted_lower": 46,
+          "accepted_upper": 47,
+          "drafts_if_every_noninitial_event_drafts": 66,
+          "native": [
+            66,
+            66,
+            47
+          ],
+          "events_checked": {
+            "messages": 21,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            33,
+            26,
+            28,
+            29
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.24697579815983772,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 38,
+          "recent_events": 6,
+          "emitted_steps": 19
+        },
+        "test-530": {
+          "accepted_lower": 55,
+          "accepted_upper": 55,
+          "drafts_if_every_noninitial_event_drafts": 112,
+          "native": [
+            112,
+            112,
+            55
+          ],
+          "events_checked": {
+            "messages": 31,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            45,
+            41,
+            43,
+            42
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24372164905071259,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 34,
+          "recent_events": 6,
+          "emitted_steps": 29
+        },
+        "test-1197": {
+          "accepted_lower": 56,
+          "accepted_upper": 56,
+          "drafts_if_every_noninitial_event_drafts": 70,
+          "native": [
+            70,
+            70,
+            56
+          ],
+          "events_checked": {
+            "messages": 21,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            32,
+            34,
+            33,
+            31
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24852760881185532,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 41,
+          "recent_events": 6,
+          "emitted_steps": 19
+        },
+        "test-571": {
+          "accepted_lower": 43,
+          "accepted_upper": 44,
+          "drafts_if_every_noninitial_event_drafts": 68,
+          "native": [
+            68,
+            68,
+            44
+          ],
+          "events_checked": {
+            "messages": 21,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            34,
+            27,
+            26,
+            28
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.24729174003005028,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 40,
+          "recent_events": 6,
+          "emitted_steps": 19
+        },
+        "test-442": {
+          "accepted_lower": 44,
+          "accepted_upper": 45,
+          "drafts_if_every_noninitial_event_drafts": 59,
+          "native": [
+            59,
+            59,
+            45
+          ],
+          "events_checked": {
+            "messages": 21,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            35,
+            33,
+            31,
+            8
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.2448575273156166,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 36,
+          "recent_events": 6,
+          "emitted_steps": 19
+        },
+        "test-168": {
+          "accepted_lower": 42,
+          "accepted_upper": 43,
+          "drafts_if_every_noninitial_event_drafts": 57,
+          "native": [
+            57,
+            57,
+            43
+          ],
+          "events_checked": {
+            "messages": 22,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            33,
+            33,
+            34,
+            3
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.24757198244333267,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 32,
+          "recent_events": 6,
+          "emitted_steps": 20
+        },
+        "test-607": {
+          "accepted_lower": 35,
+          "accepted_upper": 36,
+          "drafts_if_every_noninitial_event_drafts": 58,
+          "native": [
+            58,
+            58,
+            36
+          ],
+          "events_checked": {
+            "messages": 22,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            30,
+            31,
+            4,
+            32
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.24962873756885529,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 31,
+          "recent_events": 6,
+          "emitted_steps": 20
+        },
+        "test-1023": {
+          "accepted_lower": 60,
+          "accepted_upper": 60,
+          "drafts_if_every_noninitial_event_drafts": 77,
+          "native": [
+            77,
+            77,
+            60
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            37,
+            34,
+            35,
+            35
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24481135234236717,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 41,
+          "recent_events": 6,
+          "emitted_steps": 21
+        },
+        "test-1119": {
+          "accepted_lower": 61,
+          "accepted_upper": 61,
+          "drafts_if_every_noninitial_event_drafts": 83,
+          "native": [
+            83,
+            83,
+            61
+          ],
+          "events_checked": {
+            "messages": 24,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            39,
+            41,
+            34,
+            34
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.2453337237238884,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 44,
+          "recent_events": 6,
+          "emitted_steps": 22
+        },
+        "test-1198": {
+          "accepted_lower": 63,
+          "accepted_upper": 63,
+          "drafts_if_every_noninitial_event_drafts": 81,
+          "native": [
+            81,
+            81,
+            63
+          ],
+          "events_checked": {
+            "messages": 24,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            37,
+            38,
+            36,
+            37
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24609436839818954,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 42,
+          "recent_events": 6,
+          "emitted_steps": 22
+        },
+        "test-397": {
+          "accepted_lower": 65,
+          "accepted_upper": 65,
+          "drafts_if_every_noninitial_event_drafts": 85,
+          "native": [
+            85,
+            85,
+            65
+          ],
+          "events_checked": {
+            "messages": 25,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            43,
+            37,
+            39,
+            35
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24377115443348885,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 41,
+          "recent_events": 6,
+          "emitted_steps": 23
+        },
+        "test-564": {
+          "accepted_lower": 58,
+          "accepted_upper": 58,
+          "drafts_if_every_noninitial_event_drafts": 85,
+          "native": [
+            85,
+            85,
+            58
+          ],
+          "events_checked": {
+            "messages": 25,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            39,
+            36,
+            34,
+            38
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24610621482133865,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 44,
+          "recent_events": 6,
+          "emitted_steps": 23
+        },
+        "test-345": {
+          "accepted_lower": 62,
+          "accepted_upper": 62,
+          "drafts_if_every_noninitial_event_drafts": 81,
+          "native": [
+            81,
+            81,
+            62
+          ],
+          "events_checked": {
+            "messages": 24,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            38,
+            39,
+            36,
+            34
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.2485879734158516,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 46,
+          "recent_events": 6,
+          "emitted_steps": 22
+        },
+        "test-667": {
+          "accepted_lower": 53,
+          "accepted_upper": 55,
+          "drafts_if_every_noninitial_event_drafts": 80,
+          "native": [
+            80,
+            80,
+            55
+          ],
+          "events_checked": {
+            "messages": 25,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 2,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            36,
+            31,
+            37,
+            33
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.24968856945633888,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 36,
+          "recent_events": 7,
+          "emitted_steps": 23
+        },
+        "test-540": {
+          "accepted_lower": 57,
+          "accepted_upper": 57,
+          "drafts_if_every_noninitial_event_drafts": 85,
+          "native": [
+            85,
+            85,
+            57
+          ],
+          "events_checked": {
+            "messages": 25,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            38,
+            39,
+            36,
+            33
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.2498757168650627,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 47,
+          "recent_events": 7,
+          "emitted_steps": 23
+        },
+        "test-807": {
+          "accepted_lower": 55,
+          "accepted_upper": 55,
+          "drafts_if_every_noninitial_event_drafts": 83,
+          "native": [
+            83,
+            83,
+            55
+          ],
+          "events_checked": {
+            "messages": 24,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            36,
+            35,
+            38,
+            33
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.2470003217458725,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 44,
+          "recent_events": 6,
+          "emitted_steps": 22
+        },
+        "test-295": {
+          "accepted_lower": 52,
+          "accepted_upper": 52,
+          "drafts_if_every_noninitial_event_drafts": 76,
+          "native": [
+            76,
+            76,
+            52
+          ],
+          "events_checked": {
+            "messages": 25,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            41,
+            34,
+            21,
+            36
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.24897409230470657,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 30,
+          "recent_events": 6,
+          "emitted_steps": 23
+        },
+        "test-1187": {
+          "accepted_lower": 46,
+          "accepted_upper": 46,
+          "drafts_if_every_noninitial_event_drafts": 83,
+          "native": [
+            83,
+            83,
+            46
+          ],
+          "events_checked": {
+            "messages": 24,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            33,
+            34,
+            34,
+            32
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24540003389120102,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 39,
+          "recent_events": 6,
+          "emitted_steps": 22
+        },
+        "test-969": {
+          "accepted_lower": 43,
+          "accepted_upper": 43,
+          "drafts_if_every_noninitial_event_drafts": 69,
+          "native": [
+            69,
+            69,
+            43
+          ],
+          "events_checked": {
+            "messages": 21,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            29,
+            30,
+            28,
+            29
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24855545535683632,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 38,
+          "recent_events": 6,
+          "emitted_steps": 19
+        },
+        "test-316": {
+          "accepted_lower": 58,
+          "accepted_upper": 58,
+          "drafts_if_every_noninitial_event_drafts": 69,
+          "native": [
+            69,
+            69,
+            58
+          ],
+          "events_checked": {
+            "messages": 21,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            35,
+            30,
+            33,
+            33
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24451298266649246,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 38,
+          "recent_events": 5,
+          "emitted_steps": 19
+        },
+        "test-328": {
+          "accepted_lower": 52,
+          "accepted_upper": 52,
+          "drafts_if_every_noninitial_event_drafts": 73,
+          "native": [
+            73,
+            73,
+            52
+          ],
+          "events_checked": {
+            "messages": 22,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            36,
+            31,
+            28,
+            34
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24418114125728607,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 36,
+          "recent_events": 5,
+          "emitted_steps": 20
+        },
+        "test-238": {
+          "accepted_lower": 56,
+          "accepted_upper": 56,
+          "drafts_if_every_noninitial_event_drafts": 69,
+          "native": [
+            69,
+            69,
+            56
+          ],
+          "events_checked": {
+            "messages": 21,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            33,
+            35,
+            29,
+            32
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.2472042329609394,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 44,
+          "recent_events": 6,
+          "emitted_steps": 19
+        },
+        "test-697": {
+          "accepted_lower": 23,
+          "accepted_upper": 24,
+          "drafts_if_every_noninitial_event_drafts": 52,
+          "native": [
+            52,
+            52,
+            24
+          ],
+          "events_checked": {
+            "messages": 20,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            30,
+            5,
+            25,
+            19
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.2432226464152336,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 23,
+          "recent_events": 5,
+          "emitted_steps": 18
+        },
+        "test-309": {
+          "accepted_lower": 45,
+          "accepted_upper": 45,
+          "drafts_if_every_noninitial_event_drafts": 75,
+          "native": [
+            75,
+            75,
+            45
+          ],
+          "events_checked": {
+            "messages": 22,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            34,
+            30,
+            28,
+            32
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24813547730445862,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 37,
+          "recent_events": 6,
+          "emitted_steps": 20
+        },
+        "test-1163": {
+          "accepted_lower": 36,
+          "accepted_upper": 36,
+          "drafts_if_every_noninitial_event_drafts": 69,
+          "native": [
+            69,
+            69,
+            36
+          ],
+          "events_checked": {
+            "messages": 21,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            28,
+            31,
+            26,
+            24
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24592654779553413,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 31,
+          "recent_events": 5,
+          "emitted_steps": 19
+        },
+        "test-1084": {
+          "accepted_lower": 25,
+          "accepted_upper": 26,
+          "drafts_if_every_noninitial_event_drafts": 44,
+          "native": [
+            44,
+            44,
+            26
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            10,
+            8,
+            24,
+            31
+          ],
+          "finished_count": 3,
+          "started_count": 4,
+          "last_s": 0.24635858461260796,
+          "last_running": 1,
+          "last_waiting": 0,
+          "recent_tokens": 9,
+          "recent_events": 6,
+          "emitted_steps": 21
+        },
+        "test-250": {
+          "accepted_lower": 38,
+          "accepted_upper": 39,
+          "drafts_if_every_noninitial_event_drafts": 60,
+          "native": [
+            60,
+            60,
+            39
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            36,
+            3,
+            33,
+            30
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.2457355633378029,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 33,
+          "recent_events": 6,
+          "emitted_steps": 21
+        },
+        "test-324": {
+          "accepted_lower": 47,
+          "accepted_upper": 48,
+          "drafts_if_every_noninitial_event_drafts": 65,
+          "native": [
+            65,
+            65,
+            47
+          ],
+          "events_checked": {
+            "messages": 25,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            39,
+            38,
+            2,
+            37
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.24869658425450325,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 29,
+          "recent_events": 6,
+          "emitted_steps": 23
+        },
+        "test-1315": {
+          "accepted_lower": 50,
+          "accepted_upper": 50,
+          "drafts_if_every_noninitial_event_drafts": 85,
+          "native": [
+            85,
+            85,
+            50
+          ],
+          "events_checked": {
+            "messages": 25,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            40,
+            30,
+            34,
+            35
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24767499417066574,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 40,
+          "recent_events": 6,
+          "emitted_steps": 23
+        },
+        "test-130": {
+          "accepted_lower": 29,
+          "accepted_upper": 31,
+          "drafts_if_every_noninitial_event_drafts": 54,
+          "native": [
+            54,
+            54,
+            30
+          ],
+          "events_checked": {
+            "messages": 26,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 2,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            37,
+            5,
+            39,
+            6
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.24387019872665405,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 20,
+          "recent_events": 6,
+          "emitted_steps": 24
+        },
+        "test-68": {
+          "accepted_lower": 75,
+          "accepted_upper": 75,
+          "drafts_if_every_noninitial_event_drafts": 89,
+          "native": [
+            89,
+            89,
+            75
+          ],
+          "events_checked": {
+            "messages": 26,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            41,
+            42,
+            44,
+            41
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24850326031446457,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 52,
+          "recent_events": 7,
+          "emitted_steps": 24
+        },
+        "test-1318": {
+          "accepted_lower": 52,
+          "accepted_upper": 52,
+          "drafts_if_every_noninitial_event_drafts": 77,
+          "native": [
+            77,
+            77,
+            52
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            37,
+            34,
+            34,
+            28
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.2444499395787716,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 43,
+          "recent_events": 6,
+          "emitted_steps": 21
+        },
+        "test-248": {
+          "accepted_lower": 70,
+          "accepted_upper": 70,
+          "drafts_if_every_noninitial_event_drafts": 85,
+          "native": [
+            85,
+            85,
+            70
+          ],
+          "events_checked": {
+            "messages": 25,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            42,
+            39,
+            38,
+            40
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24699388071894646,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 45,
+          "recent_events": 6,
+          "emitted_steps": 23
+        },
+        "test-167": {
+          "accepted_lower": 67,
+          "accepted_upper": 67,
+          "drafts_if_every_noninitial_event_drafts": 83,
+          "native": [
+            83,
+            83,
+            67
+          ],
+          "events_checked": {
+            "messages": 24,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            41,
+            40,
+            39,
+            34
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.2438460998237133,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 44,
+          "recent_events": 6,
+          "emitted_steps": 22
+        },
+        "test-918": {
+          "accepted_lower": 56,
+          "accepted_upper": 57,
+          "drafts_if_every_noninitial_event_drafts": 80,
+          "native": [
+            80,
+            80,
+            57
+          ],
+          "events_checked": {
+            "messages": 25,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            37,
+            26,
+            38,
+            39
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.24937528744339943,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 35,
+          "recent_events": 6,
+          "emitted_steps": 23
+        },
+        "test-1279": {
+          "accepted_lower": 47,
+          "accepted_upper": 47,
+          "drafts_if_every_noninitial_event_drafts": 73,
+          "native": [
+            73,
+            73,
+            47
+          ],
+          "events_checked": {
+            "messages": 22,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            32,
+            32,
+            30,
+            30
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24690771475434303,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 42,
+          "recent_events": 6,
+          "emitted_steps": 20
+        },
+        "test-837": {
+          "accepted_lower": 50,
+          "accepted_upper": 50,
+          "drafts_if_every_noninitial_event_drafts": 77,
+          "native": [
+            77,
+            77,
+            50
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            35,
+            31,
+            34,
+            31
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24937667325139046,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 42,
+          "recent_events": 6,
+          "emitted_steps": 21
+        },
+        "test-201": {
+          "accepted_lower": 45,
+          "accepted_upper": 45,
+          "drafts_if_every_noninitial_event_drafts": 73,
+          "native": [
+            73,
+            73,
+            45
+          ],
+          "events_checked": {
+            "messages": 22,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            31,
+            28,
+            32,
+            31
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24472679570317268,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 37,
+          "recent_events": 6,
+          "emitted_steps": 20
+        },
+        "test-794": {
+          "accepted_lower": 49,
+          "accepted_upper": 49,
+          "drafts_if_every_noninitial_event_drafts": 77,
+          "native": [
+            77,
+            77,
+            49
+          ],
+          "events_checked": {
+            "messages": 23,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            36,
+            31,
+            29,
+            34
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24879294261336327,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 38,
+          "recent_events": 6,
+          "emitted_steps": 21
+        },
+        "test-821": {
+          "accepted_lower": 45,
+          "accepted_upper": 45,
+          "drafts_if_every_noninitial_event_drafts": 69,
+          "native": [
+            69,
+            69,
+            45
+          ],
+          "events_checked": {
+            "messages": 21,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            30,
+            30,
+            29,
+            29
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.24963024631142616,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 40,
+          "recent_events": 6,
+          "emitted_steps": 19
+        },
+        "test-270": {
+          "accepted_lower": 42,
+          "accepted_upper": 42,
+          "drafts_if_every_noninitial_event_drafts": 54,
+          "native": [
+            54,
+            54,
+            42
+          ],
+          "events_checked": {
+            "messages": 20,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            10,
+            30,
+            31,
+            29
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.2460559979081154,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 28,
+          "recent_events": 5,
+          "emitted_steps": 18
+        }
+      },
+      "perfect_label_revelation_on_ambiguous_only_s": 9.070013720542192,
+      "hypothetical_upper_fraction_if_action_gap_only_residual_generation": 0.19767681355138228,
+      "mean_action_gap_on_ambiguous_needed_for_15pct_of_same_local_total_s": 0.4588304292038083,
+      "accepted_oracle_scope": "Free perfect hindsight on potentially ambiguous accepted-count groups. Only a local proxy if each possible action gap is bounded by remaining local generation and the denominator uses this same serial sum.",
+      "causal_imputation_audit": {
+        "rule": "D and B predict one after each first delta; A predicts the committed-stream lower bound. No native counters used at inference.",
+        "actual_mismatch_group_ids": [
+          "test-240",
+          "test-574",
+          "test-571",
+          "test-442",
+          "test-168",
+          "test-607",
+          "test-667",
+          "test-697",
+          "test-1084",
+          "test-250",
+          "test-130",
+          "test-918"
+        ],
+        "sum_residual_local_generation_on_actual_mismatches_s": 6.9637321382761,
+        "hypothetical_gain_fraction_upper_if_action_gap_only_residual_local_generation": 0.15177136682848194,
+        "scope": "A finite-sample replacement sensitivity. Requires actual paired action gap for an end-to-end bound. If native S equals the imputation, any enhanced policy can be mimicked at this point."
+      },
+      "forecast": {
+        "weak_progress": {
+          "MAE_s": 0.2086778614347481,
+          "predicted_s": {
+            "test-260": 0.41014849085981836,
+            "test-369": 0.8430031837086228,
+            "test-780": 0.982787099690177,
+            "test-240": 0.607265411147633,
+            "test-865": 0.6881635655071006,
+            "test-1111": 0.5463977410880244,
+            "test-163": 0.8160059989533028,
+            "test-574": 0.6651121764646605,
+            "test-530": 0.7564985278684563,
+            "test-1197": 0.6809506317024248,
+            "test-571": 0.5702006850206794,
+            "test-442": 0.7904083703345511,
+            "test-168": 0.6978184921298919,
+            "test-607": 0.7231785818539156,
+            "test-1023": 0.6825109276893102,
+            "test-1119": 0.9079251839380023,
+            "test-1198": 0.8059993070434204,
+            "test-397": 0.6421532081278503,
+            "test-564": 0.7111421075405892,
+            "test-345": 0.6261236628858704,
+            "test-667": 0.3965240495628051,
+            "test-540": 0.7680811916102881,
+            "test-807": 0.7831402562130928,
+            "test-295": 0.7811192922957415,
+            "test-1187": 0.6917636218959924,
+            "test-969": 0.8297895166650764,
+            "test-316": 0.8503406919387114,
+            "test-328": 0.7329184370201033,
+            "test-238": 0.652015832762017,
+            "test-697": 0.7232458959074677,
+            "test-309": 0.7638453361908215,
+            "test-1163": 0.7035528402974948,
+            "test-1084": 0.4196026954062003,
+            "test-250": 0.8010778856744235,
+            "test-324": 0.7258409522606581,
+            "test-1315": 0.7150991182182619,
+            "test-130": 0.7455059170999343,
+            "test-68": 0.573763909645457,
+            "test-1318": 0.7118949267831545,
+            "test-248": 0.6118211849673393,
+            "test-167": 0.593324090384746,
+            "test-918": 0.5151886897931152,
+            "test-1279": 0.8299731759884068,
+            "test-837": 0.987635630903319,
+            "test-201": 0.7735786754974966,
+            "test-794": 0.6600567369433629,
+            "test-821": 0.9401076756088284,
+            "test-270": 0.8201280684878641
+          }
+        },
+        "strong_progress": {
+          "MAE_s": 0.29428824346038257,
+          "predicted_s": {
+            "test-260": 0.358535550855319,
+            "test-369": 0.7777595406336456,
+            "test-780": 6.444571263788886,
+            "test-240": 0.5444926968754562,
+            "test-865": 0.6214815091466701,
+            "test-1111": 0.5046615785782385,
+            "test-163": 0.8427250562712945,
+            "test-574": 0.6323636927145875,
+            "test-530": 0.9253239802863543,
+            "test-1197": 0.6075674741112563,
+            "test-571": 0.6020607462735689,
+            "test-442": 0.7670775153688184,
+            "test-168": 0.7191467038964788,
+            "test-607": 0.7227112776811396,
+            "test-1023": 0.6431024523814806,
+            "test-1119": 0.8771409634543762,
+            "test-1198": 0.7414213512940223,
+            "test-397": 0.6254469123901504,
+            "test-564": 0.738122896381051,
+            "test-345": 0.6333634347633637,
+            "test-667": 0.39238709217036966,
+            "test-540": 0.7097674364387028,
+            "test-807": 0.8026373882954397,
+            "test-295": 0.7822867599319822,
+            "test-1187": 0.7686657251085072,
+            "test-969": 0.863315690239663,
+            "test-316": 0.7678089535125711,
+            "test-328": 0.7060759864002847,
+            "test-238": 0.637949775598159,
+            "test-697": 0.839460710796107,
+            "test-309": 0.7603488692123391,
+            "test-1163": 0.800925909531552,
+            "test-1084": 0.33883761222164677,
+            "test-250": 0.8266019351829903,
+            "test-324": 0.6516426597411689,
+            "test-1315": 0.7257303736395401,
+            "test-130": 0.725219522185162,
+            "test-68": 0.4913552337788807,
+            "test-1318": 0.7383056499898117,
+            "test-248": 0.5421915275780277,
+            "test-167": 0.5461721029671364,
+            "test-918": 0.4788640665994559,
+            "test-1279": 0.8163948739640262,
+            "test-837": 0.9336105748234045,
+            "test-201": 0.7669394937974897,
+            "test-794": 0.6194512061382418,
+            "test-821": 0.9591700426564586,
+            "test-270": 0.8352219805178098
+          }
+        },
+        "strong_plus_native_residuals": {
+          "MAE_s": 0.2964741921233128,
+          "predicted_s": {
+            "test-260": 0.37859960128591447,
+            "test-369": 0.7720759048170734,
+            "test-780": 6.524310164586209,
+            "test-240": 0.5321845761908681,
+            "test-865": 0.6332568605755636,
+            "test-1111": 0.5131745189939789,
+            "test-163": 0.8476677717062053,
+            "test-574": 0.5944550589237407,
+            "test-530": 0.9141092134746845,
+            "test-1197": 0.6082342245102688,
+            "test-571": 0.6178916103656114,
+            "test-442": 0.7322916686791022,
+            "test-168": 0.7460457507117392,
+            "test-607": 0.692201117857689,
+            "test-1023": 0.6430410573530324,
+            "test-1119": 0.876721097917635,
+            "test-1198": 0.7406632003601172,
+            "test-397": 0.6301939586112495,
+            "test-564": 0.7395877159967965,
+            "test-345": 0.6368852788090462,
+            "test-667": 0.30366757238770037,
+            "test-540": 0.6987901863408071,
+            "test-807": 0.8050461017039086,
+            "test-295": 0.7948266173888701,
+            "test-1187": 0.7730650213429157,
+            "test-969": 0.8676641182726117,
+            "test-316": 0.7644388547966079,
+            "test-328": 0.7037206324473867,
+            "test-238": 0.6402311414120676,
+            "test-697": 0.8288891639208529,
+            "test-309": 0.765661260081952,
+            "test-1163": 0.8013626911769933,
+            "test-1084": 0.33909803962602914,
+            "test-250": 0.8499191770823159,
+            "test-324": 0.6613273203438189,
+            "test-1315": 0.726388357085775,
+            "test-130": 0.7159341619263558,
+            "test-68": 0.4868923256810258,
+            "test-1318": 0.7336941793128764,
+            "test-248": 0.5412588254302132,
+            "test-167": 0.5453669241718522,
+            "test-918": 0.46550747652155194,
+            "test-1279": 0.8060999146921455,
+            "test-837": 0.9239890053643665,
+            "test-201": 0.7708365142801625,
+            "test-794": 0.6206840723258659,
+            "test-821": 0.963424992824482,
+            "test-270": 0.8175426306832074
+          }
+        },
+        "weak_plus_native_residuals_sensitivity": {
+          "MAE_s": 0.2088404956512289,
+          "predicted_s": {
+            "test-260": 0.40846903002554125,
+            "test-369": 0.8430208038620438,
+            "test-780": 0.9824489405073069,
+            "test-240": 0.5977982893394094,
+            "test-865": 0.6902099099937898,
+            "test-1111": 0.5481445767126372,
+            "test-163": 0.8164580900565515,
+            "test-574": 0.6330709127921508,
+            "test-530": 0.7504166862583017,
+            "test-1197": 0.6807622417828882,
+            "test-571": 0.5883357859107656,
+            "test-442": 0.7610240976253724,
+            "test-168": 0.7181232338617001,
+            "test-607": 0.6966860886257471,
+            "test-1023": 0.6828607070614077,
+            "test-1119": 0.9078054886799678,
+            "test-1198": 0.8041288375886244,
+            "test-397": 0.6431286632111728,
+            "test-564": 0.7110584384478607,
+            "test-345": 0.6274660884129493,
+            "test-667": 0.324260994071697,
+            "test-540": 0.7668770621021941,
+            "test-807": 0.7833433153372432,
+            "test-295": 0.7939313712474165,
+            "test-1187": 0.6915632443268156,
+            "test-969": 0.8303918318813936,
+            "test-316": 0.8506654158884916,
+            "test-328": 0.7333518539675342,
+            "test-238": 0.6518185362388952,
+            "test-697": 0.7240356994121178,
+            "test-309": 0.7679307916678757,
+            "test-1163": 0.6997747220374366,
+            "test-1084": 0.42247983556257657,
+            "test-250": 0.821614028520529,
+            "test-324": 0.7249123892918531,
+            "test-1315": 0.715106740452595,
+            "test-130": 0.7367961987415469,
+            "test-68": 0.57488301160516,
+            "test-1318": 0.710794180830798,
+            "test-248": 0.6116880907435288,
+            "test-167": 0.5935852376116619,
+            "test-918": 0.5132022260825428,
+            "test-1279": 0.8255190698523946,
+            "test-837": 0.9838525871073873,
+            "test-201": 0.7767420243088372,
+            "test-794": 0.6599081796533878,
+            "test-821": 0.9405506473130447,
+            "test-270": 0.8026067977746937
+          }
+        },
+        "strong_minus_native_mae_s": {
+          "observed": -0.0021859486629302177,
+          "paired_within_client_95": [
+            -0.007833351482462754,
+            0.0037359580382721413
+          ]
+        },
+        "weak_minus_native_mae_s_sensitivity": {
+          "observed": -0.00016263421648077722,
+          "paired_within_client_95": [
+            -0.004022761470366093,
+            0.0044301692696215545
+          ],
+          "note": "Added after inspecting the primary comparison because the simpler ordinary progress model scored better. Exploratory."
+        },
+        "scope": "Fixed-capacity leave-cohort-out ridge. Target is remaining local generation wall time, not formal synchronization regret. Repeated questions not split across folds. Descriptive bootstrap conditional on fitted predictions/single GPU."
+      }
+    },
+    {
+      "deadline_s": 0.4,
+      "counts": {
+        "groups_at_deadline": 48,
+        "groups_already_finished": 1,
+        "groups_active_unfinished": 47,
+        "groups_with_accepted_tokens_so_far": 47,
+        "groups_with_certified_accepted_count": 28,
+        "groups_with_empirically_exact_all_counters": 32,
+        "messages": 2134,
+        "no_delta_messages": 96,
+        "messages_with_ambiguous_terminal": 28,
+        "messages_native_draft_differs_from_progress_opportunities": 0
+      },
+      "per_group": {
+        "test-260": {
+          "accepted_lower": 77,
+          "accepted_upper": 78,
+          "drafts_if_every_noninitial_event_drafts": 111,
+          "native": [
+            111,
+            111,
+            77
+          ],
+          "events_checked": {
+            "messages": 46,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            79,
+            15,
+            26,
+            72
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.39699190855026245,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 22,
+          "recent_events": 6,
+          "emitted_steps": 44
+        },
+        "test-369": {
+          "accepted_lower": 115,
+          "accepted_upper": 115,
+          "drafts_if_every_noninitial_event_drafts": 165,
+          "native": [
+            165,
+            165,
+            115
+          ],
+          "events_checked": {
+            "messages": 45,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            74,
+            71,
+            74,
+            65
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3983718454837799,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 42,
+          "recent_events": 6,
+          "emitted_steps": 43
+        },
+        "test-780": {
+          "accepted_lower": 0,
+          "accepted_upper": 0,
+          "drafts_if_every_noninitial_event_drafts": 0,
+          "native": [
+            0,
+            0,
+            0
+          ],
+          "events_checked": {
+            "messages": 2,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finished_count": 0,
+          "started_count": 0,
+          "last_s": 0.001158691942691803,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 0,
+          "recent_events": 0,
+          "emitted_steps": 0
+        },
+        "test-240": {
+          "accepted_lower": 73,
+          "accepted_upper": 74,
+          "drafts_if_every_noninitial_event_drafts": 96,
+          "native": [
+            96,
+            96,
+            74
+          ],
+          "events_checked": {
+            "messages": 46,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            77,
+            8,
+            10,
+            78
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.3992006331682205,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 23,
+          "recent_events": 6,
+          "emitted_steps": 44
+        },
+        "test-865": {
+          "accepted_lower": 104,
+          "accepted_upper": 105,
+          "drafts_if_every_noninitial_event_drafts": 123,
+          "native": [
+            123,
+            123,
+            104
+          ],
+          "events_checked": {
+            "messages": 44,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            82,
+            73,
+            3,
+            73
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.39490480348467827,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 30,
+          "recent_events": 6,
+          "emitted_steps": 42
+        },
+        "test-1111": {
+          "accepted_lower": 104,
+          "accepted_upper": 104,
+          "drafts_if_every_noninitial_event_drafts": 147,
+          "native": [
+            147,
+            147,
+            104
+          ],
+          "events_checked": {
+            "messages": 47,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            77,
+            79,
+            73,
+            26
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.39722393080592155,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 31,
+          "recent_events": 6,
+          "emitted_steps": 45
+        },
+        "test-163": {
+          "accepted_lower": 111,
+          "accepted_upper": 111,
+          "drafts_if_every_noninitial_event_drafts": 157,
+          "native": [
+            157,
+            157,
+            111
+          ],
+          "events_checked": {
+            "messages": 43,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            71,
+            70,
+            62,
+            69
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3952656351029873,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 38,
+          "recent_events": 5,
+          "emitted_steps": 41
+        },
+        "test-574": {
+          "accepted_lower": 88,
+          "accepted_upper": 89,
+          "drafts_if_every_noninitial_event_drafts": 132,
+          "native": [
+            132,
+            132,
+            89
+          ],
+          "events_checked": {
+            "messages": 43,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            68,
+            26,
+            65,
+            65
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.39829134196043015,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 26,
+          "recent_events": 6,
+          "emitted_steps": 41
+        },
+        "test-530": {
+          "accepted_lower": 116,
+          "accepted_upper": 116,
+          "drafts_if_every_noninitial_event_drafts": 204,
+          "native": [
+            204,
+            204,
+            116
+          ],
+          "events_checked": {
+            "messages": 54,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            82,
+            73,
+            85,
+            84
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3978462889790535,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 37,
+          "recent_events": 6,
+          "emitted_steps": 52
+        },
+        "test-1197": {
+          "accepted_lower": 123,
+          "accepted_upper": 123,
+          "drafts_if_every_noninitial_event_drafts": 158,
+          "native": [
+            158,
+            158,
+            123
+          ],
+          "events_checked": {
+            "messages": 43,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            76,
+            71,
+            69,
+            69
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.398199625313282,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 39,
+          "recent_events": 6,
+          "emitted_steps": 41
+        },
+        "test-571": {
+          "accepted_lower": 100,
+          "accepted_upper": 101,
+          "drafts_if_every_noninitial_event_drafts": 131,
+          "native": [
+            131,
+            131,
+            101
+          ],
+          "events_checked": {
+            "messages": 42,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            76,
+            65,
+            66,
+            28
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.3953123837709427,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 36,
+          "recent_events": 6,
+          "emitted_steps": 40
+        },
+        "test-442": {
+          "accepted_lower": 92,
+          "accepted_upper": 93,
+          "drafts_if_every_noninitial_event_drafts": 125,
+          "native": [
+            125,
+            125,
+            93
+          ],
+          "events_checked": {
+            "messages": 43,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            72,
+            72,
+            69,
+            8
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.3941241130232811,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 28,
+          "recent_events": 6,
+          "emitted_steps": 41
+        },
+        "test-168": {
+          "accepted_lower": 65,
+          "accepted_upper": 69,
+          "drafts_if_every_noninitial_event_drafts": 91,
+          "native": [
+            91,
+            91,
+            68
+          ],
+          "events_checked": {
+            "messages": 42,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 4,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            36,
+            54,
+            67,
+            3
+          ],
+          "finished_count": 4,
+          "started_count": 4,
+          "last_s": 0.3817811906337738,
+          "last_running": 0,
+          "last_waiting": 0,
+          "recent_tokens": 6,
+          "recent_events": 4,
+          "emitted_steps": 40
+        },
+        "test-607": {
+          "accepted_lower": 89,
+          "accepted_upper": 90,
+          "drafts_if_every_noninitial_event_drafts": 124,
+          "native": [
+            124,
+            124,
+            90
+          ],
+          "events_checked": {
+            "messages": 44,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            71,
+            71,
+            4,
+            71
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.3975275531411171,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 33,
+          "recent_events": 6,
+          "emitted_steps": 42
+        },
+        "test-1023": {
+          "accepted_lower": 109,
+          "accepted_upper": 110,
+          "drafts_if_every_noninitial_event_drafts": 136,
+          "native": [
+            136,
+            136,
+            110
+          ],
+          "events_checked": {
+            "messages": 46,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            47,
+            78,
+            45,
+            79
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.3956017345190048,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 24,
+          "recent_events": 6,
+          "emitted_steps": 44
+        },
+        "test-1119": {
+          "accepted_lower": 120,
+          "accepted_upper": 120,
+          "drafts_if_every_noninitial_event_drafts": 175,
+          "native": [
+            175,
+            175,
+            120
+          ],
+          "events_checked": {
+            "messages": 47,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            77,
+            76,
+            73,
+            73
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3986358754336834,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 38,
+          "recent_events": 6,
+          "emitted_steps": 45
+        },
+        "test-1198": {
+          "accepted_lower": 135,
+          "accepted_upper": 135,
+          "drafts_if_every_noninitial_event_drafts": 173,
+          "native": [
+            173,
+            173,
+            135
+          ],
+          "events_checked": {
+            "messages": 47,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            78,
+            79,
+            79,
+            76
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3981413431465626,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 41,
+          "recent_events": 6,
+          "emitted_steps": 45
+        },
+        "test-397": {
+          "accepted_lower": 107,
+          "accepted_upper": 109,
+          "drafts_if_every_noninitial_event_drafts": 153,
+          "native": [
+            153,
+            153,
+            108
+          ],
+          "events_checked": {
+            "messages": 49,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 2,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            72,
+            78,
+            44,
+            70
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.39761747419834137,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 17,
+          "recent_events": 6,
+          "emitted_steps": 47
+        },
+        "test-564": {
+          "accepted_lower": 123,
+          "accepted_upper": 123,
+          "drafts_if_every_noninitial_event_drafts": 177,
+          "native": [
+            177,
+            177,
+            123
+          ],
+          "events_checked": {
+            "messages": 48,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            83,
+            69,
+            75,
+            77
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.39382287859916687,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 40,
+          "recent_events": 6,
+          "emitted_steps": 46
+        },
+        "test-345": {
+          "accepted_lower": 141,
+          "accepted_upper": 141,
+          "drafts_if_every_noninitial_event_drafts": 169,
+          "native": [
+            169,
+            169,
+            141
+          ],
+          "events_checked": {
+            "messages": 46,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            81,
+            82,
+            76,
+            75
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.394031573086977,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 48,
+          "recent_events": 6,
+          "emitted_steps": 44
+        },
+        "test-667": {
+          "accepted_lower": 71,
+          "accepted_upper": 74,
+          "drafts_if_every_noninitial_event_drafts": 114,
+          "native": [
+            114,
+            114,
+            74
+          ],
+          "events_checked": {
+            "messages": 48,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 3,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            36,
+            31,
+            71,
+            51
+          ],
+          "finished_count": 3,
+          "started_count": 4,
+          "last_s": 0.3946813866496086,
+          "last_running": 1,
+          "last_waiting": 0,
+          "recent_tokens": 9,
+          "recent_events": 6,
+          "emitted_steps": 46
+        },
+        "test-540": {
+          "accepted_lower": 122,
+          "accepted_upper": 122,
+          "drafts_if_every_noninitial_event_drafts": 173,
+          "native": [
+            173,
+            173,
+            122
+          ],
+          "events_checked": {
+            "messages": 47,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            77,
+            77,
+            74,
+            71
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.39768342301249504,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 43,
+          "recent_events": 6,
+          "emitted_steps": 45
+        },
+        "test-807": {
+          "accepted_lower": 115,
+          "accepted_upper": 116,
+          "drafts_if_every_noninitial_event_drafts": 172,
+          "native": [
+            172,
+            172,
+            116
+          ],
+          "events_checked": {
+            "messages": 47,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            74,
+            74,
+            72,
+            71
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.3974311538040638,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 33,
+          "recent_events": 6,
+          "emitted_steps": 45
+        },
+        "test-295": {
+          "accepted_lower": 98,
+          "accepted_upper": 98,
+          "drafts_if_every_noninitial_event_drafts": 142,
+          "native": [
+            142,
+            142,
+            98
+          ],
+          "events_checked": {
+            "messages": 47,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            78,
+            72,
+            21,
+            73
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.39389643445611,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 27,
+          "recent_events": 6,
+          "emitted_steps": 45
+        },
+        "test-1187": {
+          "accepted_lower": 110,
+          "accepted_upper": 110,
+          "drafts_if_every_noninitial_event_drafts": 175,
+          "native": [
+            175,
+            175,
+            110
+          ],
+          "events_checked": {
+            "messages": 47,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            71,
+            76,
+            75,
+            67
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3955012522637844,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 41,
+          "recent_events": 6,
+          "emitted_steps": 45
+        },
+        "test-969": {
+          "accepted_lower": 91,
+          "accepted_upper": 91,
+          "drafts_if_every_noninitial_event_drafts": 153,
+          "native": [
+            153,
+            153,
+            91
+          ],
+          "events_checked": {
+            "messages": 42,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            58,
+            67,
+            57,
+            66
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3946519233286381,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 41,
+          "recent_events": 6,
+          "emitted_steps": 40
+        },
+        "test-316": {
+          "accepted_lower": 124,
+          "accepted_upper": 124,
+          "drafts_if_every_noninitial_event_drafts": 157,
+          "native": [
+            157,
+            157,
+            124
+          ],
+          "events_checked": {
+            "messages": 43,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            76,
+            66,
+            75,
+            68
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.39500662684440613,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 43,
+          "recent_events": 6,
+          "emitted_steps": 41
+        },
+        "test-328": {
+          "accepted_lower": 109,
+          "accepted_upper": 109,
+          "drafts_if_every_noninitial_event_drafts": 161,
+          "native": [
+            161,
+            161,
+            109
+          ],
+          "events_checked": {
+            "messages": 44,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            75,
+            64,
+            64,
+            71
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.39341476932168007,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 36,
+          "recent_events": 5,
+          "emitted_steps": 42
+        },
+        "test-238": {
+          "accepted_lower": 133,
+          "accepted_upper": 133,
+          "drafts_if_every_noninitial_event_drafts": 157,
+          "native": [
+            157,
+            157,
+            133
+          ],
+          "events_checked": {
+            "messages": 43,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            75,
+            78,
+            68,
+            73
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3976172134280205,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 46,
+          "recent_events": 6,
+          "emitted_steps": 41
+        },
+        "test-697": {
+          "accepted_lower": 65,
+          "accepted_upper": 66,
+          "drafts_if_every_noninitial_event_drafts": 118,
+          "native": [
+            118,
+            118,
+            66
+          ],
+          "events_checked": {
+            "messages": 42,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            65,
+            5,
+            62,
+            55
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.3966820649802685,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 30,
+          "recent_events": 6,
+          "emitted_steps": 40
+        },
+        "test-309": {
+          "accepted_lower": 75,
+          "accepted_upper": 75,
+          "drafts_if_every_noninitial_event_drafts": 147,
+          "native": [
+            147,
+            147,
+            75
+          ],
+          "events_checked": {
+            "messages": 43,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            61,
+            59,
+            59,
+            47
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.3936108127236366,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 23,
+          "recent_events": 5,
+          "emitted_steps": 41
+        },
+        "test-1163": {
+          "accepted_lower": 87,
+          "accepted_upper": 87,
+          "drafts_if_every_noninitial_event_drafts": 153,
+          "native": [
+            153,
+            153,
+            87
+          ],
+          "events_checked": {
+            "messages": 42,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            62,
+            69,
+            56,
+            57
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.398229505866766,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 39,
+          "recent_events": 6,
+          "emitted_steps": 40
+        },
+        "test-1084": {
+          "accepted_lower": 41,
+          "accepted_upper": 42,
+          "drafts_if_every_noninitial_event_drafts": 67,
+          "native": [
+            67,
+            67,
+            42
+          ],
+          "events_checked": {
+            "messages": 46,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            10,
+            8,
+            24,
+            70
+          ],
+          "finished_count": 3,
+          "started_count": 4,
+          "last_s": 0.3965935446321964,
+          "last_running": 1,
+          "last_waiting": 0,
+          "recent_tokens": 11,
+          "recent_events": 6,
+          "emitted_steps": 44
+        },
+        "test-250": {
+          "accepted_lower": 85,
+          "accepted_upper": 86,
+          "drafts_if_every_noninitial_event_drafts": 126,
+          "native": [
+            126,
+            126,
+            86
+          ],
+          "events_checked": {
+            "messages": 45,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            74,
+            3,
+            69,
+            69
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.3969101086258888,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 30,
+          "recent_events": 6,
+          "emitted_steps": 43
+        },
+        "test-324": {
+          "accepted_lower": 89,
+          "accepted_upper": 90,
+          "drafts_if_every_noninitial_event_drafts": 131,
+          "native": [
+            131,
+            131,
+            89
+          ],
+          "events_checked": {
+            "messages": 47,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            76,
+            74,
+            2,
+            72
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.3941248618066311,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 31,
+          "recent_events": 6,
+          "emitted_steps": 45
+        },
+        "test-1315": {
+          "accepted_lower": 102,
+          "accepted_upper": 103,
+          "drafts_if_every_noninitial_event_drafts": 160,
+          "native": [
+            160,
+            160,
+            103
+          ],
+          "events_checked": {
+            "messages": 48,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            51,
+            67,
+            72,
+            76
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.39536238834261894,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 28,
+          "recent_events": 6,
+          "emitted_steps": 46
+        },
+        "test-130": {
+          "accepted_lower": 63,
+          "accepted_upper": 66,
+          "drafts_if_every_noninitial_event_drafts": 95,
+          "native": [
+            95,
+            95,
+            65
+          ],
+          "events_checked": {
+            "messages": 50,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 3,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            81,
+            5,
+            70,
+            6
+          ],
+          "finished_count": 3,
+          "started_count": 4,
+          "last_s": 0.3949053920805454,
+          "last_running": 1,
+          "last_waiting": 0,
+          "recent_tokens": 11,
+          "recent_events": 6,
+          "emitted_steps": 48
+        },
+        "test-68": {
+          "accepted_lower": 157,
+          "accepted_upper": 157,
+          "drafts_if_every_noninitial_event_drafts": 181,
+          "native": [
+            181,
+            181,
+            157
+          ],
+          "events_checked": {
+            "messages": 49,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            85,
+            85,
+            87,
+            85
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.39631830900907516,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 44,
+          "recent_events": 6,
+          "emitted_steps": 47
+        },
+        "test-1318": {
+          "accepted_lower": 114,
+          "accepted_upper": 114,
+          "drafts_if_every_noninitial_event_drafts": 165,
+          "native": [
+            165,
+            165,
+            114
+          ],
+          "events_checked": {
+            "messages": 45,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            76,
+            76,
+            72,
+            59
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3935919776558876,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 40,
+          "recent_events": 6,
+          "emitted_steps": 43
+        },
+        "test-248": {
+          "accepted_lower": 129,
+          "accepted_upper": 129,
+          "drafts_if_every_noninitial_event_drafts": 163,
+          "native": [
+            163,
+            163,
+            129
+          ],
+          "events_checked": {
+            "messages": 48,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            70,
+            82,
+            76,
+            68
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.39598559588193893,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 21,
+          "recent_events": 6,
+          "emitted_steps": 46
+        },
+        "test-167": {
+          "accepted_lower": 150,
+          "accepted_upper": 150,
+          "drafts_if_every_noninitial_event_drafts": 175,
+          "native": [
+            175,
+            175,
+            150
+          ],
+          "events_checked": {
+            "messages": 47,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            87,
+            79,
+            84,
+            79
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3952459655702114,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 47,
+          "recent_events": 6,
+          "emitted_steps": 45
+        },
+        "test-918": {
+          "accepted_lower": 105,
+          "accepted_upper": 106,
+          "drafts_if_every_noninitial_event_drafts": 142,
+          "native": [
+            142,
+            142,
+            106
+          ],
+          "events_checked": {
+            "messages": 48,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            68,
+            26,
+            77,
+            80
+          ],
+          "finished_count": 2,
+          "started_count": 4,
+          "last_s": 0.3972709998488426,
+          "last_running": 2,
+          "last_waiting": 0,
+          "recent_tokens": 19,
+          "recent_events": 6,
+          "emitted_steps": 46
+        },
+        "test-1279": {
+          "accepted_lower": 104,
+          "accepted_upper": 104,
+          "drafts_if_every_noninitial_event_drafts": 157,
+          "native": [
+            157,
+            157,
+            104
+          ],
+          "events_checked": {
+            "messages": 43,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            66,
+            64,
+            66,
+            69
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3961034268140793,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 43,
+          "recent_events": 6,
+          "emitted_steps": 41
+        },
+        "test-837": {
+          "accepted_lower": 106,
+          "accepted_upper": 106,
+          "drafts_if_every_noninitial_event_drafts": 165,
+          "native": [
+            165,
+            165,
+            106
+          ],
+          "events_checked": {
+            "messages": 45,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            72,
+            66,
+            70,
+            67
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.3991176150739193,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 37,
+          "recent_events": 6,
+          "emitted_steps": 43
+        },
+        "test-201": {
+          "accepted_lower": 95,
+          "accepted_upper": 95,
+          "drafts_if_every_noninitial_event_drafts": 161,
+          "native": [
+            161,
+            161,
+            95
+          ],
+          "events_checked": {
+            "messages": 44,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            62,
+            66,
+            64,
+            68
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.39620452001690865,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 39,
+          "recent_events": 6,
+          "emitted_steps": 42
+        },
+        "test-794": {
+          "accepted_lower": 121,
+          "accepted_upper": 122,
+          "drafts_if_every_noninitial_event_drafts": 161,
+          "native": [
+            161,
+            161,
+            121
+          ],
+          "events_checked": {
+            "messages": 44,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 1,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            77,
+            70,
+            67,
+            72
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.39486490935087204,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 36,
+          "recent_events": 5,
+          "emitted_steps": 42
+        },
+        "test-821": {
+          "accepted_lower": 108,
+          "accepted_upper": 108,
+          "drafts_if_every_noninitial_event_drafts": 153,
+          "native": [
+            153,
+            153,
+            108
+          ],
+          "events_checked": {
+            "messages": 42,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            68,
+            70,
+            63,
+            64
+          ],
+          "finished_count": 0,
+          "started_count": 4,
+          "last_s": 0.398634385317564,
+          "last_running": 4,
+          "last_waiting": 0,
+          "recent_tokens": 43,
+          "recent_events": 6,
+          "emitted_steps": 40
+        },
+        "test-270": {
+          "accepted_lower": 99,
+          "accepted_upper": 99,
+          "drafts_if_every_noninitial_event_drafts": 117,
+          "native": [
+            117,
+            117,
+            99
+          ],
+          "events_checked": {
+            "messages": 41,
+            "no_delta_messages": 2,
+            "messages_with_ambiguous_terminal": 0,
+            "messages_native_draft_differs_from_progress_opportunities": 0
+          },
+          "tokens_by_stream": [
+            10,
+            71,
+            69,
+            70
+          ],
+          "finished_count": 1,
+          "started_count": 4,
+          "last_s": 0.39432062208652496,
+          "last_running": 3,
+          "last_waiting": 0,
+          "recent_tokens": 27,
+          "recent_events": 5,
+          "emitted_steps": 39
+        }
+      },
+      "perfect_label_revelation_on_ambiguous_only_s": 8.605346576869488,
+      "hypothetical_upper_fraction_if_action_gap_only_residual_generation": 0.18754960502079238,
+      "mean_action_gap_on_ambiguous_needed_for_15pct_of_same_local_total_s": 0.3441228219028562,
+      "accepted_oracle_scope": "Free perfect hindsight on potentially ambiguous accepted-count groups. Only a local proxy if each possible action gap is bounded by remaining local generation and the denominator uses this same serial sum.",
+      "causal_imputation_audit": {
+        "rule": "D and B predict one after each first delta; A predicts the committed-stream lower bound. No native counters used at inference.",
+        "actual_mismatch_group_ids": [
+          "test-240",
+          "test-574",
+          "test-571",
+          "test-442",
+          "test-168",
+          "test-607",
+          "test-1023",
+          "test-397",
+          "test-667",
+          "test-807",
+          "test-697",
+          "test-1084",
+          "test-250",
+          "test-1315",
+          "test-130",
+          "test-918"
+        ],
+        "sum_residual_local_generation_on_actual_mismatches_s": 6.5879741460084915,
+        "hypothetical_gain_fraction_upper_if_action_gap_only_residual_local_generation": 0.14358189271449068,
+        "scope": "A finite-sample replacement sensitivity. Requires actual paired action gap for an end-to-end bound. If native S equals the imputation, any enhanced policy can be mimicked at this point."
+      },
+      "forecast": {
+        "weak_progress": {
+          "MAE_s": 0.15482119577572745,
+          "predicted_s": {
+            "test-260": 0.2535458469740374,
+            "test-369": 0.6735394558336134,
+            "test-780": 1.004809067823813,
+            "test-240": 0.17587440499503348,
+            "test-865": 0.5603425346128856,
+            "test-1111": 0.5554555509021702,
+            "test-163": 0.7168790972085902,
+            "test-574": 0.6325488759643915,
+            "test-530": 0.6761792264196196,
+            "test-1197": 0.5852694874904636,
+            "test-571": 0.5523012614164468,
+            "test-442": 0.6810281759825771,
+            "test-168": 0.0,
+            "test-607": 0.6700064330215776,
+            "test-1023": 0.3031418470731758,
+            "test-1119": 0.7539491122774064,
+            "test-1198": 0.6680809254454491,
+            "test-397": 0.4204368903114505,
+            "test-564": 0.572333650168439,
+            "test-345": 0.5836561486864276,
+            "test-667": 0.18213015641906566,
+            "test-540": 0.6477738539795603,
+            "test-807": 0.5690131452312646,
+            "test-295": 0.6704567205821013,
+            "test-1187": 0.6091589631924388,
+            "test-969": 0.7152069685610598,
+            "test-316": 0.691216366485741,
+            "test-328": 0.6427596127397674,
+            "test-238": 0.5828128698404178,
+            "test-697": 0.6298002450650227,
+            "test-309": 0.5633421187712913,
+            "test-1163": 0.47450013348609615,
+            "test-1084": 0.13523640686843974,
+            "test-250": 0.6561617196663817,
+            "test-324": 0.6066711502254363,
+            "test-1315": 0.3751345182055767,
+            "test-130": 0.06757710116823146,
+            "test-68": 0.5464964452176011,
+            "test-1318": 0.6188079545199778,
+            "test-248": 0.28982600283298765,
+            "test-167": 0.5416036930619967,
+            "test-918": 0.3747104538719276,
+            "test-1279": 0.6848039116518458,
+            "test-837": 0.7560306062369775,
+            "test-201": 0.6695360257208415,
+            "test-794": 0.4562236641286562,
+            "test-821": 0.7472226647942478,
+            "test-270": 0.6880486412852402
+          }
+        },
+        "strong_progress": {
+          "MAE_s": 0.18155511990634862,
+          "predicted_s": {
+            "test-260": 0.28872828582106624,
+            "test-369": 0.6736162980668315,
+            "test-780": 0.0,
+            "test-240": 0.16143033279074398,
+            "test-865": 0.5201874527442512,
+            "test-1111": 0.5610376351160042,
+            "test-163": 0.7181888804826642,
+            "test-574": 0.6084196577886399,
+            "test-530": 0.8141830496855951,
+            "test-1197": 0.5813994679989576,
+            "test-571": 0.5253036959040179,
+            "test-442": 0.6601433047595311,
+            "test-168": 0.0,
+            "test-607": 0.6627015837160248,
+            "test-1023": 0.2589910947764465,
+            "test-1119": 0.7275620658957287,
+            "test-1198": 0.6230980463011737,
+            "test-397": 0.4241498845702345,
+            "test-564": 0.5498443530690572,
+            "test-345": 0.5651538841918418,
+            "test-667": 0.14596485524677294,
+            "test-540": 0.6289438355824328,
+            "test-807": 0.5643040144065508,
+            "test-295": 0.6862330738088808,
+            "test-1187": 0.6260624946945328,
+            "test-969": 0.7958449260340624,
+            "test-316": 0.6617046879543876,
+            "test-328": 0.6696034738297567,
+            "test-238": 0.5603770633386538,
+            "test-697": 0.6297571901364315,
+            "test-309": 0.6202820966039274,
+            "test-1163": 0.4792002420846836,
+            "test-1084": 0.05344924312485988,
+            "test-250": 0.6612131887338245,
+            "test-324": 0.6008215376087214,
+            "test-1315": 0.34348897618731355,
+            "test-130": 0.06813210051091989,
+            "test-68": 0.5078900804508472,
+            "test-1318": 0.6265467692528777,
+            "test-248": 0.2310138321183487,
+            "test-167": 0.49972387878702174,
+            "test-918": 0.3407599703839037,
+            "test-1279": 0.6504333250801744,
+            "test-837": 0.7258150869311636,
+            "test-201": 0.6976902452892005,
+            "test-794": 0.5495869908543436,
+            "test-821": 0.751596133054704,
+            "test-270": 0.7201157461234772
+          }
+        },
+        "strong_plus_native_residuals": {
+          "MAE_s": 0.18281100398668304,
+          "predicted_s": {
+            "test-260": 0.29267727845137453,
+            "test-369": 0.6732524313057628,
+            "test-780": 0.0,
+            "test-240": 0.14501695378292823,
+            "test-865": 0.5226346000094345,
+            "test-1111": 0.5632756219545012,
+            "test-163": 0.7178929056554499,
+            "test-574": 0.5878824468315522,
+            "test-530": 0.8109279566425087,
+            "test-1197": 0.5809830945016289,
+            "test-571": 0.5295751776357299,
+            "test-442": 0.6346325471604123,
+            "test-168": 0.0,
+            "test-607": 0.6390042567008951,
+            "test-1023": 0.2588636487675484,
+            "test-1119": 0.7271889372264431,
+            "test-1198": 0.6231494212401569,
+            "test-397": 0.4245247662188819,
+            "test-564": 0.5499977615228555,
+            "test-345": 0.5574376685403541,
+            "test-667": 0.0803550401807136,
+            "test-540": 0.6289480332407821,
+            "test-807": 0.5620677547700614,
+            "test-295": 0.7063728534872853,
+            "test-1187": 0.6262769067279095,
+            "test-969": 0.7957099551357728,
+            "test-316": 0.6612486804565673,
+            "test-328": 0.6692021255614906,
+            "test-238": 0.5598733034676024,
+            "test-697": 0.6282277889913558,
+            "test-309": 0.653198285715277,
+            "test-1163": 0.47590299433168254,
+            "test-1084": 0.08864004092942246,
+            "test-250": 0.6648277395750044,
+            "test-324": 0.6032763896327477,
+            "test-1315": 0.34428861095892366,
+            "test-130": 0.031080113614628146,
+            "test-68": 0.5092210113261784,
+            "test-1318": 0.6266790612361043,
+            "test-248": 0.23548736599427994,
+            "test-167": 0.4989053949425078,
+            "test-918": 0.3411485053620516,
+            "test-1279": 0.6497865840546531,
+            "test-837": 0.7245783717767235,
+            "test-201": 0.701427402543106,
+            "test-794": 0.5508664943875284,
+            "test-821": 0.7513083743472994,
+            "test-270": 0.7177835819370667
+          }
+        },
+        "weak_plus_native_residuals_sensitivity": {
+          "MAE_s": 0.15598792493265742,
+          "predicted_s": {
+            "test-260": 0.30468010444619686,
+            "test-369": 0.6717469630780519,
+            "test-780": 1.0270371595093444,
+            "test-240": 0.15965187754292132,
+            "test-865": 0.5707484010272361,
+            "test-1111": 0.5644054623292434,
+            "test-163": 0.7166910999824466,
+            "test-574": 0.6114187048089396,
+            "test-530": 0.6678882506456923,
+            "test-1197": 0.5853759500434038,
+            "test-571": 0.5471470923691506,
+            "test-442": 0.6557248963857616,
+            "test-168": 0.0,
+            "test-607": 0.6461708796512435,
+            "test-1023": 0.30198606759757757,
+            "test-1119": 0.7521306518336556,
+            "test-1198": 0.667981645477639,
+            "test-397": 0.4188654827662378,
+            "test-564": 0.5692905768666563,
+            "test-345": 0.5775811448539534,
+            "test-667": 0.11169387202591163,
+            "test-540": 0.6476909156352958,
+            "test-807": 0.5589990716314654,
+            "test-295": 0.6904710421066971,
+            "test-1187": 0.6096798147127662,
+            "test-969": 0.7157823862667941,
+            "test-316": 0.6901682202790475,
+            "test-328": 0.6422002199346438,
+            "test-238": 0.5832115721216895,
+            "test-697": 0.6142668856752713,
+            "test-309": 0.5940183191433333,
+            "test-1163": 0.47887211569099636,
+            "test-1084": 0.17096897491621976,
+            "test-250": 0.6513144164442313,
+            "test-324": 0.6310328533778169,
+            "test-1315": 0.38023761692513486,
+            "test-130": 0.02733310852471027,
+            "test-68": 0.544704631846453,
+            "test-1318": 0.6183647233284209,
+            "test-248": 0.33647426211331743,
+            "test-167": 0.538871274877686,
+            "test-918": 0.37481916670787074,
+            "test-1279": 0.6856798738587192,
+            "test-837": 0.7575926379022928,
+            "test-201": 0.6733776851759845,
+            "test-794": 0.4801038422208797,
+            "test-821": 0.7469811123595111,
+            "test-270": 0.6928636462901787
+          }
+        },
+        "strong_minus_native_mae_s": {
+          "observed": -0.0012558840803344185,
+          "paired_within_client_95": [
+            -0.005302101013453038,
+            0.0030243181489177664
+          ]
+        },
+        "weak_minus_native_mae_s_sensitivity": {
+          "observed": -0.0011667291569299697,
+          "paired_within_client_95": [
+            -0.006090607189503056,
+            0.004531181721556156
+          ],
+          "note": "Added after inspecting the primary comparison because the simpler ordinary progress model scored better. Exploratory."
+        },
+        "scope": "Fixed-capacity leave-cohort-out ridge. Target is remaining local generation wall time, not formal synchronization regret. Repeated questions not split across folds. Descriptive bootstrap conditional on fitted predictions/single GPU."
+      }
+    }
+  ],
+  "control": {
+    "ar": {
+      "group_median_s": 0.9088006373494864,
+      "group_total_s": 39.54250029847026,
+      "accuracy": 0.17708333333333334,
+      "cap_count": 55
+    },
+    "mtp1": {
+      "group_median_s": 1.0429007932543755,
+      "group_total_s": 45.88304292038083,
+      "accuracy": 0.21354166666666666,
+      "cap_count": 52
+    }
+  },
+  "scope": "Authentic on-policy generation telemetry in one frozen normal cloud policy on one sequential GPU. No cross-region task branches or time-to-quality inference."
+}

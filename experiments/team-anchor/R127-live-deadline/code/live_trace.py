@@ -43,6 +43,7 @@ def run(args):
              "worker_extension_cls":"bench_worker.PilotWorker"}
     if args.arm=="mtp1":
         options["speculative_config"]={"method":"mtp","num_speculative_tokens":1}
+    frozen_options=json.loads(json.dumps(options))
     start=time_s()
     model=LLM(**options)
     engine=model.llm_engine
@@ -92,7 +93,7 @@ def run(args):
     engine.engine_core.get_output=tap
     args.out.mkdir(exist_ok=False,parents=True)
     final_path=args.out/"groups.jsonl"
-    meta={"arm":args.arm,"model_config":options,"installed":init,"startup_s":t_ready,
+    meta={"arm":args.arm,"model_config":frozen_options,"installed":init,"startup_s":t_ready,
           "torch":torch.__version__,"vllm":vllm.__version__,"gpu":torch.cuda.get_device_name(),
           "data_sha256":file_hash(args.data),"archive_sha256":file_hash(args.archive),
           "instrument_sha256":file_hash(Path(__file__)),

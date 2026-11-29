@@ -1,0 +1,1 @@
+../hfl-math-pilot-01/vllm-env/bin/python -u -B code/live_trace.py --model ../hfl-math-pilot-01/models/qwen --archive ../hfl-math-pilot-01/results/training/snapshots.pt --data data/test.jsonl --arm mtp1 --out results/mtp1 

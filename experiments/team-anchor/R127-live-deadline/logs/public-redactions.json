@@ -1,0 +1,21 @@
+{
+  "scope": "Internal engine connection addresses in logs. Only public copy changed. All raw trace and answer records preserved.",
+  "files": {
+    "logs/ar.log": {
+      "original_sha256": "a9092a36c81d286bc210ec659a991b540b8126dfab716cc7383fd79c5244c34c",
+      "public_sha256": "a1338122aad626a0bf59ff66ba379c006125e13314067e90a159a05feef0c456"
+    },
+    "logs/mtp1.log": {
+      "original_sha256": "a26002a7216a3ff8aeba27b0dca93e357c5f7eaf5ad49ee946e63a74fb153e3d",
+      "public_sha256": "cd2bf1d2ed8c8e4aeaa4c7cc837e33b71d50bddc2c44947ab9f4297f8297818c"
+    },
+    "logs/preflight-fixed-mtp1.log": {
+      "original_sha256": "e100851a0237e1c2c036a1706af5b245a8f799cd0c9fab60292f7565f8d44ff4",
+      "public_sha256": "cefe7e97f1ced156c0033123493c26deaec65714beeaf0d9f7312dccf7a2fce7"
+    },
+    "logs/preflight-mtp1.log": {
+      "original_sha256": "3de5b43dcd7d4f3a23e2d1244311e09d8b9972e33a7d77d1f39dc47ab2ff6e91",
+      "public_sha256": "8078363775f664cb7aab330d38738999d81a6964fb16443e1c4a5df12ca168ee"
+    }
+  }
+}

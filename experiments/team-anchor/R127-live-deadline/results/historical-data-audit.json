@@ -1,0 +1,653 @@
+{
+  "admissibility": {
+    "forbidden_substitutions": [
+      "fraction of eventual count proportional to final wall time",
+      "truncate complete answers by token index and call them visible at a wall-clock deadline",
+      "sum or linearly interpolate per-request endpoint scalars as shared message chronology",
+      "use the nearest GPU telemetry timestamp as token availability",
+      "attach final counters to start_group or an earlier query"
+    ],
+    "prospective_decision_choices_with_matched_time_to_quality": false,
+    "runtime_known_ex_ante_covariates": [
+      "prompt/task",
+      "region/client mapping",
+      "model/version and decode cap"
+    ],
+    "timestamped_within_group_ordinary_features": false,
+    "timestamped_within_group_verification_features": false,
+    "usable_deadline_eval_rows": 0,
+    "usable_deadline_train_rows": 0
+  },
+  "decision": "Neither R125 nor R126 supplies training or test rows for a real within-rollout deadline X/S predictor.",
+  "nonidentification_witness": {
+    "accepted_per_message": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "completions": [
+      {
+        "accepted_before_cutoff": 2,
+        "committed_before_cutoff": 6,
+        "message_arrival_ms": [
+          25,
+          90,
+          145,
+          230,
+          390
+        ],
+        "same_historically_archived_totals": {
+          "first_to_last_ms": 365,
+          "first_token_ms": 25,
+          "n_draft_accepted": 2,
+          "n_draft_attempts": 4,
+          "n_generated_tokens": 7,
+          "outer_group_completion_ms": 410
+        }
+      },
+      {
+        "accepted_before_cutoff": 1,
+        "committed_before_cutoff": 4,
+        "message_arrival_ms": [
+          25,
+          120,
+          165,
+          310,
+          390
+        ],
+        "same_historically_archived_totals": {
+          "first_to_last_ms": 365,
+          "first_token_ms": 25,
+          "n_draft_accepted": 2,
+          "n_draft_attempts": 4,
+          "n_generated_tokens": 7,
+          "outer_group_completion_ms": 410
+        }
+      }
+    ],
+    "cutoff_ms": 250,
+    "increment_per_message": [
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    "scope": "Constructed observational compatibility example, not real data; full tokens, verification ordering, per-answer end points and counters can coincide while interior wall-clock observations differ."
+  },
+  "r125": {
+    "archive_bench": {
+      "any_timing_keys": [
+        "decode_s",
+        "prefill_to_first_s",
+        "queue_s",
+        "rollback_seconds",
+        "seconds",
+        "ttft_s"
+      ],
+      "counter_shapes": {
+        "absent": 1157,
+        "num_accepted_tokens,num_draft_tokens,num_drafts": 4175
+      },
+      "counts_by_arm": {
+        "ar": 1157,
+        "lookup2": 578,
+        "lookup4": 576,
+        "mtp1": 961,
+        "mtp2": 2060
+      },
+      "counts_by_mode": {
+        "greedy": 1395,
+        "sample": 3937
+      },
+      "distinct_group_keys_within_inventory": 2088,
+      "files": 46,
+      "nonnull_answer_clock_summaries": {
+        "decode_s": 17143,
+        "prefill_to_first_s": 17143,
+        "queue_s": 17143,
+        "ttft_s": 17143
+      },
+      "rows": 5332
+    },
+    "archive_events": {
+      "any_timing_keys_by_event": {
+        "install": [
+          "seconds"
+        ],
+        "instrumented_repeat_outside_primary": [
+          "cuda_stream_seconds",
+          "decode_s",
+          "host_seconds",
+          "prefill_to_first_s",
+          "queue_s",
+          "rollback_seconds",
+          "seconds",
+          "ttft_s"
+        ],
+        "start_group": [],
+        "warmup": [
+          "decode_s",
+          "prefill_to_first_s",
+          "queue_s",
+          "rollback_seconds",
+          "seconds",
+          "ttft_s"
+        ]
+      },
+      "event_counts": {
+        "install": 126,
+        "instrumented_repeat_outside_primary": 84,
+        "start_group": 2680,
+        "warmup": 124
+      },
+      "files": 46,
+      "top_keys_by_event": {
+        "install": [
+          "event",
+          "seconds",
+          "status"
+        ],
+        "instrumented_repeat_outside_primary": [
+          "event",
+          "note",
+          "patched",
+          "row",
+          "spans"
+        ],
+        "start_group": [
+          "event",
+          "key"
+        ],
+        "warmup": [
+          "event",
+          "row"
+        ]
+      }
+    },
+    "availability_facts": [
+      "Prompt IDs and fixed study strata can be known when a request is dispatched.",
+      "bench.py computes engine counter differences across a blocking LLM.generate call; only final deltas are saved.",
+      "The retained per-answer queue/prefill/TTFT/decode scalars are retrospective request-clock summaries, without group receipt time for individual ordinary tokens or verifier counters.",
+      "events.jsonl start_group carries no time; the time-bearing installation records do not date individual rollout messages.",
+      "Profile spans are sums per operator name after CUDA synchronization in an instrumented separate repeat, not chronological event timestamps.",
+      "Native log summaries and device-monitor streams are real timestamped aggregates, but lack a per-group availability clock or per-request counter attribution at 100–400 ms.",
+      "Training start/finish offsets concern group work with separate model/code, not receipt of streamed SD events. They cannot be joined to matching hypothetical branches by token or seed alone."
+    ],
+    "canonical_bench": {
+      "any_timing_keys": [
+        "decode_s",
+        "prefill_to_first_s",
+        "queue_s",
+        "rollback_seconds",
+        "seconds",
+        "ttft_s"
+      ],
+      "counter_shapes": {
+        "absent": 768,
+        "num_accepted_tokens,num_draft_tokens,num_drafts": 1536
+      },
+      "counts_by_arm": {
+        "ar": 768,
+        "lookup2": 288,
+        "lookup4": 288,
+        "mtp1": 672,
+        "mtp2": 288
+      },
+      "counts_by_mode": {
+        "greedy": 576,
+        "sample": 1728
+      },
+      "distinct_group_keys_within_inventory": 2080,
+      "files": 13,
+      "nonnull_answer_clock_summaries": {
+        "decode_s": 7488,
+        "prefill_to_first_s": 7488,
+        "queue_s": 7488,
+        "ttft_s": 7488
+      },
+      "rows": 2304
+    },
+    "canonical_events": {
+      "any_timing_keys_by_event": {
+        "install": [
+          "seconds"
+        ],
+        "instrumented_repeat_outside_primary": [
+          "cuda_stream_seconds",
+          "decode_s",
+          "host_seconds",
+          "prefill_to_first_s",
+          "queue_s",
+          "rollback_seconds",
+          "seconds",
+          "ttft_s"
+        ],
+        "start_group": [],
+        "warmup": [
+          "decode_s",
+          "prefill_to_first_s",
+          "queue_s",
+          "rollback_seconds",
+          "seconds",
+          "ttft_s"
+        ]
+      },
+      "event_counts": {
+        "install": 53,
+        "instrumented_repeat_outside_primary": 33,
+        "start_group": 1632,
+        "warmup": 53
+      },
+      "files": 13,
+      "top_keys_by_event": {
+        "install": [
+          "event",
+          "seconds",
+          "status"
+        ],
+        "instrumented_repeat_outside_primary": [
+          "event",
+          "note",
+          "patched",
+          "row",
+          "spans"
+        ],
+        "start_group": [
+          "event",
+          "key"
+        ],
+        "warmup": [
+          "event",
+          "row"
+        ]
+      }
+    },
+    "logging": {
+      "gpu_telemetry": [
+        {
+          "columns": [
+            "timestamp",
+            "temperature.gpu",
+            "power.draw [W]",
+            "clocks.current.sm [MHz]",
+            "clocks.current.memory [MHz]",
+            "memory.used [MiB]",
+            "utilization.gpu [%]",
+            "pstate"
+          ],
+          "median_interval_seconds": 2.0,
+          "name": "stage-controls-gpu.csv",
+          "sample_count": 299,
+          "sha256": "6f3dc08487d671acb01c5bfbd2612ae0b63d6a9320b10b7afabf63adbeecf449"
+        },
+        {
+          "columns": [
+            "timestamp",
+            "temperature.gpu",
+            "power.draw [W]",
+            "clocks.current.sm [MHz]",
+            "clocks.current.memory [MHz]",
+            "memory.used [MiB]",
+            "utilization.gpu [%]",
+            "pstate"
+          ],
+          "median_interval_seconds": 2.0,
+          "name": "test-fixed-gpu.csv",
+          "sample_count": 709,
+          "sha256": "df5eda13068e05a92b0329e662b574c38045f620bc04c189c16300a6669c89c5"
+        },
+        {
+          "columns": [
+            "timestamp",
+            "temperature.gpu",
+            "power.draw [W]",
+            "clocks.current.sm [MHz]",
+            "clocks.current.memory [MHz]",
+            "memory.used [MiB]",
+            "utilization.gpu [%]",
+            "pstate"
+          ],
+          "median_interval_seconds": 2.0,
+          "name": "test-fixed-recovery-gpu.csv",
+          "sample_count": 426,
+          "sha256": "ed1a14f52fda5af49b99c7a6c666da1e783e4fba080e294b145671b139d51fa3"
+        }
+      ],
+      "spec_metrics_files": [
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 21,
+          "name": "cal-fixed-lookup2.log",
+          "sha256": "9c6445112efad8f2710c52368290ce913067b869cb863a40d4a47244d346c05a"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 21,
+          "name": "cal-fixed-lookup4.log",
+          "sha256": "6962d5918736ffafea92c81ed19ab595aa0143b63ac2b3b1db88537573337c44"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 6,
+          "name": "cal-fixed-mtp1.log",
+          "sha256": "78024a9f8d3db184ae8c0ce680fcade44d1c868f3a932bd1e20af3a2ea7cf268"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "cal-fixed-mtp2.log",
+          "sha256": "d536d6e0df7dad46281cc0289fd05da8026e3336832da7ae71746a1c944f0d0b"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "cal-resume-2-mtp2.log",
+          "sha256": "87327552a2356f0c40fa618ff3c661733199c904174bd3d9a95234b3a7e3839b"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "cal-resume-3-mtp2.log",
+          "sha256": "55156c7ce86ee3b9ecbdba3d61968177515144ccf6b5dc15b271d3ac68aa7d8b"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "cal-resume-4-mtp2.log",
+          "sha256": "f5ba044abb12ed1b2e60eb2ec88288f75f6d3ef3dc31b82e0955cd9800bfc1af"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "cal-resume-mtp2.log",
+          "sha256": "2f3211be6774ac5f88304fae211e3b4bed8174087210863fec85ee43d4c0c6f0"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "cal-retry-mtp2.log",
+          "sha256": "b09b52dd71709de183570716286a9d3ec680f7c85a67dfa6f79d4a6112844463"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 25,
+          "name": "stage-controls-mtp1.log",
+          "sha256": "5185a6e7f95cea4c9da5bf3de8a8cbc4d81df8bf7c6f4e2b1dd820673bf58f67"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 40,
+          "name": "test-fixed-lookup2.log",
+          "sha256": "ab1dfc51b73d49a6c9eafa204e1f3b2fdec0f4cea04ed6ef4028fafcf59cb5dd"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 41,
+          "name": "test-fixed-lookup4.log",
+          "sha256": "17945b72fb78797913612918d4cf9a7cdd2900c6a2a8dc11f30ab38709764f4c"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 13,
+          "name": "test-fixed-mtp1.log",
+          "sha256": "a602caf01a65e46a5e6da30c084745ae1846a7bfd134f89a603540897fcbbb69"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "test-fixed-mtp2.log",
+          "sha256": "6ffae99010e36caee343d495186773a10241418c468a2eb7d05f658ca8e3b792"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "test-fixed-recovery-1-mtp2.log",
+          "sha256": "a84cadf976dda43fa4670c4ba2ac97c8c25d4365138b861a2852cbb9ed0b5133"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "test-fixed-recovery-2-mtp2.log",
+          "sha256": "8bc73362a3679607685e3343d542fc3f769407e4a99b86a63d7d7718967a320b"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "test-fixed-recovery-3-mtp2.log",
+          "sha256": "7f1f4740ce0e592f65d32140b519ba024bb95d23f28fa9819da47e13a6d56d33"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "test-fixed-recovery-4-mtp2.log",
+          "sha256": "5768b9524114c61d34fce3a11ea4a8e19c4c0a0408c90a96cae3c35415437376"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 1,
+          "name": "test-fixed-recovery-5-mtp2.log",
+          "sha256": "e8d695ab4617ad129728874b1eb10783d8eb13be43366185088e96d1b2bb64d2"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "test-fixed-recovery-6-mtp2.log",
+          "sha256": "5746cfb71db2d0c44a5a8f42a887b38d6dafbf86ea802bb61df3d88f3e3b2c62"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 2,
+          "name": "test-fixed-recovery-7-mtp2.log",
+          "sha256": "154dfcbf837d4c320165dc0368643a47e759b806adb83932e3a1e6e3a79d599d"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 1,
+          "name": "test-fixed-recovery-8-mtp2.log",
+          "sha256": "74d750e16244e4f3d056615eadbcb58393ec24fb7c8fb3dcb7fd3c1bdd5ae08a"
+        },
+        {
+          "has_arm_prompt_group_key": false,
+          "has_subsecond_log_clock": false,
+          "line_count": 1,
+          "name": "test-fixed-recovery-9-mtp2.log",
+          "sha256": "5e16cd80080b10bd8287572115b74b79d7c7b4f3b73e9397829fb50165c70acb"
+        }
+      ],
+      "total_native_spec_log_lines": 196
+    },
+    "training_group_timing": {
+      "client_updates": {
+        "rows": 8,
+        "timing_fields": [
+          "backward_seconds",
+          "finish_offset",
+          "forward_replay_seconds",
+          "generation_seconds",
+          "optimizer_seconds",
+          "reward_seconds",
+          "start_offset"
+        ]
+      },
+      "ordinary_flat_rollouts": {
+        "rows": 4,
+        "timing_fields": [
+          "generation_seconds",
+          "reward_seconds"
+        ]
+      },
+      "ordinary_flat_updates": {
+        "rows": 4,
+        "timing_fields": [
+          "backward_seconds",
+          "finish_offset",
+          "forward_replay_seconds",
+          "generation_seconds",
+          "optimizer_seconds",
+          "reward_seconds"
+        ]
+      },
+      "train_rollouts": {
+        "rows": 8,
+        "timing_fields": [
+          "generation_seconds",
+          "reward_seconds"
+        ]
+      }
+    }
+  },
+  "r126": {
+    "availability_facts": [
+      "Prefix worker captures native sampled/proposal tensors in GPU order. The blocking RPC copies the list after generation, with neither Torch callback wall-clock nor frontend receipt timestamps retained.",
+      "Native fixed-prefix proposals and final probe counters are useful for mechanism verification; they do not observe when an online decision maker could obtain them.",
+      "Sync branch paired training timings and snapshot hashes observe intervention tasks, but no within-group ordinary or verification message arrivals."
+    ],
+    "native_point_rows": 72,
+    "paired_sync_groups": 16,
+    "paired_sync_rollout_groups": 16,
+    "per_capture_fields": [
+      "proposal",
+      "sampled"
+    ],
+    "rows_by_version": {
+      "early": 24,
+      "early_AA": 24,
+      "late": 24
+    }
+  },
+  "scope": "Read-only historical availability and leakage audit. Archive file counts include recovery copies; distinct group keys and canonical inventory are shown separately. No fitting from retrospective groups.",
+  "sha256": {
+    "r125": {
+      "code/bench.py": "21eae42ea37c3bb1090477beb2fbc659e2161bd0e6778d5479bd84169f4dd35d",
+      "code/bench_worker.py": "60855d37dc1076c86ef897c48ecb8b7a7510e98cadcbff51c697d4a5db7666af",
+      "results/cal-fixed/ar/bench_runs.jsonl": "46e6eb5c5f0d1f3a80e80f417df9cb09d9ad640670d56eef5ec7b2961b8afee1",
+      "results/cal-fixed/ar/events.jsonl": "0dfa1e21e4ce6c78311068c158cf7ea55c76b48486c5f0ffff6281a73ad950fb",
+      "results/cal-fixed/lookup2/bench_runs.jsonl": "493f7ee9fa548cc8db57243320e962cacd108014ae63ab24868662c819d7164d",
+      "results/cal-fixed/lookup2/events.jsonl": "8dbeedb228f0de0824465d9a54a4271fab3740d36e11b7bd763b5ac17868ccb1",
+      "results/cal-fixed/lookup4/bench_runs.jsonl": "3e717ceaf5b967b225a6d95367a4dbbbadc66bfb94888856cb44997476fcc1f4",
+      "results/cal-fixed/lookup4/events.jsonl": "3c2bbe6b3a1b79fe5da3b4641da9d9acb449cf44376ea40e45359d277dc676d4",
+      "results/cal-fixed/mtp1/bench_runs.jsonl": "30580bfedbb2ced6dff258ddc18f024f142b1861404082466da462bc0c30b823",
+      "results/cal-fixed/mtp1/events.jsonl": "abe226ba229fb6e249113e912f8eebe8b86498d1b7362e7fa54adfd223a2e09c",
+      "results/cal-fixed/mtp2/bench_runs.jsonl": "a38abeb2bcd936b6dc00593bc45cb857dc8cdabaef310a6ce8468e673367ce0c",
+      "results/cal-fixed/mtp2/events.jsonl": "02aef3b4cb8c13be87d5f868d68b64d45315c609d1493ae1b6ad686c151d4080",
+      "results/cal-grid/ar/bench_runs.jsonl": "46e6eb5c5f0d1f3a80e80f417df9cb09d9ad640670d56eef5ec7b2961b8afee1",
+      "results/cal-grid/ar/events.jsonl": "0dfa1e21e4ce6c78311068c158cf7ea55c76b48486c5f0ffff6281a73ad950fb",
+      "results/cal-grid/lookup2/bench_runs.jsonl": "493f7ee9fa548cc8db57243320e962cacd108014ae63ab24868662c819d7164d",
+      "results/cal-grid/lookup2/events.jsonl": "8dbeedb228f0de0824465d9a54a4271fab3740d36e11b7bd763b5ac17868ccb1",
+      "results/cal-grid/lookup4/bench_runs.jsonl": "3e717ceaf5b967b225a6d95367a4dbbbadc66bfb94888856cb44997476fcc1f4",
+      "results/cal-grid/lookup4/events.jsonl": "3c2bbe6b3a1b79fe5da3b4641da9d9acb449cf44376ea40e45359d277dc676d4",
+      "results/cal-grid/mtp1/bench_runs.jsonl": "30580bfedbb2ced6dff258ddc18f024f142b1861404082466da462bc0c30b823",
+      "results/cal-grid/mtp1/events.jsonl": "abe226ba229fb6e249113e912f8eebe8b86498d1b7362e7fa54adfd223a2e09c",
+      "results/cal-grid/mtp2/bench_runs.jsonl": "5d8bcc215ec9576645d815bf434fab6f6c50b4fd01fd0bafc0d44cd1c95711e1",
+      "results/cal-grid/mtp2/events.jsonl": "2dfd34e5458ad97732485fd05c25f2f74d6c2de950ca9fbdd7c5d58affc9aa85",
+      "results/cal-resume-2/mtp2/bench_runs.jsonl": "898d1c2abc53e268a42f6b6d1c7f9888954ca79db6a88bd47bfe4e875f607768",
+      "results/cal-resume-2/mtp2/events.jsonl": "cc4cd770c2d48a44bbcc439307ac07d8c868d81f81601c20df6f150b18186b53",
+      "results/cal-resume-3/mtp2/bench_runs.jsonl": "b030e2cfc161cc73912eff4a8e94d393160b8d1599f93950cb95eadc4983d0f7",
+      "results/cal-resume-3/mtp2/events.jsonl": "a11c607221e16a1cc0b2ffc2324a53321c78dadc7526a71e258f37abccb07152",
+      "results/cal-resume-4/mtp2/bench_runs.jsonl": "5d8bcc215ec9576645d815bf434fab6f6c50b4fd01fd0bafc0d44cd1c95711e1",
+      "results/cal-resume-4/mtp2/events.jsonl": "e7b8f1f6311bfd5431c6bb29f7efab29820edd33e978a2537c3d87a49c7a88e7",
+      "results/cal-resume-5/mtp2/bench_runs.jsonl": "5d8bcc215ec9576645d815bf434fab6f6c50b4fd01fd0bafc0d44cd1c95711e1",
+      "results/cal-resume-5/mtp2/events.jsonl": "2dfd34e5458ad97732485fd05c25f2f74d6c2de950ca9fbdd7c5d58affc9aa85",
+      "results/cal-resume/mtp2/bench_runs.jsonl": "6801f8f75fab45b5fafee6234eca6bd9378b819eb7a60e5e61c18aba7855d277",
+      "results/cal-resume/mtp2/events.jsonl": "b7c90e1c2cab4a532880b544b50af7267f8bd6875a5453d4b7e457beca8051ed",
+      "results/cal-retry/mtp2/bench_runs.jsonl": "e0125cfdd77d6394208354f148412618d1a85afb41d1734771cc49e1d7a68715",
+      "results/cal-retry/mtp2/events.jsonl": "c55ecb5577e4197e421ae157dc3bad79ed8ff844fc99c66260604e96ef2a073b",
+      "results/continued/cloud-ar/bench_runs.jsonl": "80e38995bb9edb715de4b27e928eb3540e9430b6e078fee3064e09dfa18a7d0e",
+      "results/continued/cloud-ar/events.jsonl": "2b5f79e946ad92dc71ee0f9cd161ccf1371ef71a459c13a808e14ef133db9034",
+      "results/main-cal/ar/bench_runs.jsonl": "68211a38834efcf8cbb1c2e0db036f4ea655139f3d357dcb15d96d9e6a119b6a",
+      "results/main-cal/ar/events.jsonl": "4c0368da9f5a4098d6f3c7b752b54f2508cdeb1bebdb59e57685066e3b293dbf",
+      "results/main-cal/lookup2/bench_runs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/main-cal/lookup2/events.jsonl": "cbd4be9169f9eb0b5a4ffd5a216c1b81ff550b8427dc5dc15859464c4c032c52",
+      "results/numeric-repeat/ar/bench_runs.jsonl": "e26af06cdd9e733001cab041b80cbd0735f518947db75677644c916771c923b3",
+      "results/numeric-repeat/ar/events.jsonl": "fa2d7a275db32e64acf808b48e2a3c99dcb673992dcbd3482cc5d417fefa78a3",
+      "results/preflight-fixed/lookup2/bench_runs.jsonl": "f066c5c5b3e22ad263cb83e189204701929becd8928cb6eeea1222fae7a82c43",
+      "results/preflight-fixed/lookup2/events.jsonl": "9e7e8792902c7e259e04e979560db6cdb04093015a9757329d564d4087c8b758",
+      "results/preflight/ar/bench_runs.jsonl": "3179c086422530555ef239a8b3f5cbfdb56c3de81e238d48f3bf0d05e464755a",
+      "results/preflight/ar/events.jsonl": "5355a66a97a56ec954d4489ef02a745f175e7574b4510bbad8e0a97f8a4758c5",
+      "results/preflight/lookup2/bench_runs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/preflight/lookup2/events.jsonl": "277b5f77060cb52c9cd59520574bc64e05c167b13c6ae95efa293b632bd2d4b0",
+      "results/preflight/mtp1/bench_runs.jsonl": "4bb4dfce96750215a4b5637a95231aaa6de80c1d8fde3188cdf86a02ffef4bc4",
+      "results/preflight/mtp1/events.jsonl": "ed2c36842b17362d25dbe2d01ca003f98c9bb1f225689640f7441d76109730d1",
+      "results/stage-controls/ar/bench_runs.jsonl": "84d6abc529b31e1403c756bf994afa2ee04a5b43e342a73ac6733561b78c851b",
+      "results/stage-controls/ar/events.jsonl": "933175748bf1bc4f51d923696b0ab7e0b392dbede98b0ad3579f985d4111a9e6",
+      "results/stage-controls/mtp1/bench_runs.jsonl": "cd6407160f22870c980f82e1b0976459d6a5187831409e7e659ff7a5148c30a5",
+      "results/stage-controls/mtp1/events.jsonl": "8a444af21dbca068ac7e10fe77f7f3dc9a263575856c1e434c3b8f08d3d21bf9",
+      "results/test-fixed-recovery-1/mtp2/bench_runs.jsonl": "3245da8585aba939495e404b501515d84dce15ae79a39bd2672361f4f1e6fd20",
+      "results/test-fixed-recovery-1/mtp2/events.jsonl": "88af0529af5f2f7efd92792210b574023756dd88ed69d1f62815cf8e5d08e083",
+      "results/test-fixed-recovery-10/mtp2/bench_runs.jsonl": "64d49727142bf584886104d2f4aa377bb53ab720a6cf3f20efbf9d963dbc00e9",
+      "results/test-fixed-recovery-10/mtp2/events.jsonl": "8c3c55c0669f8904938d031ec5e4d91689630136789ee89f6b132014e4161d13",
+      "results/test-fixed-recovery-2/mtp2/bench_runs.jsonl": "9a9f88f36966f69f03d57d77ef1d8db67a06120c927829cb9b41656eb582a7b6",
+      "results/test-fixed-recovery-2/mtp2/events.jsonl": "3edbe2d15e159a6dbf28d589a5d7687bd6043cabb12a9975a25d7dc4a87b7dbc",
+      "results/test-fixed-recovery-3/mtp2/bench_runs.jsonl": "ecfed834a2ac7ca84ca6df905a37bab077e6926be3ee8c969bb50f7c3b895374",
+      "results/test-fixed-recovery-3/mtp2/events.jsonl": "1b1e7eb91a4b510941b69238de91e0f85762c6e6dd454d6e432cd32c03cf2ecc",
+      "results/test-fixed-recovery-4/mtp2/bench_runs.jsonl": "6b6dee79a127ee779d54f5c97c641892d81809a4d5f19112ab0bdb22e9e7f9a0",
+      "results/test-fixed-recovery-4/mtp2/events.jsonl": "45ad45c2492249df13a98336afb67c9ef4a540ee96b68dd8915be7ebb70d851d",
+      "results/test-fixed-recovery-5/mtp2/bench_runs.jsonl": "3ee96e0b67a99399b505d98e1afae961ed67a4b7331f1227858e138cbe40c7d5",
+      "results/test-fixed-recovery-5/mtp2/events.jsonl": "38d6615eaeeeaeaaf3eabfff8114a3c8bdf25c214dbfec8fba60737d37fb651c",
+      "results/test-fixed-recovery-6/mtp2/bench_runs.jsonl": "a15f03da7f12e019f26f00e30ee7adecb12dd6e73548fe0badf6188eac8480fe",
+      "results/test-fixed-recovery-6/mtp2/events.jsonl": "6d87a6bd43e2d1b6ed639652756b878f4aa760bb15e4cdf9f25541f1deab93fa",
+      "results/test-fixed-recovery-7/mtp2/bench_runs.jsonl": "e0cf7a7605b8737bc28db2e91276ee2154a59f1a03b4d22e456f1747e304ba1e",
+      "results/test-fixed-recovery-7/mtp2/events.jsonl": "123cb3baa90c1e8121ed82fe31ddb245857e88a5a039534bc839b71f3c5e5489",
+      "results/test-fixed-recovery-8/mtp2/bench_runs.jsonl": "55ecd154149cfb82ad60b0022f452658ee56705746a145186df031a5d37cccad",
+      "results/test-fixed-recovery-8/mtp2/events.jsonl": "0ad9bf68c3d43dde68f8baac6cc8474f1937880817a86470373cabedd8276c1c",
+      "results/test-fixed-recovery-9/mtp2/bench_runs.jsonl": "64d49727142bf584886104d2f4aa377bb53ab720a6cf3f20efbf9d963dbc00e9",
+      "results/test-fixed-recovery-9/mtp2/events.jsonl": "5edbecc009f2f6a9e18a7e1746cb9390a6d7426c57a6718c09ff32d785f6ce8e",
+      "results/test-fixed/ar/bench_runs.jsonl": "a14e93d5372d04ac9107e5e828bc173575d8cb77bd0c8ae2e9235c26be173839",
+      "results/test-fixed/ar/events.jsonl": "25a0820b33278607e429bde8d3c3432366484a92b12652aa3839887ef77597e7",
+      "results/test-fixed/lookup2/bench_runs.jsonl": "0c062454c02915b53b61ce6182baa3de19a247881a53fe4ea4ce4a43b43fe97f",
+      "results/test-fixed/lookup2/events.jsonl": "ed8ba4fe93028666d41b0f09fcc1f69101cb6ae4961717a05c99fd11b2742195",
+      "results/test-fixed/lookup4/bench_runs.jsonl": "536806efd0b3f3640ccc4c17cbee7cb3667cd2fe4cbcd3290f96ed4b7e10e9a8",
+      "results/test-fixed/lookup4/events.jsonl": "941ed53a6070e6da8a2f707db2c6827082e4cc406e8cdc4317e4fc52fd713c1a",
+      "results/test-fixed/mtp1/bench_runs.jsonl": "ac6029598c6a870ced156d1c94c47f9742d8f8d2d3b669da332dc6e02f0ff8c5",
+      "results/test-fixed/mtp1/events.jsonl": "ba713b442632d3b93be87504ab416b4ab7fea11600c1d8505acfe3640a4203b3",
+      "results/test-fixed/mtp2/bench_runs.jsonl": "6f1e96b552da0cc9d0a12855e00d4ee0ff9a6c0071f55e8919bbe9be946f7875",
+      "results/test-fixed/mtp2/events.jsonl": "c98173a7ac1fda11a2c807c7944f8f61d8377e59e22ab8253168a41f11059cf3",
+      "results/test-grid/ar/bench_runs.jsonl": "a14e93d5372d04ac9107e5e828bc173575d8cb77bd0c8ae2e9235c26be173839",
+      "results/test-grid/ar/events.jsonl": "25a0820b33278607e429bde8d3c3432366484a92b12652aa3839887ef77597e7",
+      "results/test-grid/lookup2/bench_runs.jsonl": "0c062454c02915b53b61ce6182baa3de19a247881a53fe4ea4ce4a43b43fe97f",
+      "results/test-grid/lookup2/events.jsonl": "ed8ba4fe93028666d41b0f09fcc1f69101cb6ae4961717a05c99fd11b2742195",
+      "results/test-grid/lookup4/bench_runs.jsonl": "536806efd0b3f3640ccc4c17cbee7cb3667cd2fe4cbcd3290f96ed4b7e10e9a8",
+      "results/test-grid/lookup4/events.jsonl": "941ed53a6070e6da8a2f707db2c6827082e4cc406e8cdc4317e4fc52fd713c1a",
+      "results/test-grid/mtp1/bench_runs.jsonl": "ac6029598c6a870ced156d1c94c47f9742d8f8d2d3b669da332dc6e02f0ff8c5",
+      "results/test-grid/mtp1/events.jsonl": "ba713b442632d3b93be87504ab416b4ab7fea11600c1d8505acfe3640a4203b3",
+      "results/test-grid/mtp2/bench_runs.jsonl": "64d49727142bf584886104d2f4aa377bb53ab720a6cf3f20efbf9d963dbc00e9",
+      "results/test-grid/mtp2/events.jsonl": "8c3c55c0669f8904938d031ec5e4d91689630136789ee89f6b132014e4161d13",
+      "results/training/client_updates.jsonl": "8e7a8668a5d78ce781029f695d885b4540ca078718e0bfc6c6f01cf56942b2df",
+      "results/training/ordinary_flat_rollouts.jsonl": "326b9880f56311d169434b54f0267b619b06451f5db6e91b6acac94454da8cff",
+      "results/training/ordinary_flat_updates.jsonl": "ed91a3ab57e548af93a587a7705083746d14b3e86128dee74438165536f82cc1",
+      "results/training/train_rollouts.jsonl": "2824376ecb8c99088e8d20e4e1c4f8f208f69245fa94861d2073195692fff7ae"
+    },
+    "r126": {
+      "code/fixed_prefix.py": "ed9790c06815fe8f23135b2bef8e92621b2f562aee127517e686f6a3d53fddd7",
+      "code/prefix_worker.py": "28d3215aac5ff0bc9086cea8ed81894a4fb9f03543604d453eac5ef25721ff4a",
+      "results/native-point.jsonl": "f5b5a59b430322579d8e08de85d585fb2ae346e2daf25f3e95032f005c20d932",
+      "results/sync/groups.jsonl": "e264456a07c11807c46806f8e6c812c064aa68b7013f4af2a54d0cd64272ac27",
+      "results/sync/rollouts.jsonl": "b6739067b8fc07429220839ca05c37cce08a57468a3d088dfff1865a0ce95b08"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "arm": "mtp1",
+  "model_config": {
+    "model": "/root/rivermind-data/hfl-math-pilot-01/models/qwen",
+    "dtype": "bfloat16",
+    "max_model_len": 1024,
+    "max_num_seqs": 4,
+    "enable_prefix_caching": false,
+    "gpu_memory_utilization": 0.65,
+    "disable_log_stats": false,
+    "enforce_eager": false,
+    "trust_remote_code": false,
+    "seed": 1270321,
+    "generation_config": "vllm",
+    "worker_extension_cls": "bench_worker.PilotWorker",
+    "speculative_config": {
+      "method": "mtp",
+      "num_speculative_tokens": 1
+    }
+  },
+  "installed": [
+    {
+      "parameter": "language_model.model.norm.weight",
+      "version": "cloud",
+      "sha256": "984118bc098c263c0ea1e02ab4f39379949fc9e4d377ddd82da36be769cdaff3",
+      "dtype": "torch.bfloat16"
+    }
+  ],
+  "startup_s": 46.23280535265803,
+  "torch": "2.10.0+cu128",
+  "vllm": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "data_sha256": "c538cb0db3318c8988472d8d302299435b8e543b631d9277409218d686bfef1f",
+  "archive_sha256": "d9430de38aad2b0be62166ec45e3ae21ddcbb3d46d9ff8672401c2cb736a433b",
+  "instrument_sha256": "a245c18e297f91c38942dec3a70304d8e69a37118479b91b3d9e37ade77aa9b1",
+  "note": "Four simultaneous requests in one local group. Tap clocks frontend arrival on host immediately after existing IPC read. No extra GPU synchronization or RPC during group."
+}
